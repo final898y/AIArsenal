@@ -2,7 +2,7 @@
 name: "generate-english-lecture"
 id: "generate-english-lecture"
 title: "全方位英語精讀與檢定講義生成引擎 (Universal Multi-Track English Engine)"
-version: "2.2.0"
+version: "2.3.0"
 type: "skill"
 category: "language"
 tags:
@@ -16,6 +16,7 @@ tags:
   - quality-assurance
   - handout-refactoring
   - content-inheritance
+  - series-mode
 target_platform: "general"
 target_models:
   - "gemini-2.5-pro"
@@ -24,8 +25,8 @@ target_models:
 author: "ai-arsenal"
 created_at: "2026-11-15"
 updated_at: "2026-11-27"
-summary: "全能型英語精讀講義生成引擎。具備雙模輸入識別（生語料提煉 vs. 既有講義重構升級）、智慧模式路由（TOEIC/IELTS/TOEFL/General 四軌）與漸進式按需加載 (Progressive Disclosure) 架構，嚴格遵循內容繼承鐵律，產出標準 YAML 元數據並內建二階段自我稽核機制。"
-description: "Universal English study material engine with dual-mode input handling (raw material extraction vs. existing handout refactoring with content inheritance), 4-track routing (TOEIC, IELTS, TOEFL, General), and progressive disclosure architecture. Automatically preserves and enriches pre-existing vocabulary and notes, dynamically loads track manuals, and outputs standardized Obsidian Markdown lectures with Two-Pass QA."
+summary: "全能型英語精讀講義生成引擎。具備雙模輸入識別（生語料提煉 vs. 既有講義重構升級）、智慧模式路由（TOEIC/IELTS/TOEFL/General 四軌）、長篇書籍連載疊加模式 (Series Mode) 與漸進式按需加載 (Progressive Disclosure) 架構，嚴格遵循內容繼承鐵律，產出標準 YAML 元數據並內建二階段自我稽核機制。"
+description: "Universal English study material engine with dual-mode input handling (raw extraction vs. handout refactoring), 4-track routing (TOEIC, IELTS, TOEFL, General), optional Series/Book overlay mode (full-path Wikilink navigation, continuity bridge, Book MOC), and progressive disclosure architecture with Two-Pass QA."
 ---
 
 # Universal Multi-Track English Engine (全方位英語精讀與檢定講義生成引擎)
@@ -46,10 +47,11 @@ description: "Universal English study material engine with dual-mode input handl
 - [ ] 步驟 0【素材型態偵測】：判定輸入是「🅰️ 生語料提煉模式」還是「🅱️ 既有講義重構升級模式」。
 - [ ] 步驟 1【軌道路由判定】：依據「優先級 1 使用者指令 > 優先級 2 關鍵字特徵 > 優先級 3 通用預設」，確定本次講義之軌道 (TOEIC / IELTS / TOEFL / General)。
 - [ ] 步驟 2【按需載入專屬手冊】：使用 read_file 工具動態讀取對應的專精指南（嚴禁一次讀取所有非相關手冊）：
-      - TOEIC 模式  --> 讀取 .agents/skills/generate-english-lecture/references/toeic-track.md
-      - IELTS 模式  --> 讀取 .agents/skills/generate-english-lecture/references/ielts-track.md
-      - TOEFL 模式  --> 讀取 .agents/skills/generate-english-lecture/references/toefl-track.md
+      - TOEIC 模式   --> 讀取 .agents/skills/generate-english-lecture/references/toeic-track.md
+      - IELTS 模式   --> 讀取 .agents/skills/generate-english-lecture/references/ielts-track.md
+      - TOEFL 模式   --> 讀取 .agents/skills/generate-english-lecture/references/toefl-track.md
       - General 模式 --> 讀取 .agents/skills/generate-english-lecture/references/general-track.md
+      - 📚 Series 疊加 --> 若輸入為書籍章節/系列連載，額外讀取 references/series-mode.md
 - [ ] 步驟 3【構建公共基礎層（執行型態專屬規範）】：
       - 🅰️ 生語料模式：自主提取 100% 原始語料、可讀精煉版、精選 8~10 個核心詞彙與語法長難句。
       - 🅱️ 既有講義模式：【強制繼承】原講義核心單字清單（進行規格深化補全，不重挑）與既有文法解析，並重構為標準 YAML 表頭與規範版面。
@@ -188,6 +190,7 @@ tags:
 | **🅱️ IELTS** | [`references/ielts-track.md`](./references/ielts-track.md) | **同義改寫矩陣 (4欄)**、GRA 語法升級對比 (Band 6 vs 8)、**Writing Task 2 PEEL 論點鏈**、Speaking Part 2/3、閱讀題 |
 | **🅲 TOEFL** | [`references/toefl-track.md`](./references/toefl-track.md) | **學術講座路標詞與雙欄速記筆記**、**句子插入題 [A][B][C][D]**、**文章總結題 (6選3)**、**新制學術討論寫作範例** |
 | **🅳 General** | [`references/general-track.md`](./references/general-track.md) | **語境正式度切換矩陣** (Informal vs. Semi-formal vs. Formal)、**自然語調節奏跟讀指引**、雙向實戰應用場景 |
+| **📚 Series 疊加** | [`references/series-mode.md`](./references/series-mode.md) | **完整路徑章節導航條**、**模組零：前情提要與術語追蹤**、跨章詞彙復現標記、**Book MOC 儀表板範本** |
 
 ---
 
@@ -207,6 +210,7 @@ tags:
 | **YAML 表頭完整度** | 欄位符合 Dataview 規範，標籤正確 | [Pass] | exam, level, tags 設定合規 |
 | **考題唯一正解驗證** | 題目正解唯一，干擾選項合理誘答 | [Pass] | 題型設計嚴謹，干擾項破綻解析完整 |
 | **專精模組落實度** | 完整產出或無縫補齊對應模式之專屬模組 | [Pass] | [例如：已補齊跟讀視覺譜與 Part 5 題目] |
+| **Series 導航合規度** | *(僅系列模式)* `series`/`chapter` 齊全且導航使用完整路徑 | [Pass / N/A] | [例如：已使用 `[[07_Books/...]]` 完整路徑並附前情提要] |
 ```
 
 ---
@@ -215,6 +219,7 @@ tags:
 
 | 版本 | 日期 | 修改重點 | 調整動機 / 對照說明 |
 | :--- | :--- | :--- | :--- |
+| `2.3.0` | 2026-11-27 | 新增長篇書籍與系列連載疊加模式 (`references/series-mode.md`) | 支援逐章輸入書籍內容，提供完整路徑 Wikilink 導航、模組零前情提要、跨章詞彙復現標記與 Book MOC 範本 |
 | `2.2.0` | 2026-11-27 | 導入雙模輸入識別與內容繼承鐵律 | 新增「生語料提煉模式」與「既有講義重構升級模式」分流；強制規定既有講義之單字與文法解析 100% 繼承深化，禁止丟棄原有單字另行自選，並在文末 QA 加入繼承度審核 |
 | `2.1.0` | 2026-11-15 | 支援四軌分流與漸進式按需加載架構 | 整合 TOEIC、IELTS、TOEFL 與 General 四大軌道，透過 references/ 按需載入參考指南 |
 | `2.0.0` | 2026-11-15 | 初版建立 (旗艦英語講義生成引擎) | 整合各獨立英語考試講義生成邏輯 |

@@ -2,7 +2,7 @@
 name: "audit-english-lecture"
 id: "audit-english-lecture"
 title: "英文精讀講義獨立複審與品管校正 Skill (Independent English Lecture Auditor)"
-version: "1.0.0"
+version: "1.1.0"
 type: "skill"
 category: "language"
 tags:
@@ -15,6 +15,7 @@ tags:
   - toefl
   - obsidian
   - proofreading
+  - series-mode
 target_platform: "general"
 target_models:
   - "gemini-2.5-pro"
@@ -69,6 +70,7 @@ description: "Independent quality auditor for English study lectures generated b
 - 必備欄位：`title`, `source`, `category: Language`, `subcategory: English`, `exam`, `level`, `topic`, `status`, `created`, `updated`, `dataview: true`, `tags`。
 - **陣列符號鐵律**：`tags` 清單必須嚴格使用 `-`，**嚴禁使用 `*`**。
 - 標籤合規：必備 `lang/en`、`exam/[toeic|ielts|toefl|general]`、`type/lecture` 及 `topic/...`。
+- **Series 連載規範（若適用）**：若講義包含 `series` 或 `chapter` 欄位，須檢查 `series_type`, `chapter_title`, `moc`, `previous`, `next` 是否齊備，標籤須包含 `type/series-lecture` 與 `series/[slug]`，且所有 Wikilink 必須為**完整 Vault 相對路徑**（嚴禁短檔名如 `[[Ch01]]`）。
 
 #### 維度 2：詞彙數量、音標精準度與道地性 (Vocabulary, IPA & Collocations)
 - **數量檢查**：核心詞彙是否達到 **8~10 個以上**（TOEIC 軌道通常要求 10+）。
@@ -97,8 +99,9 @@ description: "Independent quality auditor for English study lectures generated b
   - **TOEFL**：講座路標詞與雙欄速記筆記、句子插入題、6 選 3 總結題、學術討論寫作範例。
   - **General**：3 欄正式度切換矩陣 (Informal/Semi-formal/Formal)、自然節奏跟讀指引、雙向實戰應用。
 
-#### 維度 6：繁體中文在地化與 Markdown 渲染相容性
+#### 維度 6：繁體中文在地化、Series 導航路徑與 Markdown 健壯性
 - **用語在地化**：替換非臺灣慣用語或簡體殘留（如「視頻」$\to$ 影片、「信息」$\to$ 資訊、「項目」視語境調整為「專案」）。
+- **Series 完整路徑與脈絡檢查（若為系列講義）**：檢查頂部與底部「章節導航條」是否使用**完整路徑 Wikilink**（例如 `[[07_Books/書名/檔名|顯示文字]]`）以防止同名檔破鏈；並確認第 2 章起是否具備「模組零：前情提要與脈絡銜接」。
 - **排版健壯性**：確認標題層級連貫（`#` $\to$ `##` $\to$ `###`）、Markdown 表格欄數對齊、無未閉合的程式碼區塊或破損的 Obsidian 標籤。
 
 ---
@@ -158,4 +161,5 @@ description: "Independent quality auditor for English study lectures generated b
 
 | 版本 | 日期 | 修改重點 | 調整動機 / 對照說明 |
 | :--- | :--- | :--- | :--- |
+| `1.1.0` | 2026-11-27 | 新增 Series 連載與完整路徑 Wikilink 稽核 | 配合 `generate-english-lecture` v2.3.0，於維度 1 與維度 6 加入 `series`/`chapter` 欄位檢查、模組零脈絡檢核，以及強制驗證導航條是否使用完整 Vault 路徑 |
 | `1.0.0` | 2026-11-27 | 初版建立 | 因應 `generate-english-lecture` 需要獨立無偏見的第三者檢核視角，建立考題盲測、IPA 校驗與六大維度複審 Skill |
