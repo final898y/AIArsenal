@@ -55,8 +55,11 @@
 │   ├── convert-course-to-markdown/  # AI 課程轉 Markdown 筆記 Skill
 │   ├── convert-vocabulary-to-obsidian/ # 英文教材單字轉 Obsidian 結構化筆記 Skill
 │   ├── audit-course-markdown/       # 課程講義審核校對與修訂 Skill
+│   ├── audit-english-lecture/       # 英文精讀講義獨立複審與考題盲測校正 Skill
 │   ├── draft-government-memo/       # 公文簽呈與便簽生成 Skill (含 examples/ 範例庫)
-│   └── generate-toeic-lecture/      # TOEIC 金色證書講義生成與跟讀訓練 Skill
+│   ├── generate-english-lecture/    # 全方位英語精讀講義生成引擎 (TOEIC/IELTS/TOEFL/General 四軌)
+│   ├── organize-english-vault/      # Obsidian 英文知識庫架構整理與 Frontmatter 稽核 Skill
+│   └── archive/                     # 歷史技能快照封存 (單一 .md，避免 Agent 誤觸)
 ├── scripts/                         # 程式碼與自動化工具
 │   └── gas/                         # Google Apps Script 專案
 │       ├── line-bots/               # LINE 訊息整合與自動化服務
@@ -93,7 +96,14 @@
 | `convert-vocabulary-to-obsidian` | 英文教材單字轉 Obsidian 結構化筆記 | General / Gemini / Antigravity | `v1.2.0` | [`skills/convert-vocabulary-to-obsidian/SKILL.md`](skills/convert-vocabulary-to-obsidian/SKILL.md) | 依例句情境分組、目標詞粗體高亮，全面改採雙向鏈結與層級標籤，內建考試講義品質檢核與零表情符號格式 |
 | `audit-course-markdown`      | Markdown 課程講義審核、校對與修訂改寫 | General / Gemini / Antigravity | `v1.0.0` | [`skills/audit-course-markdown/SKILL.md`](skills/audit-course-markdown/SKILL.md)         | 深度稽核講義疏漏、技術錯誤、YAML 規範並產出訂正改寫版                            |
 | `draft-government-memo`     | 公文簽呈與便簽生成                    | General / Gemini / Antigravity | `v1.0.0` | [`skills/draft-government-memo/SKILL.md`](skills/draft-government-memo/SKILL.md)         | 依來函自動生成簽或便簽草稿，支援派員參訓表單與模組化範例庫 (examples/)           |
-| `generate-toeic-lecture`    | TOEIC 金色證書講義生成與跟讀訓練      | General / Gemini / Antigravity | `v1.2.0` | [`skills/generate-toeic-lecture/SKILL.md`](skills/generate-toeic-lecture/SKILL.md)         | 依據真實語料生成自帶 YAML 表頭與 9 大模組之金色證書講義，內建二階段自我審核與跟讀語流解析 |
+| `generate-english-lecture`  | 全方位英語精讀與檢定講義生成引擎      | General / Gemini / Antigravity | `v2.2.0` | [`skills/generate-english-lecture/SKILL.md`](skills/generate-english-lecture/SKILL.md)     | 具備雙模輸入識別（生語料提煉 vs. 既有講義重構升級）與四軌分流（TOEIC/IELTS/TOEFL/General），落實內容繼承鐵律，整合語塊、改寫矩陣與二階段品管 |
+| `audit-english-lecture`     | 英文精讀講義獨立複審與品管校正        | General / Gemini / Antigravity | `v1.0.0` | [`skills/audit-english-lecture/SKILL.md`](skills/audit-english-lecture/SKILL.md)           | 透過獨立上下文執行考題唯一正解盲測、IPA 音標與連音語流校驗、搭配詞自然度審查與四軌模組完整度稽核 |
+| `organize-english-vault`    | Obsidian 英文知識庫架構整理與 Frontmatter 稽核 | General / Gemini / Antigravity | `v1.0.0` | [`skills/organize-english-vault/SKILL.md`](skills/organize-english-vault/SKILL.md)       | 自動化檢測與規範化 Obsidian 筆記庫結構，稽核補齊 YAML Frontmatter，依類別目錄歸檔並確保 Dataview Dashboard 查詢正常 |
+
+#### 歷史技能版本快照 (Archived Skills)
+> 為避免 Agent 進行技能掃描時產生重複或路由衝突，已全面整併的舊版獨立技能已封存為靜態 Markdown 快照：
+- [`skills/archive/generate-toeic-lecture-v1.2.0.md`](skills/archive/generate-toeic-lecture-v1.2.0.md)（已整併至 `generate-english-lecture` 的 TOEIC 軌道）
+- [`skills/archive/generate-ielts-material-v1.0.0.md`](skills/archive/generate-ielts-material-v1.0.0.md)（已整併至 `generate-english-lecture` 的 IELTS 軌道）
 
 ---
 

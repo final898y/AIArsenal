@@ -16,7 +16,8 @@
 │   ├── <prompt-id>.md            # 各別 Prompt 檔案
 │   └── archive/                  # 重大歷史版本快照
 ├── skills/                       # Antigravity / AI Agent Skills
-│   └── <skill-name>/             # 獨立 Skill 資料夾 (含 SKILL.md 等)
+│   ├── <skill-name>/             # 獨立 Skill 資料夾 (含 SKILL.md 等)
+│   └── archive/                  # 歷史技能快照 (採單一 .md 保存，避免 Agent 誤觸)
 ├── scripts/                      # 程式碼與自動化腳本
 │   └── gas/                      # Google Apps Script (GAS) 專用
 │       ├── line-bots/            # LINE 相關機器人 / 自動化
@@ -111,8 +112,9 @@ Prompt 與 Skill 隨著模型升級或需求微調會頻繁迭代，為了能快
 1. **內文變更日誌 (Changelog Table)**：
    - 每次修改檔案時，必須同步更新 Frontmatter 的 `version` 與 `updated_at`。
    - 在檔案底部的 `## 版本歷史與變更記錄` 新增一列，簡述修改動機與差異。
-2. **重大版本快照 (Snapshot Archive - 適用重大重構)**：
-   - 當進行 `MAJOR` 重大版本更新時，若舊版仍有特定平台使用價值，可在同目錄下建立 `archive/<id>-v<version>.md` 留存歷史快照（例如 `archive/python-ml-tutor-v1.0.0.md`），以利並行對照。
+2. **重大版本快照 (Snapshot Archive - 適用重大重構與技能整併)**：
+   - 當進行 `MAJOR` 重大版本更新或技能整併時，若舊版仍有特定平台使用價值或歷史對照需求，可在同目錄下建立 `archive/<id>-v<version>.md` 留存歷史快照（例如 `prompts/archive/python-ml-tutor-v1.0.0.md`、`skills/archive/generate-toeic-lecture-v1.2.0.md`），以利並行對照。
+   - **重要防護**：`skills/archive/` 內一律使用單一 `.md` 檔案封存，嚴禁以資料夾包裹 `SKILL.md`，避免被 Agent 技能發現機制 (Skill Discovery) 誤判為有效技能造成上下文膨脹與路由混淆。
 3. **Git Commit 規範**：
    - 使用 Conventional Commits 格式：
      - `feat(prompt): add shadow-coach prompt v1.0.0`
