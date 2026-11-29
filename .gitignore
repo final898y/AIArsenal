@@ -14,6 +14,8 @@ yarn-debug.log*
 yarn-error.log*
 .temp/
 .cache/
+__pycache__/
+*.pyc
 
 # Sensitive files / Secrets
 .env

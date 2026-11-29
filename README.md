@@ -41,6 +41,7 @@
 ├── browser-extensions/              # 瀏覽器擴充套件 (Chrome MV3)
 │   ├── cambridge-dictionary-lookup/ # 劍橋雙解詞典快速查詢套件
 │   ├── anti-logout-assistant/       # 防登出雙模式助手 (e等公務園 / 一般網頁)
+│   ├── hccg-scraper-ext/            # 新竹市府新聞擷取器 (支援五大分類與增量匯出)
 │   └── README.md                    # 擴充套件庫總覽說明
 ├── prompts/                         # 提示詞庫與 Gemini Gems (統一收錄)
 │   ├── python-ml-tutor.md           # Python & ML 零基礎學習導師
@@ -57,6 +58,7 @@
 │   ├── audit-course-markdown/       # 課程講義審核校對與修訂 Skill
 │   ├── audit-english-lecture/       # 英文精讀講義獨立複審與考題盲測校正 Skill
 │   ├── draft-government-memo/       # 公文簽呈與便簽生成 Skill (含 examples/ 範例庫)
+│   ├── draft-hccg-press-release/    # 新竹市政府新聞稿撰寫與雙軌語料同步 Skill
 │   ├── generate-english-lecture/    # 全方位英語精讀講義生成引擎 (TOEIC/IELTS/TOEFL/General 四軌)
 │   ├── organize-english-vault/      # Obsidian 英文知識庫架構整理與 Frontmatter 稽核 Skill
 │   └── archive/                     # 歷史技能快照封存 (單一 .md，避免 Agent 誤觸)
@@ -96,6 +98,7 @@
 | `convert-vocabulary-to-obsidian` | 英文教材單字轉 Obsidian 結構化筆記 | General / Gemini / Antigravity | `v1.2.0` | [`skills/convert-vocabulary-to-obsidian/SKILL.md`](skills/convert-vocabulary-to-obsidian/SKILL.md) | 依例句情境分組、目標詞粗體高亮，全面改採雙向鏈結與層級標籤，內建考試講義品質檢核與零表情符號格式 |
 | `audit-course-markdown`      | Markdown 課程講義審核、校對與修訂改寫 | General / Gemini / Antigravity | `v1.0.0` | [`skills/audit-course-markdown/SKILL.md`](skills/audit-course-markdown/SKILL.md)         | 深度稽核講義疏漏、技術錯誤、YAML 規範並產出訂正改寫版                            |
 | `draft-government-memo`     | 公文簽呈與便簽生成                    | General / Gemini / Antigravity | `v1.0.0` | [`skills/draft-government-memo/SKILL.md`](skills/draft-government-memo/SKILL.md)         | 依來函自動生成簽或便簽草稿，支援派員參訓表單與模組化範例庫 (examples/)           |
+| `draft-hccg-press-release`  | 新竹市政府新聞稿撰寫與語料同步        | General / Gemini / Antigravity | `v1.0.0` | [`skills/draft-hccg-press-release/SKILL.md`](skills/draft-hccg-press-release/SKILL.md)   | 依據竹市府五大新聞體例撰寫新聞稿，內建首長語錄人工覆寫層與 `sync_corpus.py` 增量更新機制 |
 | `generate-english-lecture`  | 全方位英語精讀與檢定講義生成引擎      | General / Gemini / Antigravity | `v2.3.0` | [`skills/generate-english-lecture/SKILL.md`](skills/generate-english-lecture/SKILL.md)     | 具備雙模輸入識別（生語料 vs. 既有講義）、四軌分流與 **Series 書籍連載疊加**（完整路徑導航、Book MOC），落實內容繼承鐵律與二階段品管 |
 | `audit-english-lecture`     | 英文精讀講義獨立複審與品管校正        | General / Gemini / Antigravity | `v1.1.0` | [`skills/audit-english-lecture/SKILL.md`](skills/audit-english-lecture/SKILL.md)           | 透過獨立上下文執行考題唯一正解盲測、IPA 音標與連音語流校驗、搭配詞審查、Series 完整路徑驗證與四軌模組稽核 |
 | `organize-english-vault`    | Obsidian 英文知識庫架構整理與 Frontmatter 稽核 | General / Gemini / Antigravity | `v1.1.0` | [`skills/organize-english-vault/SKILL.md`](skills/organize-english-vault/SKILL.md)       | 對齊四軌與 Series 書籍連載規格，支援 TOEIC/IELTS/TOEFL/General 歸檔、YAML 稽核及搬家後完整路徑 Wikilink 同步修復 |
@@ -122,6 +125,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `cambridge-dictionary-lookup` | 劍橋雙解詞典快速查詢 | 語言學習 / 閱讀輔助 | Chrome MV3 (Context Menu) | `v1.0.0` | [`browser-extensions/cambridge-dictionary-lookup/`](browser-extensions/cambridge-dictionary-lookup/README.md) | 選取網頁文字後透過右鍵選單，快速直達劍橋官方繁體中文雙解詞典查詢釋義與例句。 |
 | `anti-logout-assistant` | 防登出雙模式助手 | 工作生產力 / 連線維持 | Chrome MV3 (Alarms + Observer) | `v2.3.0` | [`browser-extensions/anti-logout-assistant/`](browser-extensions/anti-logout-assistant/README.md) | 支援 e等公務園雙軌維持（MutationObserver 0秒即時攔截彈窗、Session 探測）與一般網頁定時重整之雙模式工具。 |
+| `hccg-scraper-ext` | 新竹市府新聞擷取器 | 市政語料蒐集 / 爬蟲 | Chrome MV3 (ActiveTab + Scripting) | `v1.1.0` | [`browser-extensions/hccg-scraper-ext/`](browser-extensions/hccg-scraper-ext/README.md) | 擷取新竹市政府官網列表與新聞內文，自動辨識五大分類並支援限量增量匯出 JSON 供語料同步。 |
 
 ---
 

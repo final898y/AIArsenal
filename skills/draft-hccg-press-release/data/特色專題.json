@@ -1,0 +1,691 @@
+{
+  "type": "batch_articles",
+  "sourceUrl": "https://www.hccg.gov.tw/hccg/app/know/query?module=municipalnews&id=30122&startDate=&endDate=&startUpDate=&endUpDate=&dataClass=&selectArticleType=14&issueClass=&keyword=&page=0&pageSize=15&_csrf=a958a050-142c-44df-be0f-87db8984ad52",
+  "scrapedAt": "2026-11-29T03:20:57.785Z",
+  "totalFound": 15,
+  "successCount": 15,
+  "errorCount": 0,
+  "articles": [
+    {
+      "listTitle": "教育部教學卓越獎揭曉！竹市水源國小奪金、東園附幼摘銀 探索在地與生命教育 展現「新竹好學」創新實力",
+      "listMeta": [
+        "發布日期：115-11-21",
+        "更新日期：115-11-21",
+        "發布單位：教育處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=3823a5a0-b7cf-4539-a691-f73ca9831eda",
+      "title": "教育部教學卓越獎揭曉！竹市水源國小奪金、東園附幼摘銀 探索在地與生命教育 展現「新竹好學」創新實力",
+      "summary": "新竹市教育再傳捷報！教育部「115年度教學卓越獎」獲獎名單昨(20)日在基隆表演藝術中心揭曉，新竹市水源國小與東園國小附設幼兒園從全國參賽團隊中脫穎而出，分別榮獲金質獎及銀質獎殊榮。兩校分別以跨領域在地探究及幼兒生命教育為核心，將生活場域轉化為學習教室，透過創新課程設計與實踐，展現竹市深耕特色教育的豐碩成果。",
+      "content": "新竹市教育再傳捷報！教育部「115年度教學卓越獎」獲獎名單昨(20)日在基隆表演藝術中心揭曉，新竹市水源國小與東園國小附設幼兒園從全國參賽團隊中脫穎而出，分別榮獲金質獎及銀質獎殊榮。兩校分別以跨領域在地探究及幼兒生命教育為核心，將生活場域轉化為學習教室，透過創新課程設計與實踐，展現竹市深耕特色教育的豐碩成果。\n\n教育處表示，市府持續推動「新竹好學」教育願景，從學前教育到十二年國教，積極投入教育資源，支持學校發展特色課程、營造優質學習環境。兩校同時分別獲得教學卓越獎金質獎及銀質獎，不僅肯定教學團隊長期投入課程研發與教學創新的努力，也彰顯竹市多元教育發展的成果。市府將持續支持各校發揮教育特色，讓每位孩子都能在適性、多元的環境中安心學習、探索成長。\n\n水源國小 「FLOW教學家」團隊以《福流學家 玩在地覓源頭》方案獲得金質獎。團隊以學生學習需求為核心，透過跨領域教師共備與課程滾動修正，整合不同學科專業，設計貼近學生生活經驗的學習內容。課程帶領孩子走出教室、深入社區，尋訪小農、請益耆老，並串聯大學、市府及在地夥伴，將國樂涵養、食農教育、水文探究與科技應用融入教學，讓學生從真實生活情境中發現問題、動手實作，培養跨域思考及解決問題的能力，實踐以在地為起點的深度學習。\n\n東園附幼「園動力」教學團隊以《愛的Zoo上我和你》課程，榮獲銀質獎肯定。團隊巧妙結合「東園」與新竹市立動物園的連結，以「場域即教室」為理念，帶領幼兒走進動物園，透過實地踏查、訪談及觀察，認識動物生命故事，從喜愛動物進一步學習尊重生命與關懷環境。課程更融入 「DYES」教學模組，讓幼兒化身小小攝影師、工程師及公民，動手設計環保遊具、創作繪本與動畫，並發起請願行動，將學習轉化為具體的關懷實踐，並將影響力從校園延伸至家庭與社區。\n\n教育處指出，教育的核心在於看見每個孩子的需求，並提供適性發展的機會。水源國小與東園附幼透過貼近生活的課程設計，讓孩子從探索中學習、從實踐中成長，充分展現「新竹好學」的教育精神。市府將持續厚植教育資源，鼓勵各校發展多元特色，讓竹市學子具備面向未來、接軌世界的能力。",
+      "info": {
+        "發布日期": "115-11-21",
+        "更新日期": "115-11-21",
+        "發布單位": "教育處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573515149715705856&serno=3823a5a0-b7cf-4539-a691-f73ca9831eda&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "水源國小榮獲國小組教學卓越金質獎。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573515149778620416&serno=3823a5a0-b7cf-4539-a691-f73ca9831eda&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "水源國小「FLOW教學家」榮獲教育部教學卓越金質獎。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573515149866700800&serno=3823a5a0-b7cf-4539-a691-f73ca9831eda&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹好學，No child left behind!"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573515149824757760&serno=3823a5a0-b7cf-4539-a691-f73ca9831eda&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "東園國小附幼榮獲幼兒園組教學卓越銀質獎。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573515149799591936&serno=3823a5a0-b7cf-4539-a691-f73ca9831eda&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "東園附幼「園動力」團隊榮獲教學卓越銀質獎。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573515149845729280&serno=3823a5a0-b7cf-4539-a691-f73ca9831eda&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市教學卓越團隊 水源國小及東園國小附幼展現創新教學實力。"
+        }
+      ]
+    },
+    {
+      "listTitle": "動物也過端午節！新竹動物園特製「動物蔬果粽」 結合豐富化設計提升動物福祉",
+      "listMeta": [
+        "發布日期：115-06-20",
+        "更新日期：115-06-20",
+        "發布單位：產業發展處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=d5bf2edf-88b7-4908-a2a5-13859c76844b",
+      "title": "動物也過端午節！新竹動物園特製「動物蔬果粽」 結合豐富化設計提升動物福祉",
+      "summary": "端午佳節不只有民眾吃粽子，新竹市立動物園的動物們也享有專屬端午大餐！端午連假期間（6月19日至21日），新竹動物園正常營業，園方特別依照不同動物的食性與行為習性，量身打造各式特色「動物蔬果粽」，讓動物們在享受美味之餘，也能透過豐富化設計展現自然行為。其中，大明星河馬「樂樂」大口享用巨型葉菜粽的可愛模樣最吸睛，孟加拉虎「睏寶」、紅毛猩猩「雄大」及猴島家族也各自享有專屬應景美食，為園區增添濃濃節慶氛圍。此外，可愛動物區北美浣熊及長鼻浣熊展區環境優化工程已完成正式開放，園區也新增亞達伯拉象龜及擬鱷龜展區，邀請民眾把握連假入園探索。",
+      "content": "端午佳節不只有民眾吃粽子，新竹市立動物園的動物們也享有專屬端午大餐！端午連假期間（6月19日至21日），新竹動物園正常營業，園方特別依照不同動物的食性與行為習性，量身打造各式特色「動物蔬果粽」，讓動物們在享受美味之餘，也能透過豐富化設計展現自然行為。其中，大明星河馬「樂樂」大口享用巨型葉菜粽的可愛模樣最吸睛，孟加拉虎「睏寶」、紅毛猩猩「雄大」及猴島家族也各自享有專屬應景美食，為園區增添濃濃節慶氛圍。此外，可愛動物區北美浣熊及長鼻浣熊展區環境優化工程已完成正式開放，園區也新增亞達伯拉象龜及擬鱷龜展區，邀請民眾把握連假入園探索。\n\n市長高虹安表示，為讓園內動物也能感受端午節氣氛，新竹市立動物園保育員發揮巧思，結合動物照養專業與環境豐富化理念，依據不同物種特性設計專屬特色粽子，不僅兼顧美味與營養，也藉由增加覓食挑戰與探索樂趣，促進動物展現自然行為。\n\n產發處表示，河馬「樂樂」此次享用的是特製「巨大葉菜粽」。保育員利用園區現採香蕉葉包裹青江菜、大陸妹、青椒及大黃瓜等新鮮蔬菜，再以桑樹枝條固定成型。樂樂一看到專屬大粽子便迫不及待開吃，展現驚人的咬合力與食量，還不時抬頭望向遊客與鏡頭賣萌，憨態可掬的模樣成為園區焦點。\n\n產發處提到，孟加拉虎「睏寶」與紅毛猩猩「雄大」則收到充滿挑戰性的「麻布袋抱抱粽」。保育員將食物與乾草藏入耐咬麻布袋中，再以繩索綑綁成粽子造型。睏寶將麻布袋粽視為獵物般撲咬追逐，充分展現掠食者本能；雄大則運用靈巧雙手與觀察力，耐心拆解繩結、取出美食，展現高智慧動物獨有的探索能力，形成有趣對比。\n\n產發處說明，猴島上的馬來猴與台灣獼猴家族也熱鬧參與端午派對。保育員以地瓜、紅蘿蔔、麥片及猴餅乾取代糯米，搭配當季蔬果製成內餡，再以月桃葉包裹成色彩繽紛的「五色粽」。當粽子投入展場後，猴群立刻聚集搶食，熟練地剝開葉片尋找喜愛的食材，就連猴寶寶也忍不住湊上前與媽媽分享美食，逗趣畫面讓現場遊客笑聲不斷。\n\n動物園代理園長陳岫女表示，端午節動物饗粽活動不只是節慶應景，更是動物行為豐富化的重要實踐。透過改變食物型態、氣味與取得方式，引導動物運用探索、翻找、撕咬及覓食等自然本能，有助減少刻板行為並提升動物福祉。動物園也持續透過各類主題活動與專業照養措施，打造更貼近動物天性的生活環境，讓民眾在觀察動物自然行為的同時，進一步認識現代動物園在保育、教育與照養上的專業價值。\n\n動物園表示，端午連假期間皆正常開園，6月19日及20日14時30分，園方將於猴島各區投放特製「繽紛五色粽」，讓民眾近距離欣賞猴群享用端午大餐的可愛模樣。同時，可愛動物區完成北美浣熊及長鼻浣熊展區環境優化工程，並新增亞達伯拉象龜及擬鱷龜展示空間，歡迎大小朋友把握連假走訪新竹動物園，與動物們一同歡度端午佳節。",
+      "info": {
+        "發布日期": "115-06-20",
+        "更新日期": "115-06-20",
+        "發布單位": "產業發展處",
+        "分類": "休閒生活"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517695635556405248&serno=d5bf2edf-88b7-4908-a2a5-13859c76844b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹動物園針對不同動物的食性與生活習性，打造特製粽子。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517695635447353344&serno=d5bf2edf-88b7-4908-a2a5-13859c76844b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "大明星河馬「樂樂」開心大口咀嚼「巨大蔬食粽」。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517695635510267904&serno=d5bf2edf-88b7-4908-a2a5-13859c76844b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "聰明的紅毛猩猩則像拆禮物一樣，坐在棲架上細心地解開繩索，手腦並用拆開麻布袋享用美食。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517695635489296384&serno=d5bf2edf-88b7-4908-a2a5-13859c76844b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "老虎一看到麻布袋粽，立刻激發狩獵本能，把粽子當成沙包撲咬、玩耍，展現野性活力。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517695635577376768&serno=d5bf2edf-88b7-4908-a2a5-13859c76844b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "保育員利用地瓜、紅蘿蔔、麥片、猴餅乾充當米飯，加入當季盛產的豐富蔬果，切塊後用園區現採的月桃葉包成小巧玲瓏的「繽紛五色粽」，猴寶寶也搶著吃。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517695635531239424&serno=d5bf2edf-88b7-4908-a2a5-13859c76844b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "可愛動物區的北美浣熊、長鼻浣熊展區環境優化完成正式開放，更新增「亞達伯拉龜」與「擬鱷龜」的展區。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517695635598348288&serno=d5bf2edf-88b7-4908-a2a5-13859c76844b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "針對不同動物的食性與生活習性，打造特製粽子，需使用合適的材料製作才能保證動物吃的開心又安全。"
+        }
+      ]
+    },
+    {
+      "listTitle": "竹市消防局辦草本植物槌球紓壓體驗 高虹安市長：照顧消防同仁身心健康",
+      "listMeta": [
+        "發布日期：115-06-20",
+        "更新日期：115-06-20",
+        "發布單位：消防局"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=a7f9e424-e56c-413f-8b81-289935624f5f",
+      "title": "竹市消防局辦草本植物槌球紓壓體驗 高虹安市長：照顧消防同仁身心健康",
+      "summary": "新竹市政府持續重視消防人員職業安全與健康照護，除強化勤務安全管理、完善職業安全衛生制度外，也積極推動多元身心健康促進措施，打造更友善的消防職場環境。新竹市消防局日前邀請在地花藝工坊「小薇花藝」花藝師江小妍辦理「草本植物槌球工作坊」，透過天然草本植物應用結合手作體驗，協助消防同仁舒緩工作壓力、放鬆身心。活動邀請義消婦女大隊大隊長、同時身兼消防局安全及衛生防護小組成員的徐美惠共同參與，展現消防與義消夥伴攜手關懷身心健康、凝聚團隊向心力的正向能量。",
+      "content": "新竹市政府持續重視消防人員職業安全與健康照護，除強化勤務安全管理、完善職業安全衛生制度外，也積極推動多元身心健康促進措施，打造更友善的消防職場環境。新竹市消防局日前邀請在地花藝工坊「小薇花藝」花藝師江小妍辦理「草本植物槌球工作坊」，透過天然草本植物應用結合手作體驗，協助消防同仁舒緩工作壓力、放鬆身心。活動邀請義消婦女大隊大隊長、同時身兼消防局安全及衛生防護小組成員的徐美惠共同參與，展現消防與義消夥伴攜手關懷身心健康、凝聚團隊向心力的正向能量。\n\n市長高虹安表示，消防人員肩負守護市民生命財產安全的重要使命，長期面對高風險、高壓力及高強度的勤務挑戰，因此市府除了持續投入資源強化消防裝備、改善廳舍環境及精進專業訓練外，更將第一線同仁的身心健康列為重要施政方向。自她上任以來，市府以「制度優化、專業導入、健康支持」為施政主軸，持續推動消防職業安全衛生制度及健康促進措施，希望透過更完善的支持系統，讓消防同仁在安全、健康的環境中安心執勤，進一步提升城市公共安全韌性。\n\n消防局表示，消防工作除須具備高度專業能力與即時應變能力外，也需面對輪班作息及高壓勤務環境，因此身心健康維護格外重要。此次工作坊特別針對有紓壓放鬆需求的同仁規劃辦理，希望透過實用且具療癒效果的課程內容，協助同仁舒緩壓力、提升身心平衡。\n\n課程中，江小妍花藝師介紹多種天然草本植物特性及其於日常生活中的應用方式，讓同仁認識草本植物在放鬆身心與健康促進方面的價值。隨後帶領學員親手製作專屬草本植物槌球，並示範正確使用技巧，透過天然植物香氣與按摩效果，達到舒緩疲勞、放鬆身心的目的。\n\n參與同仁表示，課程兼具實用性與趣味性，不僅學習到天然草本植物相關知識，也在手作過程中獲得療癒與放鬆，紓解平時勤務累積的壓力。徐美惠大隊長亦表示，此類活動有助於促進消防與義消夥伴間的交流互動，增進團隊向心力與凝聚力，共同營造溫暖互助的消防大家庭。\n\n消防局指出，近年來在高市長支持下，持續推動消防人員健康管理與職場關懷措施，除建構完善的職業安全衛生制度外，也陸續規劃心理支持、健康促進課程及多元紓壓活動，全面落實消防職業安全衛生工作中的健康照護面向。未來將持續結合專業資源與民間力量，深化身心健康支持網絡，維護消防同仁身心健康，讓消防夥伴都能以最佳狀態守護市民安全。",
+      "info": {
+        "發布日期": "115-06-20",
+        "更新日期": "115-06-20",
+        "發布單位": "消防局",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517706706656694272&serno=a7f9e424-e56c-413f-8b81-289935624f5f&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市消防局辦草本植物槌球紓壓體驗活動。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517706706707025920&serno=a7f9e424-e56c-413f-8b81-289935624f5f&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市消防局辦草本植物槌球紓壓體驗活動。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517706706681860096&serno=a7f9e424-e56c-413f-8b81-289935624f5f&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市消防局辦草本植物槌球紓壓體驗活動。"
+        }
+      ]
+    },
+    {
+      "listTitle": "《新竹生活》6月號出刊 邀讀者感受竹市限定的動能與美學魅力",
+      "listMeta": [
+        "發布日期：115-06-20",
+        "更新日期：115-06-20",
+        "發布單位：文化局"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=b325e556-e71c-46b4-ad4a-30852f4ea512",
+      "title": "《新竹生活》6月號出刊 邀讀者感受竹市限定的動能與美學魅力",
+      "summary": "豐厚的歷史人文、智慧與科技的匯流、青年的創新活力，共同形塑出新竹市獨特而精緻的生活美學，也讓文化脈動持續在城市各個角落綻放。市長高虹安表示，竹市是座充滿動能與文化韌性的城市，時值畢業季，本期《新竹生活》以全臺唯一跑進動物園的畢業生路跑揭開序幕，結合運動、生態教育與地景，為城市勾勒出全新的美學動能。期盼透過本期刊物，與市民朋友一同看見本市在各領域綻放的生命力，感受專屬於這座城市的盛夏限定魅力。",
+      "content": "豐厚的歷史人文、智慧與科技的匯流、青年的創新活力，共同形塑出新竹市獨特而精緻的生活美學，也讓文化脈動持續在城市各個角落綻放。市長高虹安表示，竹市是座充滿動能與文化韌性的城市，時值畢業季，本期《新竹生活》以全臺唯一跑進動物園的畢業生路跑揭開序幕，結合運動、生態教育與地景，為城市勾勒出全新的美學動能。期盼透過本期刊物，與市民朋友一同看見本市在各領域綻放的生命力，感受專屬於這座城市的盛夏限定魅力。\n\n高市長說，從年輕學子到社會青年、從安心學習到專業訓練，百年來的新竹之光無所不在。近年來，市府團隊更以踏實的腳步，帶領竹市向「安居科技城」的目標穩健前行，不論是在國際體壇奮戰的運動員，還是屏氣凝神創作的彩繪藝術家，都展現了這座城市動靜皆宜的風采。\n\n文化局長王翔郁表示，本期除了記錄畢業生路跑、為秋冬即將登場的城市馬拉松暖身外，也在一生一藝的風景中，探訪靶心和火光下培育國手的搖籃；持續閃耀的還有在達福林匹克運動會（Deaflympics，中文簡稱聽奧）奪得十項全能銀牌的危宇澤，展現超越極限的訓練成果。在生活美學方面，本期帶領讀者品嚐巴西風情和在地窯烤融合的烘焙好味道，搭配驚艷四座的在地佳釀，領略從味覺到視覺的美學實踐；在光速向前的時代，留下佛像彩繪修行的慢工精神；從有限的城市資源打開無限的數位課程邊界。更邀請在書頁閱讀的您，走進北緯24度的香甜，以本季限定的「荔夏派對」享受健行與漫遊的生活樂趣。\n\n文化局補充，《新竹生活》雙月刊本期共發行4,500本，民眾可在竹市各藝文場館、市政府、文化局、圖書館群、新竹車站、主要飯店及台北、桃園、新竹、台中4處高鐵站等90餘處免費取得《新竹生活》；另也歡迎民眾利用手機平板電腦瀏覽月刊電子書，享受即時的閱讀體驗( https://reurl.cc/R2ZkDg )。上述詳情請洽1999市民服務專線或撥打03-5314361 文化局專線。",
+      "info": {
+        "發布日期": "115-06-20",
+        "更新日期": "115-06-20",
+        "發布單位": "文化局",
+        "分類": "文化藝術"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517701667103969280&serno=b325e556-e71c-46b4-ad4a-30852f4ea512&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "《新竹生活》6 月號出刊，與讀者共同探索敢動的城事。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517701667133329408&serno=b325e556-e71c-46b4-ad4a-30852f4ea512&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "在拉起起跑線，跑向動物園的儀式中，為新竹市的畢業生們授予熱血認證的畢業證書。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517701667179466752&serno=b325e556-e71c-46b4-ad4a-30852f4ea512&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "本期帶領讀者看見富禮國中如何成為射箭國手的搖籃，並在火光與玻璃藝術中找到安定學生的力量。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517701667078803456&serno=b325e556-e71c-46b4-ad4a-30852f4ea512&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "贏得聽奧十項全能銀牌，來自成德高中的危宇澤，在報導中留下超級瑪利歐的跳躍。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517701667158495232&serno=b325e556-e71c-46b4-ad4a-30852f4ea512&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "橫跨臺灣、馬來西亞與巴西的楊宜璇和楊高飛（Reinaldo Antonio da Silva），透過揉捏森巴披薩的經歷，分享在新竹成家的點點滴滴。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517701667200438272&serno=b325e556-e71c-46b4-ad4a-30852f4ea512&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "投入耕作的城市農夫呂正祥，把在地風味釀成國際語言。（圖片提供／呂正祥）"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517701667221409792&serno=b325e556-e71c-46b4-ad4a-30852f4ea512&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "臺灣工藝之家－如勝佛藝美術館的陳慧芬娓娓道來，從仿製日本藝品、佛像作品外銷起步至今的歷程。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1517701667246575616&serno=b325e556-e71c-46b4-ad4a-30852f4ea512&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "在實境遊戲《枷好運！都城隍挑戰》中，新竹市立數位實驗高級中學師生們，透過科技打開學習邊界，連結傳統文化和實驗教學的新可能。（圖片提供／新竹市立數位實驗高級中學）"
+        }
+      ]
+    },
+    {
+      "listTitle": "強化獨居長者照顧服務！竹市府辦關懷訪視教育訓練 打造「老幼共好」幸福城市",
+      "listMeta": [
+        "發布日期：115-05-20",
+        "更新日期：115-05-20",
+        "發布單位：社會處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=f3d8ec77-5364-423f-ba16-1c028d9d65b1",
+      "title": "強化獨居長者照顧服務！竹市府辦關懷訪視教育訓練 打造「老幼共好」幸福城市",
+      "summary": "面對超高齡社會來臨，新竹市政府持續升級獨居長者照顧服務，配合衛生福利部115年度「擴大獨居老人服務實施計畫」，針對社政人員、社工、志工、里長及里幹事辦理「關懷獨居老人訪視說明會暨教育訓練」，強化訪視面談、需求評估及風險辨識等專業知能，提升第一線關懷服務量能，攜手打造「老幼共好、幸福友善」城市。",
+      "content": "面對超高齡社會來臨，新竹市政府持續升級獨居長者照顧服務，配合衛生福利部115年度「擴大獨居老人服務實施計畫」，針對社政人員、社工、志工、里長及里幹事辦理「關懷獨居老人訪視說明會暨教育訓練」，強化訪視面談、需求評估及風險辨識等專業知能，提升第一線關懷服務量能，攜手打造「老幼共好、幸福友善」城市。\n\n市長高虹安表示，市府團隊持續落實「老幼共好、幸福友善」施政策略，積極完善長者照顧服務體系。配合中央提供65歲以上單獨生活戶戶籍資料，市府將於今年下半年起，由社會處社工與志工，結合民政體系里長及里幹事，共同進行獨居長者實地訪查，主動了解長者實際居住情形與生活需求，並依需求分級提供關懷訪視、送餐服務、緊急救援及福利資源連結等服務，強化獨居長者照顧支持網絡。\n\n社會處長黃佳婷說明，為擴大獨居老人服務量能，市府今年初即啟動社區志工招募，並自5月下旬起陸續辦理5場次「關懷獨居老人訪視說明會暨教育訓練」，預計共228人參與。課程內容涵蓋訪視技巧、需求評估、關懷溝通及高風險個案辨識等，透過系統化培訓，提升第一線服務人員專業能力與敏感度，讓關懷服務更即時、更到位。\n\n社會處指出，市府除持續完善獨居長者關懷服務機制，也將於提供各項社福服務時，主動發掘長者潛在需求與風險，協助長輩及早獲得適切支持與照顧，讓長者在熟悉的社區中安心生活、幸福安老。\n\n社會處提醒，市民朋友若發現身邊有需要協助或關懷的獨居長者，可撥打1999市民服務專線，或洽社會處03-5352657通報。市府將持續串聯社區力量，強化獨居長者照顧服務，共同守護長輩生活安全與生活品質。",
+      "info": {
+        "發布日期": "115-05-20",
+        "更新日期": "115-05-20",
+        "發布單位": "社會處",
+        "分類": "高齡友善"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1506466190946471936&serno=f3d8ec77-5364-423f-ba16-1c028d9d65b1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市「關懷獨居老人訪視說明會暨教育訓練」課程。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1506466190862585856&serno=f3d8ec77-5364-423f-ba16-1c028d9d65b1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市「關懷獨居老人訪視說明會暨教育訓練」課程。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1506466191017775104&serno=f3d8ec77-5364-423f-ba16-1c028d9d65b1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市「關懷獨居老人訪視說明會暨教育訓練」課程。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1506466190980026368&serno=f3d8ec77-5364-423f-ba16-1c028d9d65b1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市「關懷獨居老人訪視說明會暨教育訓練」課程。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1506466190816448512&serno=f3d8ec77-5364-423f-ba16-1c028d9d65b1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "志工們關懷獨居長者。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1506466190912917504&serno=f3d8ec77-5364-423f-ba16-1c028d9d65b1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "志工們關懷獨居長者。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1506466191047135232&serno=f3d8ec77-5364-423f-ba16-1c028d9d65b1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "志工們關懷獨居長者。"
+        }
+      ]
+    },
+    {
+      "listTitle": "《新竹生活》4月號出刊 聚焦人文、美感與科技 勾勒竹市育才藍圖",
+      "listMeta": [
+        "發布日期：115-04-24",
+        "更新日期：115-04-24",
+        "發布單位：文化局"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=fff46f03-8e61-43c2-86c9-274c45268d18",
+      "title": "《新竹生活》4月號出刊 聚焦人文、美感與科技 勾勒竹市育才藍圖",
+      "summary": "新竹市擁有深厚的歷史發展底蘊，是北臺灣歷史發展悠久的城市之一。近年來，市府團隊結合高科技產業聚落優勢，落實幸福宜居的施政方針，透過友善育兒、科學教育與青年發展等多面向策略，並導入深厚的美學養分，將創新思維融入城市文化脈絡，持續推動竹市成為育才、留才的魅力城市。文化局表示，《新竹生活》4月號以「孕育明日人才的進行式」為題，透過深入的城市觀察，展現竹市如何在厚實的文化沃土上，持續激盪出跨世代的傳承與創新。",
+      "content": "新竹市擁有深厚的歷史發展底蘊，是北臺灣歷史發展悠久的城市之一。近年來，市府團隊結合高科技產業聚落優勢，落實幸福宜居的施政方針，透過友善育兒、科學教育與青年發展等多面向策略，並導入深厚的美學養分，將創新思維融入城市文化脈絡，持續推動竹市成為育才、留才的魅力城市。文化局表示，《新竹生活》4月號以「孕育明日人才的進行式」為題，透過深入的城市觀察，展現竹市如何在厚實的文化沃土上，持續激盪出跨世代的傳承與創新。\n\n市長高虹安表示，竹市具備科技與人文共融的獨特體質，近年市府團隊透過館舍探訪、展覽策畫與深度活動體驗，持續為這座科技城注入人文關懷，並在市民日常中累積美感能量。為了進一步深化場館、藝文與各世代師生的連結，市府致力推動更美好的參訪體驗，積極整合各館舍及地方特色資源，推出「館館探索」實境解謎遊戲，期盼透過多媒介的文化轉譯，讓博物館的文化教育向下扎根，為市民與孩子營造更具深度與趣味的城市學習場域。\n\n文化局表示，本期《新竹生活》深入探索城市中各種孕育人才的進行式。詳細介紹黑蝙蝠中隊文物陳列館推出的首部劇本殺活動，如何將歷史轉化為具有帶入感的劇情；此次專訪在新竹成長的插畫家羅寗，分享家鄉作為她作畫起點的感觸；並走進工程師雲集的金山面，在時空畫筆中尋找慢活的藝術；也探索AI影像分析與數位敘事時代下的女性臉孔。在傳統技藝傳承方面，向讀者介紹文化部認定的小木作匠師─莊傳興藝師的木藝人生，帶領讀者在漆藝微整形之處，仔細觀察小木作累積的文化厚度；從甫獲選的竹風好市集優選品牌中，望見職人熱情傳遞的風城新日常。此外，以竹市特派員掀起粉藍旋風的皮卡，也成為活化市政、玩轉城市形象的話題焦點，本期詳細介紹新一代市政萌主誕生和帶領竹市迎向國際的故事。\n\n文化局說明，《新竹生活》雙月刊本期共發行4,500本，民眾可在竹市各藝文場館、市政府、文化局、圖書館群、新竹車站、主要飯店及台北、桃園、新竹、台中4處高鐵站等90餘處免費取得《新竹生活》；另也歡迎民眾利用手機平板電腦瀏覽月刊電子書，享受即時的閱讀體驗( https://reurl.cc/bdYZlX )。上述詳情請洽1999市民服務專線或撥打03-5314361文化局專線。",
+      "info": {
+        "發布日期": "115-04-24",
+        "更新日期": "115-04-24",
+        "發布單位": "文化局",
+        "分類": "文化藝術"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1497045268120473600&serno=fff46f03-8e61-43c2-86c9-274c45268d18&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "《新竹生活》4月號出刊，從人文、科技和美學的故事，訴說孕育明日人才的進行式。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1497045268174999552&serno=fff46f03-8e61-43c2-86c9-274c45268d18&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "文化局推出四館舍實境解謎，從破關集章的遊戲，帶給市民另一種認識博物館的方式。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1497045268204359680&serno=fff46f03-8e61-43c2-86c9-274c45268d18&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "黑蝙蝠中隊文物陳列館，以檔案解謎的劇本殺特展與互動體驗，讓故事穿越時代走進市民日常。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1497045268258885632&serno=fff46f03-8e61-43c2-86c9-274c45268d18&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "插畫家羅寗引領讀者回望她最初的童年，與在高翠路上作畫的起點。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1497045268292440064&serno=fff46f03-8e61-43c2-86c9-274c45268d18&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "高采琳繪製的人文美食地圖，深獲在地居民喜愛。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1497045268233719808&serno=fff46f03-8e61-43c2-86c9-274c45268d18&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "曾鈺涓擔任《IT IS LIGHT 這就是光》展覽策展人，引導民眾認識科技和美感生活的連結。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1497045268359548928&serno=fff46f03-8e61-43c2-86c9-274c45268d18&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "本期向讀者介紹文化部認定的小木作匠師─莊傳興藝師的木藝人生。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1497045268325994496&serno=fff46f03-8e61-43c2-86c9-274c45268d18&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "以竹市特派員掀起粉藍旋風的皮卡，成為活化市政、玩轉城市形象的話題焦點。"
+        }
+      ]
+    },
+    {
+      "listTitle": "關懷獨居長者防詐騙！竹市稅務局推稅籍異動即時通 暖心守護不動產",
+      "listMeta": [
+        "發布日期：115-03-15",
+        "更新日期：115-05-06",
+        "發布單位：稅務局"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=8ad48438-5e22-4d9e-82b5-ed7c0f181e38",
+      "title": "關懷獨居長者防詐騙！竹市稅務局推稅籍異動即時通 暖心守護不動產",
+      "summary": "近年詐騙或冒名登記案件頻傳，造成民眾重大損失。為守護市民不動產安全，新竹市稅務局積極推動「稅籍異動即時通」服務，並自即日起針對全市持有不動產的獨居長者，展開主動輔導措施，防範不法集團的詐騙行為。",
+      "content": "近年詐騙或冒名登記案件頻傳，造成民眾重大損失。為守護市民不動產安全，新竹市稅務局積極推動「稅籍異動即時通」服務，並自即日起針對全市持有不動產的獨居長者，展開主動輔導措施，防範不法集團的詐騙行為。\n\n市長高虹安表示，為防範不動產詐騙風險，鼓勵民眾申請「稅籍異動即時通」服務。當土地或房屋在申報土地增值稅、契稅進入「收件」程序時，系統將自動以簡訊、電子郵件或地方稅網路申報Line推播方式發送通知，協助民眾即時掌握名下不動產異動情形。自114年7月1日上線以來，竹市申請件數累計已達6萬件，臨櫃輔導件數更居非六都之冠，協助市民守護不動產安全。\n\n稅務局長蘇蔚芳表示，為強化不動產交易安全，稅務局與地政事務所跨機關合作，全國首創推出「稅籍及地籍異動即時通」一站式申請服務，民眾僅需於稅務局或地政事務所送件，即可同步完成稅籍及地籍異動即時通申請，亦可使用自然人憑證、已註冊健保卡登入「地方稅網路申報作業系統」線上申請，省時又便利。\n\n稅務局分享，一位80歲的林奶奶因兒女都在國外進修，近日看到詐騙猖獗的新聞後深感焦慮，特地跨縣市前往稅務局尋求協助。林奶奶雖有高度的防詐意識，卻因不熟悉網路操作流程，遭遇困難，所幸在朱姓同仁耐心引導下，順利完成申請。林奶奶事後特別來信表達感謝，「幸好有朱小姐的幫助，很快就辦好了，很感恩！」。\n\n稅務局提醒，民眾申請「稅籍異動即時通」服務後，務必於7天內至電子信箱點選驗證信，完成驗證後服務始能正式開通。如有相關疑問，可至新竹市稅務局網站查詢，或撥打03-5225161轉329至334、0800-000321、1999市民服務專線，將有專人為您服務。",
+      "info": {
+        "發布日期": "115-03-15",
+        "更新日期": "115-05-06",
+        "發布單位": "稅務局",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1482571792479424512&serno=8ad48438-5e22-4d9e-82b5-ed7c0f181e38&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹市稅務局助申請稅籍異動即時通（已經過當事人同意刊登）。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1482571792546533376&serno=8ad48438-5e22-4d9e-82b5-ed7c0f181e38&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹市稅務局助申請稅籍異動即時通（已經過當事人同意刊登）。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1482571792517173248&serno=8ad48438-5e22-4d9e-82b5-ed7c0f181e38&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹市林奶奶的感謝信（已經過當事人同意刊登）。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1482571792445870080&serno=8ad48438-5e22-4d9e-82b5-ed7c0f181e38&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "稅籍異動即時通。"
+        }
+      ]
+    },
+    {
+      "listTitle": "落實氣候行動、倡議永續發展！竹市首場氣候變遷市民學堂舊港登場",
+      "listMeta": [
+        "發布日期：115-03-03",
+        "更新日期：115-03-03",
+        "發布單位：環保局"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=e8d7b5b5-b999-42a8-a58e-5196c7e1df02",
+      "title": "落實氣候行動、倡議永續發展！竹市首場氣候變遷市民學堂舊港登場",
+      "summary": "面對全球氣候變遷衝擊，新竹市環保局日前啟動「氣候變遷市民學堂」系列活動，首場活動選定具備獨特地理特性，現為新竹市水患自主防災社區的「舊港島」作為實踐場域，與竹塹社區大學、荒野保護協會合作，融入食物森林、落葉堆肥、認識頭前溪、提燈走讀舊港韌性及結合元宵節慶等元素，帶領民眾從落實於日常的「淨零綠生活」出發，延伸至深度的「氣候調適」，透過實際觀察與體驗，強化社區韌性與減碳意識。",
+      "content": "面對全球氣候變遷衝擊，新竹市環保局日前啟動「氣候變遷市民學堂」系列活動，首場活動選定具備獨特地理特性，現為新竹市水患自主防災社區的「舊港島」作為實踐場域，與竹塹社區大學、荒野保護協會合作，融入食物森林、落葉堆肥、認識頭前溪、提燈走讀舊港韌性及結合元宵節慶等元素，帶領民眾從落實於日常的「淨零綠生活」出發，延伸至深度的「氣候調適」，透過實際觀察與體驗，強化社區韌性與減碳意識。\n\n市長高虹安表示，竹市兼具高度都市化發展與沿海生態環境，必須要重視氣候變遷所帶來的降雨不均、極端溫度及海平面上升等挑戰，唯有持續推進完善的節能減碳措施與建設，同時強化民眾的參與意識，才能全面因應。期望透過氣候變遷市民學堂系列活動，引導民眾學習可行的減緩與調適策略，落實氣候行動，共同打造兼具都市發展與環境共生的宜居永續城市。\n\n環保局長江盛任說明，此次活動強調「在地化」與「感官體驗」的結合，例如竹塹社區大學的島港豐巢團隊解說食物森林及落葉堆肥，並讓民眾親身體驗將落葉轉化後的沃土，施灑回食物森林中，展示有機質循環的魅力，減少化肥使用與實踐永續飲食，讓淨零價值能真正落實於土壤與日常環境之中。\n\n環保局提及，首場氣候變遷市民學堂活動特別邀請荒野保護協會新竹分會劉月梅榮譽理事長，引導民眾深入認識頭前溪流域的人文、地理與生態，以及舊港島作為感潮帶沙洲，為杜絕氣候變遷下所面臨的積淹水風險，進而積極建置滯洪空間、增高護岸等治水相關工程，守護永續環境。\n\n島港豐巢專案經理王志仁補充，活動結合元宵佳節，利用在地構樹皮製作成低碳提燈，將循環經濟理念轉化為指尖的藝術，活動並安排提燈夜遊，不僅走讀頭前溪流域的歷史，更讓參與民眾實地觀察島上的排水系統與避難措施，將抽象的「氣候調適」具象化為日常的防災準備，希望大家都能成為推動城市韌性的重要種子。\n\n參與活動的莊先生感動地說，以前覺得氣候變遷是很遙遠的科學名詞，但透過實際參與活動，親手觸摸到落葉轉化的沃土，才發現原來每個人在生活中能夠落實循環再利用，就是對地球最好的回饋，特別是看到舊港島如何從歷史港口轉變為與生態共榮的基地，也對這片土地有了更深的情感連結。\n\n環保局指出，為持續深化環境永續觀念，未來將持續辦理涵蓋各項淨零議題與調適策略之宣導及培訓課程，攜手民眾落實聯合國永續發展目標SDG13氣候行動，朝淨零綠生活邁進，透過持續學習與實踐，提高環境品質，打造幸福友善的「安居科技城」。",
+      "info": {
+        "發布日期": "115-03-03",
+        "更新日期": "115-03-03",
+        "發布單位": "環保局",
+        "分類": "環境保護"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478223467017932800&serno=e8d7b5b5-b999-42a8-a58e-5196c7e1df02&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "食物森林雨水回收系統"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478223467085041664&serno=e8d7b5b5-b999-42a8-a58e-5196c7e1df02&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "落葉推肥解說"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478223467189899264&serno=e8d7b5b5-b999-42a8-a58e-5196c7e1df02&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "製作完成構樹提燈"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478223467143761920&serno=e8d7b5b5-b999-42a8-a58e-5196c7e1df02&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "製作構樹提燈"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478223466980184064&serno=e8d7b5b5-b999-42a8-a58e-5196c7e1df02&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "認識香草植物"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478223467043098624&serno=e8d7b5b5-b999-42a8-a58e-5196c7e1df02&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "認識頭前溪流域"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478223467219259392&serno=e8d7b5b5-b999-42a8-a58e-5196c7e1df02&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "環島步道及護岸堤防"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478223467114401792&serno=e8d7b5b5-b999-42a8-a58e-5196c7e1df02&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "舊港食物森林"
+        }
+      ]
+    },
+    {
+      "listTitle": "六六大順「營」新春！竹市府推春節飲食6大類6守則 助市民健康過好年",
+      "listMeta": [
+        "發布日期：115-02-14",
+        "更新日期：115-02-14",
+        "發布單位：衛生局"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=a95ffb53-fff3-47f1-be94-c7d07c66db36",
+      "title": "六六大順「營」新春！竹市府推春節飲食6大類6守則 助市民健康過好年",
+      "summary": "農曆春節將至，家家戶戶忙著準備豐盛年菜，在享受團圓氣氛之餘，如何兼顧營養及健康也是一大課題。對此，新竹市社區營養推廣中心特別推出「春節飲食6大類6守則」，包括每天早晚一杯奶、每餐水果拳頭大、菜比水果多一點、飯跟蔬菜一樣多、豆魚蛋肉一掌心及堅果種子一茶匙；讓市民朋友春節期間能依循「我的餐盤6口訣」，均衡攝取6大類食物，六六大順「營」新春，健康安心一整年。",
+      "content": "農曆春節將至，家家戶戶忙著準備豐盛年菜，在享受團圓氣氛之餘，如何兼顧營養及健康也是一大課題。對此，新竹市社區營養推廣中心特別推出「春節飲食6大類6守則」，包括每天早晚一杯奶、每餐水果拳頭大、菜比水果多一點、飯跟蔬菜一樣多、豆魚蛋肉一掌心及堅果種子一茶匙；讓市民朋友春節期間能依循「我的餐盤6口訣」，均衡攝取6大類食物，六六大順「營」新春，健康安心一整年。\n\n市長高虹安表示，市府重視市民朋友的營養健康，持續實踐「老幼共好、健康安心」施政理念，推出「春節飲食6大類6守則」，配合春節飲食習慣，強調均衡且適量的飲食，讓市民朋友能在過年期間享受美味佳餚的同時，也能兼顧自身及家人的營養及健康，提醒過年期間除了吃得營養也要記得運動，一起健康迎新年。\n\n衛生局長陳厚全指出，春節期間常會出現飲食不均衡的狀況，無形之中讓身體增加不少負擔，過年期間還是要維持均衡飲食及運動，用藥安全及食物保存也要特別注意，一同在重要節慶安心享受歡聚的時光。\n\n竹市社區營養推廣中心指出，以「我的餐盤」為基礎，配合春節飲食習慣推出「春節飲食6大類6守則」，包含「每天早晚一杯奶，營養滿分鈣充足」，鮮乳、奶粉、優酪乳等乳品類，一天兩杯240毫升可以提供人體一天所需一半的鈣質，是營養價值很高的食物。「每餐水果拳頭大，適時適量最適當」，橘子、柳丁等柑橘類水果及鳳梨，不僅具有吉祥、旺來的寓意，也富含維生素C及膳食纖維，建議每餐約一個拳頭大小的份量或是七八分滿的切塊水果即可。\n\n竹市社區營養推廣中心提到，「菜比水果多一點，多樣蔬菜更加分」，年菜餐桌上常見大魚大肉，容易缺乏蔬菜量。建議每餐增加多樣化彩色蔬菜，如象徵長壽的長年菜，或是象徵好彩頭的白蘿蔔等，以半葷素取代全葷，不僅能增加飽足感、促進腸胃蠕動，也能讓菜餚更爽口。「飯跟蔬菜一樣多，全榖雜糧來替換」，年菜中常有年糕、米糕、發糕、麻糬等，長者在食用前可先切小塊，要細嚼慢嚥，部分食材可以未精緻全榖雜糧替換。另提醒年節期間應景的甜食，應酌量攝取避免過多，飲品也應選擇無糖飲品或白開水。\n\n竹市社區營養推廣中心說明，「豆魚蛋肉一掌心，增加肌肉不忘動」，豆魚蛋肉類可以提供優質的蛋白質，每餐建議要吃到一個掌心大小的豆魚蛋肉類食物，再搭配適當的運動可以幫助肌肉生長。部分食材可以先處理軟化，讓牙口吞嚥功能較不佳的朋友也能食用。「堅果種子一茶匙，適量攝取不卡油」以瓜子、葵花子、堅果等無調味的堅果種子類作為零食取代糖果，可以減少精緻糖的攝取，但要注意這類食物熱量含量較高，因此建議每餐的量為一茶匙，每天的量是一湯匙。\n\n衛生局提醒，市民朋友處理年菜時依循「要洗手、要新鮮食材、要生熟分開、要徹底加熱、要注意保存溫度」的五要原則，預防食物中毒的發生。同時提醒慢性病患者用藥及飲食要小心，如服用高血脂、高血壓用藥不能吃柑橘類水果、紅麴不能與高血脂用藥一起服用等，如不清楚用藥飲食可向醫師或藥師諮詢，祝福市民朋友安心享受年節美食龍馬精神迎新年。",
+      "info": {
+        "發布日期": "115-02-14",
+        "更新日期": "115-02-14",
+        "發布單位": "衛生局",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1472063705528143872&serno=a95ffb53-fff3-47f1-be94-c7d07c66db36&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹市府推春節飲食6大類6守則，助市民健康過好年。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1472063705586864128&serno=a95ffb53-fff3-47f1-be94-c7d07c66db36&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹市府推春節飲食6大類6守則，助市民健康過好年。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1472063705557504000&serno=a95ffb53-fff3-47f1-be94-c7d07c66db36&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹市府推春節飲食6大類6守則，助市民健康過好年。"
+        }
+      ]
+    },
+    {
+      "listTitle": "《新竹生活》2月號出刊 在科技理性的城市發現新竹感性",
+      "listMeta": [
+        "發布日期：115-02-12",
+        "更新日期：115-02-12",
+        "發布單位：文化局"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d",
+      "title": "《新竹生活》2月號出刊 在科技理性的城市發現新竹感性",
+      "summary": "自新竹科學園區設立以來，科技產業的蓬勃發展吸引了新移民與年輕族群湧入，為這座擁有百年歷史的古城注入多元能量。文化局表示，在科技掛帥的城市表象下，深厚的文化底蘊隨經濟發展日益豐厚精緻。《新竹生活》2月號以「在科技理性的城市，發現新竹感性」為題，呈現竹市科技與美學兼容並蓄的獨特樣貌。",
+      "content": "自新竹科學園區設立以來，科技產業的蓬勃發展吸引了新移民與年輕族群湧入，為這座擁有百年歷史的古城注入多元能量。文化局表示，在科技掛帥的城市表象下，深厚的文化底蘊隨經濟發展日益豐厚精緻。《新竹生活》2月號以「在科技理性的城市，發現新竹感性」為題，呈現竹市科技與美學兼容並蓄的獨特樣貌。\n\n市長高虹安指出，市府團隊秉持「安居科技城」與「美感新竹」的施政願景，透過活化舊城商圈，推動新創與傳統產業的共榮發展。近年來，竹市各項文化設計、藝術策展、市集及品牌活動，將美學從節慶延伸至日常，不僅獲得多座國際獎項肯定，更成功深化市民對城市的參與感。未來市府將持續深耕文化、經濟與科技的整合，構築一座科技、人文、經濟和美感兼具的幸福城市。\n\n文化局說明，本期刊物內容豐富多元，引領讀者從年輕世代盛行的「老錢風」出發，透過理髮送舊和穿新衣的儀式迎接馬年到來；並專訪藝術家劉洋哲，欣賞其在大師啟蒙和密室探索間，馳騁美展的雙軌人生。在生活實踐面向，本期特別規劃府後街、文化街與仁愛街區的漫遊路線，為讀者帶來覓食新靈感；同時報導在類比和數位交織的年代，底片攝影愛好者如何為城市增添色彩；爬梳「五軒一社」到「竹塹整合」的北管文化脈絡，詠嘆城隍廟前北管樂曲的百年守護；在快節奏的城市緩一緩，從店家故事中看見最日常、最真實的城市特質；也用幽默客觀的喜劇思維，回顧過往、展望新年。\n\n文化局補充，《新竹生活》雙月刊本期共發行4,500本，民眾可在竹市各藝文場館、市政府、文化局、圖書館群、新竹車站、主要飯店及台北、桃園、新竹、台中4處高鐵站等90餘處免費取得《新竹生活》；另也歡迎民眾利用手機、平板電腦瀏覽月刊電子書，享受即時的閱讀體驗( https://reurl.cc/GG8QRW )。上述詳情請洽1999市民服務專線或撥打03-5314361文化局專線。",
+      "info": {
+        "發布日期": "115-02-12",
+        "更新日期": "115-02-12",
+        "發布單位": "文化局",
+        "分類": "休閒生活"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379908910387200&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "《新竹生活》2 月號出刊，在科技理性的城市，發現新竹感性。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379908943941632&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "本期帶領讀者跟著「佳純美女裝社」創辦人曾金時，穿越時光的布線找回舊城老錢風。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379909015244800&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「文雅理髮廳」理髮師藍笙淞傳承父親日治時期學習的好手藝。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379909090742272&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "藝術家劉洋哲畫出日常物件中的不平凡。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379908977496064&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「眷村龎」留下兩代之間懷舊家常的老味道。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379909048799232&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "享用甜甜圈度過美好週末是「Weekend Planners 酵想」的開店起點。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379909191405568&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「‘S餐酒館」的外牆帶有異國風情，店內則營造放鬆舒適的用餐環境。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379909149462528&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "低調的外觀是「井家Tea House」給路過民眾的第一印象，擅長透過食材與口感搭配出特色餐點。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379909229154304&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「森寫真機店」是底片愛好者的城市綠洲。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379909120102400&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "國內北管藝術團不定期舉辦活動切磋交流，圖為交流匯演現場。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379909308846080&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "甫落幕的「竹風好市集」廣受好評，讓各界看見最日常、最真實的城市溫度。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1471379909262708736&serno=0f0e6d21-2c0b-4ad0-94e3-c7714e20f72d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "中央公園旁的漢堡店「喜劇收場」以鮮明色調的外觀，帶來正面樂觀的形象。"
+        }
+      ]
+    },
+    {
+      "listTitle": "蓪草之美走進竹市茄苳國小！扎根孩子心中的在地工藝文化",
+      "listMeta": [
+        "發布日期：115-01-24",
+        "更新日期：115-01-24",
+        "發布單位：文化局"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=0da1ce0f-d09b-4085-9dd3-416f1189a35f",
+      "title": "蓪草之美走進竹市茄苳國小！扎根孩子心中的在地工藝文化",
+      "summary": "新竹市文化局114年度攜手蓪草藝文工作室張秀美老師與茄苳國小，將新竹市盛極一時的蓪草產業，結合「蝶舞茄苳」的特色課程，帶領茄苳國小師生由生態解說、蓪草種植認識到手作學習，將蓪草工藝帶入校園，並於學校圖書館辦理展覽，落實「美感新竹」的施政目標。",
+      "content": "新竹市文化局114年度攜手蓪草藝文工作室張秀美老師與茄苳國小，將新竹市盛極一時的蓪草產業，結合「蝶舞茄苳」的特色課程，帶領茄苳國小師生由生態解說、蓪草種植認識到手作學習，將蓪草工藝帶入校園，並於學校圖書館辦理展覽，落實「美感新竹」的施政目標。\n\n市長高虹安表示，「蓪草產業」曾是新竹地區非常重要的經濟來源，潔白的髓心不僅可作為中藥材，也廣泛應用於美術與工藝創作，近年產業雖漸沒落，但應該讓新竹的孩子了解在地的傳統工藝與驕傲，也為將來創新播下種子。茄苳國小擁有得天獨厚的自然環境與生態資源，適宜蓪草生長的地理與氣候條件，此計畫除了安排蓪草的歷史課和種植課外，另設計了24堂的手作課程，透過藝術教育向下扎根，感受傳統工藝的細膩手法，體會珍貴的文化瑰寶，將蓪草工藝之美傳遞下去。\n\n文化局表示，歷史課由蓪草藝文工作室的張秀美老師帶領學童認識蓪草，特別邀請技藝師傅曾素香現場示範「撩草」，將蓪草棒片削成薄薄紙張，讓學童親手觸摸、感受其柔軟細緻的質地。手作課由美術老師沈欣儀示範如何切割蓪草，並結合學校既有的「蝶舞茄苳」校本課程，引導學童在畫布製作蝴蝶、蛙類等作品，讓蓪草工藝結合生態特色。種植課則讓學童分組動手挖土、澆水，親手將蓪草苗輕放入土壤中完成種植，孩子透過體驗式學習，進一步深化對蓪草的認識與情感連結。\n\n蓪草藝文工作室張秀美老師表示，自己與蓪草相遇超過半世紀，由父輩手中接手公司，經歷過蓪草產業的盛放與凋落，自許蓪草絕不能在其手中消失，故積極配合此次合作。此次與文化局和茄苳國小合作將蓪草藝術創作入校，教導學童用蓪草髓心做勞作，讓傳統工藝的種子深植童心，期待一代又一代的學習中，能喚起蓪草工藝的文化記憶並持續傳承。\n\n茄苳國小校長張淑玲表示，她本身為蓪草工藝的種子教師，希望培養學童對美感的認知，感謝文化局及張秀美老師將蓪草這項瀕臨失傳的傳統工藝帶入校園中，讓孩子有機會親近蓪草工藝，期許未來茄苳國小師生成為蓪草推廣堅兵，讓更多人看見蓪草之美，延續其文化生命。\n\n文化局補充，此計畫完成的工藝作品於1月在學校圖書館展出，與師生分享創作成果，也讓孩子獲得成就感，未來也將持續推廣蓪草工藝至更多學校，讓更多莘莘學子體驗蓪草之美。",
+      "info": {
+        "發布日期": "115-01-24",
+        "更新日期": "115-01-24",
+        "發布單位": "文化局",
+        "分類": "文化藝術"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1464515190287503360&serno=0da1ce0f-d09b-4085-9dd3-416f1189a35f&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "《蓪草教育扎根計畫》種植課合影。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1464515190350417920&serno=0da1ce0f-d09b-4085-9dd3-416f1189a35f&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "《蓪草教育扎根計畫》歷史課。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1464515190216200192&serno=0da1ce0f-d09b-4085-9dd3-416f1189a35f&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "沈欣儀老師手作課。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1464515190258143232&serno=0da1ce0f-d09b-4085-9dd3-416f1189a35f&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "張秀美老師教學童如何種植蓪草。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1464515190321057792&serno=0da1ce0f-d09b-4085-9dd3-416f1189a35f&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "學童切割蓪草。"
+        }
+      ]
+    },
+    {
+      "listTitle": "竹市香山濕地棲地復育展成效！三棘鱟幼鱟族群連年穩定現蹤",
+      "listMeta": [
+        "發布日期：115-01-22",
+        "更新日期：115-01-22",
+        "發布單位：產業發展處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=a6d1dbc9-5890-412a-b1b7-c89941798cc2",
+      "title": "竹市香山濕地棲地復育展成效！三棘鱟幼鱟族群連年穩定現蹤",
+      "summary": "新竹市政府進行香山濕地三棘鱟調查至今(115)年將邁入第3年，產發處表示，去(114)年調查記錄30隻次幼鱟，齡期介於5至9齡，顯示族群穩定且持續更新；並記錄到甘藻海草床，穩定生長並持續擴張，這些甘藻提供幼鱟食物，還能提供庇護環境，顯示香山濕地棲地管理措施逐步發揮功效，是準三棘鱟產卵場。",
+      "content": "新竹市政府進行香山濕地三棘鱟調查至今(115)年將邁入第3年，產發處表示，去(114)年調查記錄30隻次幼鱟，齡期介於5至9齡，顯示族群穩定且持續更新；並記錄到甘藻海草床，穩定生長並持續擴張，這些甘藻提供幼鱟食物，還能提供庇護環境，顯示香山濕地棲地管理措施逐步發揮功效，是準三棘鱟產卵場。\n\n市長高虹安表示，香山濕地擁有豐富的生物多樣性，其中賞蟹步道是民眾親近濕地的場域，退潮時可觀察招潮蟹、彈塗魚等潮間帶生物，幸運的話還有機會發現三棘鱟幼鱟；漲潮期間能觀賞步道上優雅的水鳥，歡迎大家一起來看水鳥群飛，找尋三棘鱟蹤跡。提醒民眾多加利用賞蟹步道，避免進入濕地，以減少踩踏對三棘鱟與海草床棲地的干擾與傷害，共同支持濕地生態保育，使香山濕地成為市民與野生動物共享的永續棲地。\n\n產發處長嚴翊琦表示，三棘鱟是國際自然保護聯盟(IUCN)紅色名錄中「瀕危」動物，早期大量分佈於臺灣西岸、北海岸及金門、馬祖、澎湖等離島沿岸，因為海洋汙染、開發等，族群大幅下降，本島偶而有漁民誤捕紀錄。香山濕地民國79年以後即無幼鱟出現紀錄，在紅樹林清除後、109年起，民眾陸續在賞蟹步道目擊幼鱟出現，111年正式調查發現8隻幼鱟，112至114年連年調查，都有連年增加的穩定幼鱟族群，突顯市府團隊推動香山濕地保育成效，讓野生動物族群壯大，成就生態復原。\n\n亞洲大學張筱筠老師指出，香山濕地的幼鱟分布與甘藻海草床範圍高度重疊，海草床能穩定砂質，海草生長密集區底質擁有較高的葉綠素a與有機碳，是維繫底棲無脊椎生物群聚的關鍵。香山濕地近年持續推動紅樹林整治管理與棲地復育工作，逐步使濕地恢復為開闊泥灘，濕地含泥率與有機質含量逐年下降，環境條件回復為適合甘藻及三棘鱟幼鱟生長的場域，同時，濕地底棲生物量也因棲地改善而提升，吸引多樣野生動物利用。\n\n產發處說明，三棘鱟幼鱟其高度依賴海岸濕地，成鱟會在高潮線附近灘地產卵，稚鱟孵化後，移動到潮間帶覓食，並隨著齡期增加，逐漸移往較深水域，成鱟會回歸大海生活，歡迎民眾前往香山濕地欣賞大自然之美，並共同守護得來不易的珍貴海洋環境。",
+      "info": {
+        "發布日期": "115-01-22",
+        "更新日期": "115-01-22",
+        "發布單位": "產業發展處",
+        "分類": "自然生態"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1463769273947131904&serno=a6d1dbc9-5890-412a-b1b7-c89941798cc2&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "幼鱟棲息於香山濕地泥灘潮間帶⽣⻑發育。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1463769273875828736&serno=a6d1dbc9-5890-412a-b1b7-c89941798cc2&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "甘藻海草床可提供幼鱟食物來源與棲息環境。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1463769274035212288&serno=a6d1dbc9-5890-412a-b1b7-c89941798cc2&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "甘藻海草床可提供幼鱟食物來源與棲息環境。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1463769274072961024&serno=a6d1dbc9-5890-412a-b1b7-c89941798cc2&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "幼鱟棲息於泥灘潮間帶⽣⻑發育。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1463769273976492032&serno=a6d1dbc9-5890-412a-b1b7-c89941798cc2&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "漲潮期間，水鳥聚集於賞蟹步道休息。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1463769274005852160&serno=a6d1dbc9-5890-412a-b1b7-c89941798cc2&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "賞蟹步道提供民眾觀察潮間帶生物。"
+        }
+      ]
+    },
+    {
+      "listTitle": "引領AI教育浪潮！竹市2教師獲「數位素養優良教案」雙特優殊榮",
+      "listMeta": [
+        "發布日期：115-01-03",
+        "更新日期：115-01-03",
+        "發布單位：教育處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=3f244ac2-ad91-4bd0-9669-8dd01869da95",
+      "title": "引領AI教育浪潮！竹市2教師獲「數位素養優良教案」雙特優殊榮",
+      "summary": "新竹市政府致力推動數位學習成果豐碩，新竹市光華國中教師王靜鴻與國立新竹女子高級中學教師許庭嘉在教育部114年「數位素養優良教案徵選」中脫穎而出，分別榮獲創新教案全國「特優」，大庄國小教師郭東哲亦榮獲佳作，展現竹市在數位教育與AI領域的卓越實踐能力。",
+      "content": "新竹市政府致力推動數位學習成果豐碩，新竹市光華國中教師王靜鴻與國立新竹女子高級中學教師許庭嘉在教育部114年「數位素養優良教案徵選」中脫穎而出，分別榮獲創新教案全國「特優」，大庄國小教師郭東哲亦榮獲佳作，展現竹市在數位教育與AI領域的卓越實踐能力。\n\n市長高虹安表示，竹市作為科技重鎮，市府團隊始終堅持「新竹好學」教育理念，積極推動數位教育，在AI技術飛速發展的時代，學生除了掌握科技工具，更重要的是培養媒體識讀、假新聞辨識及負責任的數位倫理。此次榮獲特優的兩位老師，一位成功將數位素養融入英語學科，另一位則在生物科學探究中導入AI協作，讓學生在真實的情境中深化思辨能力。\n\n教育處長林立生表示，提升數位教學設計能力是教育政策的核心，此次得獎展現教育現場的創新能量，例如王靜鴻老師的《Are You Sharing Lies?》教案，讓學生在英語課堂中體驗AI生成假新聞的過程，進而學會查證與反思；許庭嘉老師則強調「AI是助手，而不是代筆者」，引導學生在科學實驗中建立論點實證。市府未來將持續挹注資源，支持教師跨領域備課，讓數位工具成為輔助學習的高效鷹架，協助孩子在瞬息萬變的數位社會中保持競爭力與道德感。\n\n教育處指出，這兩項教學實踐充分回應AI時代的教育挑戰，王靜鴻老師透過英語與數位議題的深度融合，證明「學科即素養」的可能性，讓語言學習與判讀力同步提升；教師許庭嘉則展現強大的「跨領域共備成果」，聯合物理、化學、英文科師長共同開設課程，並獲得竹市教師數位輔導團的集體備課支持，將單向講授轉型為引導思考的教學模式，獲獎老師們成功為竹市開闢將數位科技轉化為素養教育的新路徑。\n\n教育處強調，隨著數位素養優良教案的推廣與落實，竹市正朝向全方位數位學習的方向邁進，教育不僅是知識的傳遞，更是在AI加速的環境下，守住「思考」與「負責」的核心價值。市府將持續推動更多高品質的跨域數位課程，讓新竹市的每一位學子都成為優秀的數位公民。",
+      "info": {
+        "發布日期": "115-01-03",
+        "更新日期": "115-01-03",
+        "發布單位": "教育處",
+        "分類": "教育學習"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1456839180763009024&serno=3f244ac2-ad91-4bd0-9669-8dd01869da95&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "許庭嘉老師、王靜鴻老師榮獲114年數位素養優良教案徵選活動-特優（左一新竹女中許庭嘉老師、左三資科司司長吳穎沺教授、右三台中教育大學李政軒教授、右二光華國中王靜鴻老師）。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1456839180599431168&serno=3f244ac2-ad91-4bd0-9669-8dd01869da95&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "論壇分享，許庭嘉老師於臺灣教育科技展EdTech Taiwan主題論壇 現場分享特優教案，解說如何將 AI 轉化為學生探究實驗的教學歷程。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1456839180544905216&serno=3f244ac2-ad91-4bd0-9669-8dd01869da95&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹女中四師共備，「酸與實驗很鹼單」教學團隊，結合AI引導學生進行雙語科學探究，展現跨學科共備成果。由左至右，郭俊廷、許庭嘉、王玉楓、盧作珩老師。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1456839180704288768&serno=3f244ac2-ad91-4bd0-9669-8dd01869da95&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹女中跨國探究， 德國交換生與新竹女中學生共同參與酸鹼相關實驗，並練習利用 AI 工具協助文獻檢索與 CERR 論證撰寫。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1456839180637179904&serno=3f244ac2-ad91-4bd0-9669-8dd01869da95&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "王靜鴻老師課堂，AI生成假新聞，學生分組辨識與討論。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1456839180666540032&serno=3f244ac2-ad91-4bd0-9669-8dd01869da95&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "王靜鴻老師課堂，學生使用行動載具自學。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1456839180737843200&serno=3f244ac2-ad91-4bd0-9669-8dd01869da95&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "論壇分享，王靜鴻老師於臺灣教育科技展EdTech Taiwan，受邀分享主題:Are you sharing lies?你今天「分享」了嗎？"
+        }
+      ]
+    },
+    {
+      "listTitle": "竹市西門、水源國小國際學伴相見歡！邱臣遠代理市長：打造迷你智慧聯合國",
+      "listMeta": [
+        "發布日期：114-12-14",
+        "更新日期：114-12-14",
+        "發布單位：教育處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=14bbfbbd-f760-45ed-ac35-a19caa79fcc9",
+      "title": "竹市西門、水源國小國際學伴相見歡！邱臣遠代理市長：打造迷你智慧聯合國",
+      "summary": "新竹市西門國小與水源國小日前舉行「ICL國際學伴相見歡」實體交流活動，兩校師生熱情迎接來自美國、日本、芬蘭、奧地利、以色列及澳洲等國際學伴，將平時在線上進行的跨國視訊交流，延伸到充滿歡笑與溫暖的實體互動。教育處表示，水源國小以悠揚的國樂演奏展現本土文化魅力，西門國小則透過「松果彩繪」凝聚合作情誼，讓校園瞬間化身為充滿活力與文化火花的「迷你聯合國」，為孩子們的心中種下國際友誼的種子。",
+      "content": "新竹市西門國小與水源國小日前舉行「ICL國際學伴相見歡」實體交流活動，兩校師生熱情迎接來自美國、日本、芬蘭、奧地利、以色列及澳洲等國際學伴，將平時在線上進行的跨國視訊交流，延伸到充滿歡笑與溫暖的實體互動。教育處表示，水源國小以悠揚的國樂演奏展現本土文化魅力，西門國小則透過「松果彩繪」凝聚合作情誼，讓校園瞬間化身為充滿活力與文化火花的「迷你聯合國」，為孩子們的心中種下國際友誼的種子。\n\n代理市長邱臣遠表示，西門國小與水源國小的孩子們熱情地與來自世界各地的學伴交流，不僅是教育部「國際學伴計畫」的成功典範，更是竹市推動數位雙語政策和國際教育的重要里程碑。市府透過ICL計畫為孩子們提供最真實的英語口說環境與文化體驗，讓他們從小建立全球視野和跨文化溝通的能力。市府將持續投入資源，擴大國際交流的參與度，確保下一代具備國際競爭力，讓新竹市的教育成果與世界接軌，實踐「讓新竹的孩子，做世界的孩子」的教育願景。\n\n西門國小校長許慶恭指出，學校四年級的孩子們每週五下午都透過線上視訊與學伴交流，培養深厚的情感，這次「相見歡」是將虛擬友誼轉化為實體感動的關鍵時刻。西門國小的孩子們以充滿活力的舞蹈(Soda Pop)點燃現場氣氛，表達對遠道而來朋友的熱烈歡迎。最令人動容的是「松果彩繪」活動，讓大學伴和小學伴們「大手牽小手」，合作完成獨一無二的「可愛小鳥的家」，這種動手做的體驗，不僅考驗了跨語言溝通能力，更在合作過程中建立了默契與信任。許校長強調，孩子們從中學到的不僅是英語詞彙，更是跨文化的尊重、同理心和團隊合作精神，這些珍貴的回憶和經驗將激發他們對國際交流的興趣，實現「與世界更靠近」的學習目標。\n\n水源國小校長陳桂里說明，為了讓國際學伴們體驗最具台灣特色的在地文化，學校精心安排水源特色「國樂演奏」作為開場。悠揚的國樂旋律吸引來自日本、美國、奧地利、芬蘭等學伴的目光，成功展現了中華文化的獨特魅力，同時也讓國際學伴「零距離體驗」國樂樂器，在水源同學的指導下，親手試奏二胡、琵琶等樂器，瞬間拉近了距離。陳校長說，這次交流活動不僅成功地將「世界帶進水源」，讓孩子們親身感受到多元文化的衝擊與融合，也讓水源國小的在地特色「分享給了世界」，是雙向文化交流最美好的展現。\n\n教育處表示，西門國小與水源國小的國際學伴活動圓滿成功，證明竹市師生在推動科技、人文與國際教育方面的努力與成效，實踐新竹好學核心精神，ICL計畫作為優質的交流平台，不僅有效提升學生英語學習的動機，更增進對多元文化的瞭解。市府未來將持續擴大推動ICL等智慧國際交流計畫，並鼓勵更多學校參與，培養竹市學生成為具備國際視野的未來人才，為孩子的學習旅程開創無限可能。",
+      "info": {
+        "發布日期": "114-12-14",
+        "更新日期": "114-12-14",
+        "發布單位": "教育處",
+        "分類": "教育學習"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1449587426807779328&serno=14bbfbbd-f760-45ed-ac35-a19caa79fcc9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "大學伴與小學伴進行松果彩繪創作，大手牽小手畫面暖心又充滿創意。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1449587426765836288&serno=14bbfbbd-f760-45ed-ac35-a19caa79fcc9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "水源國小致贈紀念品，象徵友誼與文化交流圓滿成功。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1449587426845528064&serno=14bbfbbd-f760-45ed-ac35-a19caa79fcc9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "水源國小師生與來自各國的國際學伴大合照，共同留下珍貴又難忘的交流紀念。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1449587426929414144&serno=14bbfbbd-f760-45ed-ac35-a19caa79fcc9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "西門國小學伴與大學伴展示共同完成的松果彩繪作品，跨國情誼在歡樂中定格。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1449587426891665408&serno=14bbfbbd-f760-45ed-ac35-a19caa79fcc9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "西門國小舉辦松果彩繪活動，師生與國際學伴們共同合作，教室充滿活力與幸福感。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1449587426711310336&serno=14bbfbbd-f760-45ed-ac35-a19caa79fcc9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "國際學伴專注聆聽水源國小同學介紹國樂器，親身體驗中華文化魅力。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1449587426962968576&serno=14bbfbbd-f760-45ed-ac35-a19caa79fcc9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "國際學伴學習操作國樂器，現場示範與同學互動，氣氛熱絡有趣。"
+        }
+      ]
+    },
+    {
+      "listTitle": "從田野到餐桌！竹市水源社區共耕共食 實踐永續生活傳遞愛",
+      "listMeta": [
+        "發布日期：114-11-21",
+        "更新日期：114-11-21",
+        "發布單位：社會處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=8e115ee3-1b32-4518-b93a-a4baec3aa427",
+      "title": "從田野到餐桌！竹市水源社區共耕共食 實踐永續生活傳遞愛",
+      "summary": "從田野到餐桌，從母語到情感！新竹市水源社區以「共耕共食傳遞愛」為主軸，在新竹市政府「社區培力補助計畫」支持下，推動「目看、耳聽、手作、喙講、逍遙學老工夫，體會社區母語傳承作伙來好酒沉甕底」的理念。社會處表示，水源社區以活潑多元的方式結合母語學習與在地食材體驗，讓孩子透過「看、聽、做、講」的互動課程，親近土地、認識家鄉語言與飲食文化，體會「講母語、食在地」的生活智慧。",
+      "content": "從田野到餐桌，從母語到情感！新竹市水源社區以「共耕共食傳遞愛」為主軸，在新竹市政府「社區培力補助計畫」支持下，推動「目看、耳聽、手作、喙講、逍遙學老工夫，體會社區母語傳承作伙來好酒沉甕底」的理念。社會處表示，水源社區以活潑多元的方式結合母語學習與在地食材體驗，讓孩子透過「看、聽、做、講」的互動課程，親近土地、認識家鄉語言與飲食文化，體會「講母語、食在地」的生活智慧。\n\n代理市長邱臣遠表示，水源社區將母語教育、環境永續與關懷服務結合，展現出社區多元創新能量，是「社區福利化」與「共融發展」的典範。今年市府共補助17案福利社區化型計畫、2案小旗艦計畫與1案政策補助型計畫，共有32個社區參與，累積受益人次超過3,000人。未來市府將持續透過社區培力補助機制，協助各社區發揚在地特色、強化居民連結，讓社區成為幸福生活的基石，打造宜居友善的幸福城市。\n\n社會處表示，活動中孩子們親手採拔韭菜、製作韭菜包，從田間勞作到手作烹飪，全程體驗食材從土地到餐桌的旅程。母語老師與美食達人聯手指導，讓學習不僅停留在課本中，更延伸到真實生活。課程結束後，志工將孩子們親手完成的料理送至獨居長者與行動不便居民家中，讓孩子在分享過程中學習關懷，實踐「共好共食」的精神。這樣的世代交流，不僅延續了傳統美食與母語文化，也深化了社區之間的情感連結，營造出溫暖共融的社區氛圍。\n\n社會處說明，從孩子的學習到長者的照顧，這樣的共耕共食活動，讓社區成為最溫暖的學習場與支持網絡，呼應市府推動「在地共生」政策方向。鼓勵更多市民走進社區，親身參與、實踐關懷，讓愛與文化在土地間持續發芽，讓幸福的滋味在新竹蔓延。",
+      "info": {
+        "發布日期": "114-11-21",
+        "更新日期": "114-11-21",
+        "發布單位": "社會處",
+        "分類": "休閒生活"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1441319810636976128&serno=8e115ee3-1b32-4518-b93a-a4baec3aa427&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市水源社區共耕共食，實踐永續生活傳遞愛。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1441319810586644480&serno=8e115ee3-1b32-4518-b93a-a4baec3aa427&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市水源社區共耕共食，實踐永續生活傳遞愛。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1441319810561478656&serno=8e115ee3-1b32-4518-b93a-a4baec3aa427&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市水源社區共耕共食，實踐永續生活傳遞愛。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1441319810523729920&serno=8e115ee3-1b32-4518-b93a-a4baec3aa427&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市水源社區共耕共食，實踐永續生活傳遞愛。"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

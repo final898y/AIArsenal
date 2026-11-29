@@ -1,0 +1,720 @@
+{
+  "type": "batch_articles",
+  "sourceUrl": "https://www.hccg.gov.tw/hccg/app/know/query?module=municipalnews&id=30122&startDate=&endDate=&startUpDate=&endUpDate=&dataClass=&selectArticleType=17&issueClass=&keyword=&page=0&pageSize=15&_csrf=99d1a9dc-d02a-40dd-9187-181b48736097",
+  "scrapedAt": "2026-11-29T03:32:18.655Z",
+  "totalFound": 15,
+  "successCount": 15,
+  "errorCount": 0,
+  "articles": [
+    {
+      "listTitle": "走進舊城 發現好味！竹市「風漫遊 城有味」成果市集12/6登場 消費滿百送好禮",
+      "listMeta": [
+        "發布日期：115-11-27",
+        "更新日期：115-11-27",
+        "發布單位：產業發展處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=432e921f-d6ea-4586-b66f-9664b4300867",
+      "title": "走進舊城 發現好味！竹市「風漫遊 城有味」成果市集12/6登場 消費滿百送好禮",
+      "summary": "新竹市政府將於12月6日中午12時至17時，在新竹大遠百一樓廣場舉辦「風漫遊 城有味」成果市集，現場集結20個特色攤位，搭配音樂演出、兒童街舞、親子說故事及消費滿額兌換好禮活動，展現「115年舊城商圈再造復興計畫」的輔導成果，邀請市民朋友週末相約逛市集、聽音樂，認識舊城好店，把限量好禮帶回家。",
+      "content": "新竹市政府將於12月6日中午12時至17時，在新竹大遠百一樓廣場舉辦「風漫遊 城有味」成果市集，現場集結20個特色攤位，搭配音樂演出、兒童街舞、親子說故事及消費滿額兌換好禮活動，展現「115年舊城商圈再造復興計畫」的輔導成果，邀請市民朋友週末相約逛市集、聽音樂，認識舊城好店，把限量好禮帶回家。\n\n市府表示，舊城商圈承載著新竹深厚的城市記憶，也是傳統老店傳承與青年創業能量交會的重要場域。面對消費型態及行銷管道轉變，市府今年依據店家實際經營需求，從「店面環境優化」、「數位工具導入」及「創新服務或商品開發」三大面向提供客製化輔導，協助業者改善經營環境、提升行銷效益，並透過服務與商品創新，讓在地特色以更多元的方式走進消費者生活，為舊城商圈注入新活力。\n\n產發處說明，今年輔導成果涵蓋店面空間、數位行銷及創新服務等面向。例如，「豐谷油飯」優化店面環境及作業動線，「名將運動登山用品」改善櫥窗設計與商品陳列，提升店面整體形象；「寧豪翁記滷肉飯」及「一豆屋」由經營者親自入鏡，透過短影音分享美食特色與品牌故事；「草木品花工作室」則運用LINE整合課程諮詢及預約服務，提升顧客聯繫與經營效率。\n\n此外，「三四三農市集商行」以在地酒款「竹塹酒」及地方特色酒品為核心，開發結合酒款故事與酒食搭配的午後酒館服務，展現地方品牌跨域創新的可能。透過多元輔導，協助店家在保留原有特色的同時，發展符合市場需求的新經營模式。\n\n產發處指出，為鼓勵民眾走訪舊城、支持在地店家，活動期間特別規劃兩波消費滿額兌換好禮活動。首先，11月30日至12月6日，民眾至舊城指定合作店家消費，單筆每滿100元即可獲得一般兌換券1張，憑券可兌換平安貼紙組1份，內含「丸事如意」及「黑粉退散」兩款特色貼紙，以趣味文字傳遞順心如意、遠離負能量的祝福。\n\n此外，12月6日成果市集當天也推出限定好禮，民眾於市集攤位單筆消費每滿100元，即可獲得市集兌換券1張，憑券可選擇磁吸冰箱貼1個或平安貼紙組1份。兩項活動兌換時間均為12月6日下午3時至5時，地點在新竹大遠百一樓活動服務台，每人領券及兌換張數不限，惟各項贈品數量有限，送完為止。\n\n市府邀請市民朋友12月6日走進「風漫遊 城有味」成果市集，逛特色攤位、欣賞午後演出，認識舊城店家的轉型成果，也歡迎在活動期間走訪合作店家，以實際消費支持在地品牌。完整合作店家名單、消費好禮辦法及更多活動資訊，請至活動粉絲專頁( https://lihi3.me/793T5 )查詢。",
+      "info": {
+        "發布日期": "115-11-27",
+        "更新日期": "115-11-27",
+        "發布單位": "產業發展處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1575688214042120192&serno=432e921f-d6ea-4586-b66f-9664b4300867&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「風漫遊 城有味」成果市集12/6登場，集結20個特色攤位，消費滿百送好禮。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1575688213920485376&serno=432e921f-d6ea-4586-b66f-9664b4300867&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「風漫遊 城有味」成果市集12/6登場，集結20個特色攤位，消費滿百送好禮。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1575688213954039808&serno=432e921f-d6ea-4586-b66f-9664b4300867&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「風漫遊 城有味」成果市集12/6登場，集結20個特色攤位，消費滿百送好禮。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1575688213975011328&serno=432e921f-d6ea-4586-b66f-9664b4300867&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「風漫遊 城有味」成果市集12/6登場，集結20個特色攤位，消費滿百送好禮。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1575688214016954368&serno=432e921f-d6ea-4586-b66f-9664b4300867&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「風漫遊 城有味」成果市集12/6登場，集結20個特色攤位，消費滿百送好禮。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1575688213995982848&serno=432e921f-d6ea-4586-b66f-9664b4300867&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「風漫遊 城有味」成果市集12/6登場，集結20個特色攤位，消費滿百送好禮。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1575688214063091712&serno=432e921f-d6ea-4586-b66f-9664b4300867&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「風漫遊 城有味」成果市集12/6登場，集結20個特色攤位，消費滿百送好禮。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1575688214084063232&serno=432e921f-d6ea-4586-b66f-9664b4300867&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「風漫遊 城有味」成果市集12/6登場，集結20個特色攤位，消費滿百送好禮。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1575688214105034752&serno=432e921f-d6ea-4586-b66f-9664b4300867&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「風漫遊 城有味」成果市集12/6登場，集結20個特色攤位，消費滿百送好禮。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1575688214126006272&serno=432e921f-d6ea-4586-b66f-9664b4300867&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「風漫遊 城有味」成果市集12/6登場，集結20個特色攤位，消費滿百送好禮。"
+        }
+      ]
+    },
+    {
+      "listTitle": "風城花漾盛典圓滿落幕！首屆2026茶花公主選拔揭曉 卓文萱壓軸獻唱吸引民眾熱情參與",
+      "listMeta": [
+        "發布日期：115-11-21",
+        "更新日期：115-11-21",
+        "發布單位：產業發展處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=108110d9-fbe5-4a10-906e-865293c0892b",
+      "title": "風城花漾盛典圓滿落幕！首屆2026茶花公主選拔揭曉 卓文萱壓軸獻唱吸引民眾熱情參與",
+      "summary": "新竹市年度花卉盛事熱鬧登場！「以花為冠 花young新竹」首屆2026新竹市茶花公主選拔總決賽今(21)日在228紀念公園盛大舉行，由副市長林琨瀚為獲獎佳麗頒獎，見證首屆茶花公主誕生。活動從佳麗走秀、才藝展演到茶花文化問答，充分展現參賽者的自信與魅力，並安排多組精彩表演及茶花主題市集，最後由人氣歌手卓文萱壓軸獻唱，將氣氛推向最高潮，為首屆茶花公主選拔畫下熱鬧圓滿的句點。",
+      "content": "新竹市年度花卉盛事熱鬧登場！「以花為冠 花young新竹」首屆2026新竹市茶花公主選拔總決賽今(21)日在228紀念公園盛大舉行，由副市長林琨瀚為獲獎佳麗頒獎，見證首屆茶花公主誕生。活動從佳麗走秀、才藝展演到茶花文化問答，充分展現參賽者的自信與魅力，並安排多組精彩表演及茶花主題市集，最後由人氣歌手卓文萱壓軸獻唱，將氣氛推向最高潮，為首屆茶花公主選拔畫下熱鬧圓滿的句點。\n\n林副市長表示，首屆茶花公主選拔共有8位優秀佳麗晉級總決賽，經專業評審團審慎評選後，各項得獎名單揭曉，首屆茶花公主由施憶濃奪得，第二名由吳若湄獲得，第三名由彭上容拿下；此外，最佳創意獎、魅力風采獎、時尚造型獎、最佳才藝獎及茶花文化推廣獎，則分別由黃郁雯、林若存、蕭思妤、李芊侑及羅品晴獲獎。\n\n林副市長指出，新竹市不僅擁有科技產業的創新實力，也具備深厚的農業文化與豐富的在地特色，其中茶花產業更是新竹引以為傲的城市品牌，全市茶花種植面積達15公頃、品種超過1600種，年產量更占全台三分之一，在全台茶花產業具有重要地位。\n\n市府希望透過首屆茶花公主選拔，為傳統農業注入年輕創意與活力，以更多元的方式展現茶花文化，吸引不同世代認識新竹茶花，提升在地花卉產業的能見度與品牌價值。\n\n林副市長表示，感謝新竹市農會與所有工作團隊的用心籌辦，以及評審老師的辛勞，每位佳麗願意勇敢站上舞台、盡情展現自我，都是值得肯定的成果。期盼脫穎而出的茶花公主，未來能成為新竹茶花文化及城市品牌的最佳代言人，積極參與農業文化推廣，讓茶花之美走進更多民眾的生活，帶動地方花卉產業發展。\n\n新竹市農會總幹事陳學立表示，活動除精彩的選拔賽事，也規劃多元舞台演出，由民富國小舞蹈班、太鼓秀、「花花的魔法氣球」、MOMO親子台小紅莓姊姊及歌手肆月、劉學甫輪番登場，並邀請人氣歌手卓文萱擔綱壓軸演出，以動人歌聲炒熱現場氣氛。首屆茶花公主的誕生，將於12月19日茶花季活動為新竹市農業做最佳的代言，歡迎大家一起來共襄盛舉。\n\n現場也集結25攤特色攤商，打造茶花主題市集，並規劃DIY手作體驗、趣味闖關、拍貼機及打卡兌換現金券等豐富互動活動，讓民眾在欣賞表演、感受茶花魅力之餘，也能享受親子同遊的樂趣。\n\n市府強調，將持續整合地方農業、文化、觀光及城市特色，透過多元活動與創新行銷，深化新竹在地品牌形象，讓更多人看見新竹除了科技產業實力，也擁有豐富的人文底蘊、農業特色與生活魅力，進一步創造地方產業加值及觀光發展契機。",
+      "info": {
+        "發布日期": "115-11-21",
+        "更新日期": "115-11-21",
+        "發布單位": "產業發展處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573641402095505408&serno=108110d9-fbe5-4a10-906e-865293c0892b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "2026新竹市茶花公主選拔總決賽圓滿落幕。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573641402150031360&serno=108110d9-fbe5-4a10-906e-865293c0892b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "副市長林琨瀚頒發首屆茶花公主第一名。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573641402171002880&serno=108110d9-fbe5-4a10-906e-865293c0892b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市農會理事長郭瑞誠頒發茶花公主第二名。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573641402120671232&serno=108110d9-fbe5-4a10-906e-865293c0892b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市農會總幹事陳學立頒發茶花公主第三名。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573641402053562368&serno=108110d9-fbe5-4a10-906e-865293c0892b&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "人氣歌手卓文萱壓軸獻唱，為活動畫下熱鬧圓滿句點。"
+        }
+      ]
+    },
+    {
+      "listTitle": "2026根與芽濕地嘉年華登場！從認識自然出發 多元體驗培養生態保育觀念",
+      "listMeta": [
+        "發布日期：115-11-21",
+        "更新日期：115-11-21",
+        "發布單位：產業發展處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=c6fa1ad5-341f-4b07-bf56-59a42e255167",
+      "title": "2026根與芽濕地嘉年華登場！從認識自然出發 多元體驗培養生態保育觀念",
+      "summary": "新竹市政府持續推動環境教育，攜手臺灣珍古德協會辦理「2026根與芽濕地嘉年華」，今(21)日於新竹市香山濕地海洋保育教育中心熱鬧登場，以「用行動守護濕地」為主題，結合生態探索、創意展演及多元體驗，邀請學子走入自然，認識香山濕地豐富的生態資源，並將環境保育觀念轉化為日常行動。",
+      "content": "新竹市政府持續推動環境教育，攜手臺灣珍古德協會辦理「2026根與芽濕地嘉年華」，今(21)日於新竹市香山濕地海洋保育教育中心熱鬧登場，以「用行動守護濕地」為主題，結合生態探索、創意展演及多元體驗，邀請學子走入自然，認識香山濕地豐富的生態資源，並將環境保育觀念轉化為日常行動。\n\n副市長林琨瀚表示，香山濕地是新竹市珍貴的自然資產，也是北臺灣重要的濱海濕地，孕育招潮蟹、彈塗魚及三棘鱟等生物，更是候鳥重要的棲息與覓食環境。市府長期致力於濕地保育及環境教育，透過香山濕地海洋保育教育中心，提供市民認識海洋、親近自然的場域，結合跨域合作、校園教育及公民參與，讓生態保育融入日常生活，今年也獲頒「臺灣永續行動獎」金獎肯定。\n\n林副市長指出，根與芽濕地嘉年華今年邁入第2年，期盼透過多元體驗與寓教於樂的活動，引導孩子認識香山濕地生態，從小培養珍惜自然、愛護環境的觀念，讓永續保育意識向下扎根。\n\n珍古德協會執行長郭雪貞指出，「根與芽計畫」由珍古德博士於1991年發起，是全球性的環境教育計畫，鼓勵年輕世代關懷環境、動物及社區，透過自身力量帶來正向改變。今年香山濕地根與芽計畫以「建立連結、探索學習、勇敢行動及慶祝分享」四個步驟為引導，帶領孩子從觀察生活周遭的自然環境出發，進一步將對生態的認識與關懷化為具體行動。\n\n活動也以招潮蟹、彈塗魚及有「活化石」之稱的三棘鱟為主題，透過學生創意發想、展演及互動體驗，展現學習成果，分享對濕地生態的獨特觀察。\n\n市府產業發展處表示，守護濕地可以從生活中的小事做起，包括減少使用一次性塑膠用品、落實資源回收及珍惜水資源；走訪濕地時，也應遵守保育規範，不任意進入潮間帶或干擾野生動物，以友善方式親近自然。歡迎市民朋友走訪香山濕地海洋保育教育中心，一同認識濕地、親近自然，為下一代留下更美好的永續環境。",
+      "info": {
+        "發布日期": "115-11-21",
+        "更新日期": "115-11-21",
+        "發布單位": "產業發展處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573626435954806784&serno=c6fa1ad5-341f-4b07-bf56-59a42e255167&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "2026根與芽濕地嘉年華活動大合影。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573626435933835264&serno=c6fa1ad5-341f-4b07-bf56-59a42e255167&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "副市長林琨瀚致詞。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573626435912863744&serno=c6fa1ad5-341f-4b07-bf56-59a42e255167&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "活動以「用行動守護濕地」為主題，多元體驗培養生態保育觀念。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573626435866726400&serno=c6fa1ad5-341f-4b07-bf56-59a42e255167&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "活動以「用行動守護濕地」為主題，多元體驗培養生態保育觀念。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573626435891892224&serno=c6fa1ad5-341f-4b07-bf56-59a42e255167&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "活動以「用行動守護濕地」為主題，多元體驗培養生態保育觀念。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1573626435833171968&serno=c6fa1ad5-341f-4b07-bf56-59a42e255167&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "活動以「用行動守護濕地」為主題，多元體驗培養生態保育觀念。"
+        }
+      ]
+    },
+    {
+      "listTitle": "竹市第22屆特教美展登場！普特學生同場參賽 林琨瀚副市長：讓每個孩子綻放光彩",
+      "listMeta": [
+        "發布日期：115-11-18",
+        "更新日期：115-11-18",
+        "發布單位：教育處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=df7b2ba6-c3b8-4b44-a7fc-51f6a07724bc",
+      "title": "竹市第22屆特教美展登場！普特學生同場參賽 林琨瀚副市長：讓每個孩子綻放光彩",
+      "summary": "邁入第22年的「新竹市特殊教育學生美術比賽得獎作品美展」，今(18)日上午於新竹市演藝廳舉行開幕式，舊社國小舞蹈團活力表演為美展揭開序幕，5位得獎學生代表分享創作歷程，展現豐沛創意與藝術熱情，副市長林琨瀚與各級學校校長、教育夥伴及貴賓共同欣賞孩子們的精彩創作，今年以「跨越礙，擁抱愛」為主題，今日起展出至21日，為期4天。",
+      "content": "邁入第22年的「新竹市特殊教育學生美術比賽得獎作品美展」，今(18)日上午於新竹市演藝廳舉行開幕式，舊社國小舞蹈團活力表演為美展揭開序幕，5位得獎學生代表分享創作歷程，展現豐沛創意與藝術熱情，副市長林琨瀚與各級學校校長、教育夥伴及貴賓共同欣賞孩子們的精彩創作，今年以「跨越礙，擁抱愛」為主題，今日起展出至21日，為期4天。\n\n林副市長表示，市府始終重視每位孩子的受教權益，持續打造友善、包容且適性的學習環境，讓普特融合的成果處處開花。教育部最新公布的「地方政府特殊教育績效評鑑」結果，新竹市整體評鑑榮獲「優等」，其中「鑑定、安置及輔導」、「課程及教學」及「特殊教育支援、資源及經費編列」三大分項也全數獲評「優等」，展現市府、學校及第一線特教夥伴長期投入的成果。\n\n林副市長表示，115年度市府投入7.9億元特殊教育經費，積極推動特教資源升級，包含增聘專業心評人員、強化專業團隊、特教助理員支持服務、改善無障礙設施設備環境、增進特殊教育教學資源與輔具設備等面向，透過「增編經費、增加師資、優化福利、簡化行政」四大策略，持續減輕教育現場負擔，提升特殊教育服務品質，讓每位孩子都能獲得適切的學習支持，安心學習、適性發展，在友善且充滿支持的教育環境中，找到屬於自己的發光舞台。\n\n林副市長指出，每個孩子都有獨特的天賦與潛能，藝術不僅是表達自我的方式，更是與世界連結的重要橋梁。市府每年舉辦特教美展，鼓勵孩子勇敢展現自我，也讓社會看見多元生命的精彩。自112年起，新竹市更持續將特教美展優秀作品送往美國姊妹市庫柏蒂諾(Cupertino)市圖書館展出，讓孩子們的創作登上國際舞台，實踐「讓新竹的孩子，做世界的孩子」的教育願景。\n\n市府教育處表示，本屆美展分為繪畫、漫畫及電腦繪圖三大類，參賽對象涵蓋幼兒園至高中階段的特教生及一般生，共選出321件得獎作品，其中103件為各組前三名作品，在展場公開展出。作品題材多元、風格各異，充分展現孩子們豐富的想像力與藝術才華，也有學生連續多年參賽，透過一次次創作累積經驗、突破自我。\n\n教育處補充，特教美展不僅是藝術成果的展現，更是孩子建立自信、發揮潛能的重要舞台。邀請市民朋友把握4天展期前往新竹市演藝廳欣賞作品，以鼓勵與支持陪伴孩子展現自信，共同感受藝術的溫暖與感動。",
+      "info": {
+        "發布日期": "115-11-18",
+        "更新日期": "115-11-18",
+        "發布單位": "教育處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1572485451518840832&serno=df7b2ba6-c3b8-4b44-a7fc-51f6a07724bc&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市特殊教育學生美術比賽得獎作品美展開幕。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1572485451539812352&serno=df7b2ba6-c3b8-4b44-a7fc-51f6a07724bc&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市特殊教育學生美術比賽得獎作品美展開幕。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1572485451472703488&serno=df7b2ba6-c3b8-4b44-a7fc-51f6a07724bc&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "林琨瀚副市長致詞。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1572485451577561088&serno=df7b2ba6-c3b8-4b44-a7fc-51f6a07724bc&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "林琨瀚副市長欣賞孩子們的精彩創作。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1572485451497869312&serno=df7b2ba6-c3b8-4b44-a7fc-51f6a07724bc&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "林琨瀚副市長欣賞孩子們的精彩創作。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1572485451556589568&serno=df7b2ba6-c3b8-4b44-a7fc-51f6a07724bc&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "林琨瀚副市長欣賞孩子們的精彩創作。"
+        }
+      ]
+    },
+    {
+      "listTitle": "聯合國總部展出作品跨海來竹市！高虹安市長：以藝術串聯國際交流與在地關懷",
+      "listMeta": [
+        "發布日期：115-11-13",
+        "更新日期：115-11-13",
+        "發布單位：文化局"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=9061d9ea-013f-447e-9a4e-7c1b59878e58",
+      "title": "聯合國總部展出作品跨海來竹市！高虹安市長：以藝術串聯國際交流與在地關懷",
+      "summary": "新竹市政府主辦、策展人楊素敏策劃的《靈魂的回聲：慈悲的符號》即日起至116年1月24日於新竹市美術館展出。此次展覽集結臺美藝術家、詩人及在地公益團體，透過手語、點字、影像、雕塑及多感官互動，將國際藝術交流與在地關懷相互結合。今(13)日舉辦展覽記者會，市長高虹安出席，邀請市民走進美術館，以不同感官體驗藝術，感受理解與同理的力量。",
+      "content": "新竹市政府主辦、策展人楊素敏策劃的《靈魂的回聲：慈悲的符號》即日起至116年1月24日於新竹市美術館展出。此次展覽集結臺美藝術家、詩人及在地公益團體，透過手語、點字、影像、雕塑及多感官互動，將國際藝術交流與在地關懷相互結合。今(13)日舉辦展覽記者會，市長高虹安出席，邀請市民走進美術館，以不同感官體驗藝術，感受理解與同理的力量。\n\n高虹安市長表示，新竹市兼具歷史文化底蘊與科技創新能量，市府持續推動「美感新竹」施政策略，積極引進國際藝術資源，讓藝術融入市民生活。此次將曾於紐約聯合國總部展出的作品引進新竹，結合在地藝術創作與公益參與，不僅拓展國際藝文交流，也期盼透過藝術跨越語言與感官限制，促進不同族群的理解與尊重，打造多元友善、充滿人文關懷的城市。\n\n高虹安市長說明，臺灣雖非聯合國會員國，但對人類共同處境的關懷從未缺席。此次展覽以跨國藝術合作串聯文學與公益，讓關懷從理念轉化為實際體驗與行動。其中，美國藝術家Miggs Burroughs與Mark Yurkiw的「慈悲的符號」系列作品，以美國詩人艾米莉．狄金森(Emily Dickinson)的詩作〈If I can stop one heart from breaking〉為創作靈感，傳遞對生命的關懷與同理。Miggs Burroughs運用光柵影像技術，讓手語影像隨觀眾觀看角度變化；Mark Yurkiw則將點字融入祈願輪雕塑，透過觸覺傳遞祝福與祈願。\n\n高虹安市長期盼觀眾在欣賞作品之餘，能思考如何在日常生活中關懷身邊的人，無論是一句安慰或主動伸出援手，都可能成為支持他人重新站起來的力量。\n\n高虹安市長表示，此次展覽也是臺美藝術交流的重要成果，邀請美國藝術家與在地藝術家共同參展，包括莊志輝等藝術家，並結合擁有160多年歷史的新竹詩社，展現新竹深厚的文化底蘊與多元藝術能量。新竹市美術館今年延續「日常的未來」年度主題，以「感知轉位」、「內在回聲」及「共存實踐」為三大策展脈絡，透過雕塑、音樂、鏡像、光影、繪畫、木雕及纖維藝術等形式，呈現東西方、古典與當代藝術的對話，探索自我覺察、生命連結，以及人與自然、個體與群體之間的共存關係。\n\n高虹安市長指出，展覽也串聯民間公益資源，邀請財團法人新竹市天主教仁愛基金會院生參與開幕活動，並安排「燦爛之光」團體帶來水晶缽演奏及吟唱，以及王莉如老師帶領龍山寺手語班、Women Salon讀書會成員演出手語詩，透過聲音、肢體與視覺展現藝術共融精神。感謝世界華人工商婦女企管協會新竹分會、仁愛基金會及各界公益團體熱情參與，讓藝術不只停留在展覽空間，更成為連結社會、傳遞關懷的力量。\n\n高虹安市長補充，展覽期間規劃多場藝術交流與體驗活動，11月14日14時至16時舉辦《一摺之間，兩種風景》紙摺光柵影像工作坊，由美國藝術家帶領民眾體驗影像與觀看角度的變化；11月15日上午10時至12時則舉辦《當我們同在一起》藝術家現場共創與交流活動。此外，美術館2樓設置《在指間，創造連結》互動裝置及多感官閱讀空間《詩的回聲》，結合觸覺、文字、影像與聲音，讓不同需求的觀眾都能透過多元方式親近藝術，實踐文化平權。\n\n邀請市民朋友把握展期走進新竹市美術館，透過影像、雕塑、音樂與詩意，探索不同感官所看見的世界，讓藝術成為理解彼此、傳遞關懷的橋梁。更多展覽資訊及活動詳情，請至新竹市美術館臉書粉絲專頁( facebook.com/culture.hccg )或新竹市文化局官網( culture.hccg.gov.tw )查詢。",
+      "info": {
+        "發布日期": "115-11-13",
+        "更新日期": "115-11-13",
+        "發布單位": "文化局",
+        "分類": "市政新聞",
+        "《靈魂的回聲": "慈悲的符號》即日起在新竹市美術館展出，市府今日舉行展覽記者會。"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1570700863469522944&serno=9061d9ea-013f-447e-9a4e-7c1b59878e58&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "《靈魂的回聲：慈悲的符號》即日起在新竹市美術館展出，市府今日舉行展覽記者會。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1570700863435968512&serno=9061d9ea-013f-447e-9a4e-7c1b59878e58&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "高虹安市長致詞。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1570700863498883072&serno=9061d9ea-013f-447e-9a4e-7c1b59878e58&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "開場表演。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1570700863524048896&serno=9061d9ea-013f-447e-9a4e-7c1b59878e58&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "展場一隅。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1570700863549214720&serno=9061d9ea-013f-447e-9a4e-7c1b59878e58&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "展場一隅。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1570700863574380544&serno=9061d9ea-013f-447e-9a4e-7c1b59878e58&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "展場一隅。"
+        }
+      ]
+    },
+    {
+      "listTitle": "竹風好市集「日韓連線」11/14登場！高虹安市長邀民眾走訪舊城、品味日韓街頭美食",
+      "listMeta": [
+        "發布日期：115-11-11",
+        "更新日期：115-11-11",
+        "發布單位：城市行銷處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1",
+      "title": "竹風好市集「日韓連線」11/14登場！高虹安市長邀民眾走訪舊城、品味日韓街頭美食",
+      "summary": "這個週末，日本與韓國的街頭風味將在新竹護城河畔相遇。2026竹風好市集將於11月14日至15日在東門城及護城河畔推出「日韓連線」主題，集結烤飯糰、大阪燒、紫菜包飯及辣炒年糕等街頭小吃。現場還有日式和菓子、韓系服飾與日系手作配件，讓民眾從飲食到穿搭，感受兩地各具特色的生活風格。",
+      "content": "這個週末，日本與韓國的街頭風味將在新竹護城河畔相遇。2026竹風好市集將於11月14日至15日在東門城及護城河畔推出「日韓連線」主題，集結烤飯糰、大阪燒、紫菜包飯及辣炒年糕等街頭小吃。現場還有日式和菓子、韓系服飾與日系手作配件，讓民眾從飲食到穿搭，感受兩地各具特色的生活風格。\n\n市長高虹安表示，市府持續透過竹風好市集引進多元特色品牌，結合每週不同主題，讓市集不只是特色商品展售的平台，更成為帶動舊城觀光與商圈發展的重要媒介。此次以日韓文化為主題，將各具特色的街頭料理、甜點及生活選物帶到護城河畔，讓民眾在輕鬆逛市集的同時，也能認識不同國家的飲食文化與設計巧思。歡迎民眾逛完市集後，沿著周邊街巷深入探索，感受新竹舊城的獨特魅力，支持在地店家。\n\n本次日式美食陣容豐富，Yoshoku House推出南蠻蒜爆炸雞，「點點咖啡X我和咖哩麵包」帶來日式咖哩麵包，綺樂燒供應大阪燒與日本炒麵，知日烤飯糰則準備烤飯糰及烤糰子，霧島寿司與歲時亭和菓子也分別帶來日式壽司及特色甜點。韓式美食同樣精彩，宴先推出紫菜包飯，哈奇客手作料理供應韓式炸雞與炸年糕，AIGU及大嘗今韓味小吃則帶來韓式煎餅、辣炒年糕及魚板湯等經典街頭小吃，讓民眾一次品嚐日韓人氣美味。\n\n甜點與飲品也各有特色。日光禾甜可麗餅提供甜、鹹口味，吉烏甜食推出生甜甜圈，覓蒔ダックワーズ売店帶來達克瓦茲與提拉米蘇，現場另有手作奶酪及梅酒。生活選物則涵蓋服飾與手作工藝，包括LEANNA的韓系女裝、Momoko的日系手作髮飾、滿天星馨的日系布作，以及S.Lee Metal Art & Jewellery的手作金工飾品，讓民眾在享用美食之餘，也能尋找獨具風格的生活好物。\n\n高虹安市長指出，竹風好市集自9月5日開市以來，持續透過主題策展及品牌招募吸引民眾走訪，截至11月8日，前10週累計吸引逾27萬人次，創造整體經濟效益約新臺幣2,500萬元，展現市集帶動人潮及地方消費的成果。市府未來將持續整合市集與周邊商圈行銷資源，串聯特色品牌、在地店家及舊城觀光景點，讓市集人潮進一步轉化為商圈消費動能，活絡地方經濟。\n\n「日韓連線」於11月14日至15日16時至21時，在新竹市東門城及護城河畔登場。民眾於市集攤位或指定合作店家單筆消費滿100元，依活動辦法掃描店家專屬QR Code完成集點，即可獲得1點及1次市集抽獎資格，獎項包括Gogoro、iPhone 18 Pro及MacBook Neo等。符合新竹市購物節活動資格者，也可同步參與購物節抽獎，無須重複登錄。活動詳情及出攤品牌名單，可至「竹風好市集」官方網站( https://www.hsinchucitygoods.com )或「跟風玩新竹」FB( https://www.facebook.com/seeinghsinchu )查詢。",
+      "info": {
+        "發布日期": "115-11-11",
+        "更新日期": "115-11-11",
+        "發布單位": "城市行銷處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1569896595149819904&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風好市集「日韓連線」11/14登場，活動資訊EDM。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1569896594973659136&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風好市集「日韓連線」攤位資訊EDM。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1569896594998824960&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風好市集「日韓連線」攤位資訊EDM。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1569896594952687616&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風好市集「日韓連線」攤位資訊EDM。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1569896594927521792&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風好市集「日韓連線」攤位資訊EDM。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1569896594889773056&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風好市集「日韓連線」攤位資訊EDM。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1569896595023990784&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風好市集「日韓連線」攤位資訊EDM。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1569896595103682560&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風好市集「日韓連線」攤位資訊EDM。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1569896595078516736&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風好市集「日韓連線」攤位資訊EDM。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1569896595049156608&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風好市集「日韓連線」攤位資訊EDM。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1569896595124654080&serno=b591f519-b6fd-45b5-ac38-77ae87e4cff1&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風好市集「日韓連線」攤位資訊EDM。"
+        }
+      ]
+    },
+    {
+      "listTitle": "「2026青草湖光影藝術節」盛大開幕！高虹安市長「喚光」點亮湖畔 邀民眾共賞湖光藝術之美",
+      "listMeta": [
+        "發布日期：115-11-07",
+        "更新日期：115-11-07",
+        "發布單位：文化局"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=1b09d443-b1c7-4af5-8349-275e8034eefe",
+      "title": "「2026青草湖光影藝術節」盛大開幕！高虹安市長「喚光」點亮湖畔 邀民眾共賞湖光藝術之美",
+      "summary": "「2026青草湖光影藝術節」開幕典禮今(7)日晚間於青草湖風景區主觀賞區舉行，市長高虹安與新竹市議會議長許修睿、藝術家、表演團隊及貴賓啟動光球，完成「喚光」儀式，宣告以《湖・共生》為主題的藝術節開幕。新竹在地職業舞團艸雨田舞蹈劇場登上水上舞台精彩演出，水舞《共生之環》接續登場，水柱隨音樂升騰，雷射劃破夜色，火焰在湖心綻放，將開幕夜推向高潮。",
+      "content": "「2026青草湖光影藝術節」開幕典禮今(7)日晚間於青草湖風景區主觀賞區舉行，市長高虹安與新竹市議會議長許修睿、藝術家、表演團隊及貴賓啟動光球，完成「喚光」儀式，宣告以《湖・共生》為主題的藝術節開幕。新竹在地職業舞團艸雨田舞蹈劇場登上水上舞台精彩演出，水舞《共生之環》接續登場，水柱隨音樂升騰，雷射劃破夜色，火焰在湖心綻放，將開幕夜推向高潮。\n\n高虹安市長表示，青草湖於1956年完工，至今已陪伴新竹市民走過70個年頭，承載著不同世代的共同記憶。感謝許修睿議長及各界支持，讓市府得以透過創新規劃與藝術展演，為這座充滿歷史故事的湖泊注入嶄新活力，讓市民在熟悉的湖畔欣賞不同以往的風景，重新感受青草湖的自然之美與人文魅力。\n\n高虹安市長提到，藝術節以風、水、科技為三條主軸，吹過湖面的風、映照的湖水，在藝術家手中化為一幕幕光影，讓青草湖展現平常看不到的另一面。新竹是一座有科技、也有溫度的城市，今晚在青草湖看到的，就是最好的例子。\n\n開幕典禮後，高虹安市長沿湖導覽四組光影裝置作品，從蔡宜婷與沃手工作的《光的未來式》、曾令理與偶然設計的《浮光之芽》出發，經映月橋走上于飛島，欣賞米索空間設計的《風漣》及雜波ZAP的《稜鏡》。\n\n高虹安市長表示，參與創作的有在新竹長大的藝術家、住在湖畔的創作者、來自日本的建築師團隊，還有從陽明交大出發的新世代團隊，大家帶著不同的經驗回應同一座湖，也讓青草湖多了好幾種被看見的方式。\n\n高虹安市長說明，藝術節也與國立陽明交通大學合作推動教育共創計畫《聽見青草湖》，由學生在湖畔採集風聲、水流與植物微電訊號，轉譯創作為原創樂章，部分運用於水舞展演配樂，讓年輕世代的創作也能登上湖上舞台。\n\n高虹安市長提到，市府將持續豐富青草湖四季活動，包含水舞展演、暑假期間的環湖小鐵人賽事，以及青草湖秋宴祭，讓青草湖全年都有精彩活動，持續帶動地方觀光與休閒發展。\n\n高虹安市長邀請市民把握展期，帶著家人朋友走訪青草湖，感受不同於白天的湖畔風景，為期三週的水舞及舞蹈表演都有不同的主題，非常令人期待！藝術節即日起展出至11月22日，每日17時至22時點燈，免費開放參觀。今明兩天及11月14日、15日、21日及22日等主場展演日，明湖路775巷及1075巷、明湖路775巷停車場及青草湖停車場將配合活動實施分時段交通管制及禁止停車，請民眾留意市府相關公告。\n\n市府提醒，11月22日19時將搭配水舞演出施放閉幕煙火，映月橋當日15時至20時30分將暫時封閉，禁止行人通行。主場展演日另規劃16時30分至21時免費接駁服務，分別自新竹火車站後站及中華大學南側門停車場發車，每30分鐘一班，建議民眾多加利用接駁車及大眾運輸工具。\n\n此外，市府也於青草湖設置4K高畫質360度全景即時影像鏡頭，讓無法親臨現場的民眾也能透過線上直播，遠端欣賞青草湖環景風光（網址: https://www.youtube.com/live/iVeGn1b_pZ4）。活動詳情可上新竹市文化局網站( https://culture.hccg.gov.tw/ )及新竹市文化局臉書粉絲專頁查詢。\n\n【活動資訊】\n\n點燈時間：11月7日（六）至11月22日（日），每日17:00–22:00，免費參觀（平日僅點燈，無水舞及舞台演出）。\n\n演出日：11月7日（六）開幕場次；11月8日（日）、14日（六）、15日（日）、21日（六）主題展演；11月22日（日）閉幕場次\n\n演出場次（僅限上述6天）：\n\n水舞演出：17:00起每半小時一場，至21:30\n\n艸雨田舞蹈劇場×水舞共演：19:00、20:00（開幕與閉幕日加演21:00）\n\n《湖畔的居民》動物面具快閃音樂會：17:35、18:35、19:35、20:35\n\n閉幕煙火：11月22日（日）19:00\n\n活動地點：新竹市青草湖風景區\n\n免費接駁：演出日16:30–21:00，新竹火車站後站、中華大學南側門停車場，約30分鐘一班（坐滿即發車）",
+      "info": {
+        "發布日期": "115-11-07",
+        "更新日期": "115-11-07",
+        "發布單位": "文化局",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568631480593158144&serno=1b09d443-b1c7-4af5-8349-275e8034eefe&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「2026青草湖光影藝術節」盛大開幕。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568631480622518272&serno=1b09d443-b1c7-4af5-8349-275e8034eefe&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「2026青草湖光影藝術節」盛大開幕。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568631480668655616&serno=1b09d443-b1c7-4af5-8349-275e8034eefe&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "高虹安市長沿湖導覽光影裝置作品。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568631480567992320&serno=1b09d443-b1c7-4af5-8349-275e8034eefe&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "高虹安市長致詞。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568631480693821440&serno=1b09d443-b1c7-4af5-8349-275e8034eefe&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹在地職業舞團艸雨田舞蹈劇場登上水上舞台精彩演出。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568631480643489792&serno=1b09d443-b1c7-4af5-8349-275e8034eefe&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "水舞《共生之環》登場。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568631480710598656&serno=1b09d443-b1c7-4af5-8349-275e8034eefe&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "水舞《共生之環》登場。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568631480735764480&serno=1b09d443-b1c7-4af5-8349-275e8034eefe&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "水舞《共生之環》登場。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568631480756736000&serno=1b09d443-b1c7-4af5-8349-275e8034eefe&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "水舞《共生之環》登場。"
+        }
+      ]
+    },
+    {
+      "listTitle": "「2026新竹童樂會」孔廟巡迴最終站登場！高虹安市長邀親子11/14齊聚大湳雅公園「能量大集結」",
+      "listMeta": [
+        "發布日期：115-11-07",
+        "更新日期：115-11-07",
+        "發布單位：城市行銷處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=1eccd791-6191-4996-a9ce-c2142cee9738",
+      "title": "「2026新竹童樂會」孔廟巡迴最終站登場！高虹安市長邀親子11/14齊聚大湳雅公園「能量大集結」",
+      "summary": "「2026新竹童樂會－皮卡歐嗨YO！」第五場巡迴活動今(7)日於新竹孔廟廣場熱鬧登場，以「夢想能量」為主題，帶來原創YOYO音樂舞台劇《風之城：魔法寶石傳說》巡迴最終演出。由柳丁哥哥、葡萄姐姐帶領大小朋友歡樂唱跳，新竹市特派員皮卡攜手YOYO家族及人氣角色展開尋找魔法寶石的風城冒險。市長高虹安也化身「風之城城主」與大小朋友同樂，透過精彩歌舞、故事情節與趣味互動，引導孩子探索夢想、認識在地文化，現場並規劃多元闖關及親子體驗活動，吸引許多家庭熱情參與。",
+      "content": "「2026新竹童樂會－皮卡歐嗨YO！」第五場巡迴活動今(7)日於新竹孔廟廣場熱鬧登場，以「夢想能量」為主題，帶來原創YOYO音樂舞台劇《風之城：魔法寶石傳說》巡迴最終演出。由柳丁哥哥、葡萄姐姐帶領大小朋友歡樂唱跳，新竹市特派員皮卡攜手YOYO家族及人氣角色展開尋找魔法寶石的風城冒險。市長高虹安也化身「風之城城主」與大小朋友同樂，透過精彩歌舞、故事情節與趣味互動，引導孩子探索夢想、認識在地文化，現場並規劃多元闖關及親子體驗活動，吸引許多家庭熱情參與。\n\n高虹安市長表示，今年市府特別規劃專屬孩子的「2026新竹童樂會」，五場巡迴活動各有不同主題與特色，市府也希望將親子活動帶進城市各個角落，讓孩子在熟悉的生活環境中探索新鮮事物，家長也能透過共同參與，陪伴孩子學習、成長，創造珍貴的親子回憶。\n\n高虹安市長指出，此次孔廟場特別將孔廟歷史及祭孔文化融入舞台劇情節，讓孩子跟隨皮卡及YOYO家族尋找魔法寶石的過程中，自然而然認識新竹在地歷史與傳統文化。新竹孔廟承載城市重要的文化記憶，每年舉辦的祭孔大典更彰顯尊師重道的精神。市府透過孩子喜愛的音樂、戲劇及互動形式，將文化知識轉化為生動有趣的體驗，讓孩子不只從課本認識歷史，也能透過親身參與探索家鄉、認識城市，進一步培養對在地文化的認同。\n\n高虹安市長表示，本場以「夢想能量」為主題，希望鼓勵孩子勇於表達想法、探索興趣，不必急著為未來找到標準答案，而是從每一次嘗試中逐步認識自己。場外規劃「夢想宣告」、「未來職業夢」及「角色配對」3大闖關任務，以及「小小職人秀」、「夢想時光膠囊」2項趣味體驗，讓孩子透過角色扮演認識不同職業，並將自己的心願與期許記錄下來。完成指定挑戰、集滿3個不同關卡章，還可兌換限量活動好禮，增添親子共同參與的樂趣。\n\n高虹安市長補充，隨著五場YOYO音樂舞台劇巡演完成，「2026新竹童樂會」即將迎來11月14日的壓軸盛會！當日將於大湳雅公園舉辦「能量大集結」YOYO明星嘉年華，帶來YOYO LIVE SHOW、卡通明星主題大遊行、親子唱跳及皮卡主題曲千人共舞，還有「超能FUN電基地」、趣味闖關及多元親子體驗，邀請全國親子家庭一起集結五大成長能量，延續童樂會的歡樂氣氛。活動自10時至16時30分，免費入場，歡迎大小朋友踴躍參加，一起跟著皮卡大聲說「歐嗨YO！」。更多資訊請追蹤新竹市政府官網及城市行銷處「跟風玩新竹」Facebook粉絲專頁( https://www.facebook.com/seeinghsinchu )。",
+      "info": {
+        "發布日期": "115-11-07",
+        "更新日期": "115-11-07",
+        "發布單位": "城市行銷處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568544085084475392&serno=1eccd791-6191-4996-a9ce-c2142cee9738&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「2026新竹童樂會」孔廟巡迴最終站登場，活動大合影。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568544085034143744&serno=1eccd791-6191-4996-a9ce-c2142cee9738&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「2026新竹童樂會」孔廟巡迴最終站登場，活動大合影。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568544085013172224&serno=1eccd791-6191-4996-a9ce-c2142cee9738&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "高虹安市長化身「風之城城主」與大小朋友同樂。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568544084983812096&serno=1eccd791-6191-4996-a9ce-c2142cee9738&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "柳丁哥哥、葡萄姐姐帶領大小朋友歡樂唱跳。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568544085063503872&serno=1eccd791-6191-4996-a9ce-c2142cee9738&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "柳丁哥哥、葡萄姐姐帶領大小朋友歡樂唱跳。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568544085109641216&serno=1eccd791-6191-4996-a9ce-c2142cee9738&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "現場規劃多元闖關及親子體驗活動。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1568544085130612736&serno=1eccd791-6191-4996-a9ce-c2142cee9738&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "現場規劃多元闖關及親子體驗活動。"
+        }
+      ]
+    },
+    {
+      "listTitle": "新竹童樂會最終巡迴場11/7登場！壓軸「能量大集結」11/14嗨翻大湳雅公園 高虹安市長邀親子同樂",
+      "listMeta": [
+        "發布日期：115-11-05",
+        "更新日期：115-11-05",
+        "發布單位：城市行銷處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=df22999d-18a1-4cac-8bd9-6245e8ebb0e9",
+      "title": "新竹童樂會最終巡迴場11/7登場！壓軸「能量大集結」11/14嗨翻大湳雅公園 高虹安市長邀親子同樂",
+      "summary": "「2026新竹童樂會－皮卡歐嗨YO！」系列活動即將迎來精彩的最終篇章！11月7日在新竹孔廟廣場舉辦第五場巡迴活動，也是原創YOYO音樂舞台劇《風之城：魔法寶石傳說》的最終場演出；緊接著於11月14日移師大湳雅公園，盛大舉辦壓軸活動「能量大集結」，帶來YOYO LIVE SHOW主題遊行、卡通明星互動、親子唱跳及皮卡主題曲千人共舞等精彩內容，還有豐富的親子體驗與趣味闖關。市長高虹安邀請全國親子家庭把握最後兩場活動，跟著新竹市特派員皮卡及YOYO家族一起唱跳同樂，為今年的童樂會留下難忘回憶。",
+      "content": "「2026新竹童樂會－皮卡歐嗨YO！」系列活動即將迎來精彩的最終篇章！11月7日在新竹孔廟廣場舉辦第五場巡迴活動，也是原創YOYO音樂舞台劇《風之城：魔法寶石傳說》的最終場演出；緊接著於11月14日移師大湳雅公園，盛大舉辦壓軸活動「能量大集結」，帶來YOYO LIVE SHOW主題遊行、卡通明星互動、親子唱跳及皮卡主題曲千人共舞等精彩內容，還有豐富的親子體驗與趣味闖關。市長高虹安邀請全國親子家庭把握最後兩場活動，跟著新竹市特派員皮卡及YOYO家族一起唱跳同樂，為今年的童樂會留下難忘回憶。\n\n高虹安市長表示，新竹市不僅是一座充滿創新能量的科技城市，更是一座重視兒童成長、支持親子共遊的幸福城市。市府今年首度推出「新竹童樂會」，以「一聲招呼、五場養成、最終集結」為活動主軸，自9月起陸續走進南華國中、東門國小、光武國中及頂埔國小，透過原創音樂舞台劇、主題闖關及親子體驗，陪伴孩子累積健康、勇氣、智慧、創意與夢想五大成長能量。隨著系列活動進入尾聲，市府特別規劃最終巡迴演出及大型親子嘉年華，邀請大小朋友一同完成這趟充滿歡笑與成長的風城冒險。\n\n高虹安市長指出，11月7日於新竹孔廟廣場迎來的第五場巡迴活動，為原創YOYO音樂舞台劇《風之城：魔法寶石傳說》的最終站。本次以「夢想能量」為主題，邀請大小朋友跟著吉祥物皮卡及YOYO家族展開最後一段魔法冒險，透過精彩歌舞、趣味互動與故事情節，陪伴孩子勇敢追尋夢想。場外更規劃「夢想宣告」、「未來職業夢」及「角色配對」3大夢想任務，以及「小小職人秀」、「夢想時光膠囊」2項趣味體驗，鼓勵孩子大聲說出心中夢想，探索未來職業的無限可能，並寫下對未來的期許。當日12時至17時開放任務體驗，14時至17時安排YOYO音樂舞台劇及相關舞台活動，完成指定任務並集滿3個不同關卡章，即可兌換限量好禮。\n\n高虹安市長強調，11月14日的壓軸盛會「能量大集結」將移師大湳雅公園，以更豐富、熱鬧的YOYO明星嘉年華形式，為今年的新竹童樂會畫下圓滿句點。當日14時將帶來YOYO LIVE SHOW主題遊行，由新竹市吉祥物皮卡攜手YOYO家族哥哥姐姐們及卡通明星熱鬧登場，與大小朋友近距離互動；現場亦安排YOYO明星LIVE SHOW、親子唱跳及皮卡主題曲共舞，邀請全場親子隨音樂盡情舞動，集結前五場巡迴累積的成長能量，打造全家大小皆能共同參與的城市親子盛會。\n\n高虹安市長補充，11月14日壓軸童樂會於10時至16時30分辦理，現場除精彩舞台演出外，更規劃「超能FUN電基地」，包含氣墊蹦跳床、皮卡能量畫、奇幻故事屋及夢想熱氣球等多元親子體驗，另有親子二手市集及趣味闖關集章活動，完成指定任務即可兌換限量好禮，讓大小朋友從早玩到晚、滿載而歸。11月7日及14日兩場活動皆為免費入場，歡迎全國親子家庭踴躍參加，一起跟著皮卡大聲說「歐嗨YO！」。更多活動資訊請追蹤新竹市政府官網及城市行銷處「跟風玩新竹」Facebook粉絲專頁( https://www.facebook.com/seeinghsinchu )。",
+      "info": {
+        "發布日期": "115-11-05",
+        "更新日期": "115-11-05",
+        "發布單位": "城市行銷處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567710813261664256&serno=df22999d-18a1-4cac-8bd9-6245e8ebb0e9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹童樂會最終巡迴場11/7登場，壓軸「能量大集結」11/14嗨翻大湳雅公園。"
+        }
+      ]
+    },
+    {
+      "listTitle": "竹風好市集累計近26萬人次突破去年紀錄！本週「青創營業中」11/7登場 高虹安市長邀民眾逛市集挺青年品牌",
+      "listMeta": [
+        "發布日期：115-11-04",
+        "更新日期：115-11-04",
+        "發布單位：城市行銷處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=7c271c09-b451-471b-a935-f5934c249dc8",
+      "title": "竹風好市集累計近26萬人次突破去年紀錄！本週「青創營業中」11/7登場 高虹安市長邀民眾逛市集挺青年品牌",
+      "summary": "讓青年創意走進城市日常，從認識一個品牌開始。2026竹風好市集將於11月7日至8日推出「青創營業中」主題，邀集各地青年創業品牌，搭配新竹在地品牌、多元餐飲與生活選物，讓護城河畔成為分享創業成果、交流品牌理念的場域。市長高虹安邀請民眾把握週末時光，品嚐特色風味、發掘創意好物，認識青年如何將興趣與專長轉化為創業行動。",
+      "content": "讓青年創意走進城市日常，從認識一個品牌開始。2026竹風好市集將於11月7日至8日推出「青創營業中」主題，邀集各地青年創業品牌，搭配新竹在地品牌、多元餐飲與生活選物，讓護城河畔成為分享創業成果、交流品牌理念的場域。市長高虹安邀請民眾把握週末時光，品嚐特色風味、發掘創意好物，認識青年如何將興趣與專長轉化為創業行動。\n\n高虹安市長表示，市府重視青年創業與發展，希望透過竹風好市集，為青年提供接觸市場、累積經營經驗的機會。本週以「青創營業中」為主題，讓創業者直接向民眾介紹產品、分享理念，並從現場互動中了解消費需求。對剛起步的品牌而言，每一次交流與購買，都是持續前進的支持；期待市民在挑選喜歡的商品時，也能看見青年投入創業的努力，陪伴品牌逐步成長。\n\n高虹安市長提到，本週市集集結多元青年創業品牌，其中新竹在地品牌包括「酒匠瘋」及「格芙鬆餅 Gaufre Waffle」，前者以精釀啤酒為主軸，呈現豐富多元的釀造風味；後者主打比利時布魯塞爾鬆餅，搭配手刷抹茶、特色茶飲及咖啡，帶來甜點與飲品的美味組合。除此之外，現場還有各地品牌帶來日式料理、印度美食、台式小吃及各式甜點，生活選物則涵蓋香氛、飾品、編織、植物及手作布物等品項。從舌尖美味到生活美學，民眾不僅能享受豐富的購物與美食體驗，也能近距離認識品牌經營者，聽聽每件商品背後的創意故事與創業理念。\n\n高虹安市長指出，竹風好市集人氣持續攀升，累計參與人次已突破去年全年紀錄。上週落幕的萬聖節主題週結合萬聖大遊行，兩天吸引約4.5萬人次到訪；市集自9月5日開跑至11月1日，累計吸引近26萬人次參與，不僅較去年同期增加約3.35萬人次、成長約15%，更帶動整體經濟效益約2,300萬元，展現市集活動對舊城區人潮及商圈消費的帶動效果。透過每週不同主題讓民眾有機會認識各具特色的品牌，也為舊城街區帶來持續的來訪人潮。本週聚焦青年創業，期待讓更多民眾發現值得支持的新興品牌，將市集的一次相遇，延續為日後再次選購、走訪店家的契機。\n\n2026竹風好市集將持續至11月22日，本週「青創營業中」於11月7日至8日每日16時至21時，在新竹市東門城及護城河畔登場。民眾於市集攤位或舊城區合作店家單筆消費滿100元，依活動辦法掃描店家專屬QR Code，即可獲得1點及1組抽獎序號，有機會抽中Gogoro、iPhone 18 Pro、MacBook Neo等好禮，還能免額外登錄，同步取得新竹市購物節抽獎機會。歡迎民眾相約逛市集、支持青年品牌，享受雙重抽獎好康。更多活動資訊可至「竹風好市集」官網( https://www.hsinchucitygoods.com )或「跟風玩新竹」FB粉絲專頁( https://www.facebook.com/seeinghsinchu )查詢。",
+      "info": {
+        "發布日期": "115-11-04",
+        "更新日期": "115-11-04",
+        "發布單位": "公關新聞科",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567398053864804352&serno=7c271c09-b451-471b-a935-f5934c249dc8&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "2026竹風好市集「青創營業中」攤位地圖。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567398053927718912&serno=7c271c09-b451-471b-a935-f5934c249dc8&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "11月7日至8日將推出「青創營業中」主題。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567398053978050560&serno=7c271c09-b451-471b-a935-f5934c249dc8&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "11月7日至8日將推出「青創營業中」主題。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567398053952884736&serno=7c271c09-b451-471b-a935-f5934c249dc8&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "11月7日至8日將推出「青創營業中」主題。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567398054003216384&serno=7c271c09-b451-471b-a935-f5934c249dc8&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "11月7日至8日將推出「青創營業中」主題。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567398054032576512&serno=7c271c09-b451-471b-a935-f5934c249dc8&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "11月7日至8日將推出「青創營業中」主題。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567398054091296768&serno=7c271c09-b451-471b-a935-f5934c249dc8&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "11月7日至8日將推出「青創營業中」主題。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567398054053548032&serno=7c271c09-b451-471b-a935-f5934c249dc8&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "11月7日至8日將推出「青創營業中」主題。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567398054196154368&serno=7c271c09-b451-471b-a935-f5934c249dc8&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "11月7日至8日將推出「青創營業中」主題。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567398054166794240&serno=7c271c09-b451-471b-a935-f5934c249dc8&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "11月7日至8日將推出「青創營業中」主題。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1567398054129045504&serno=7c271c09-b451-471b-a935-f5934c249dc8&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "11月7日至8日將推出「青創營業中」主題。"
+        }
+      ]
+    },
+    {
+      "listTitle": "2026新竹市立棒球場50週年交流賽11/1登場！會場不提供汽車停車位 免費接駁車、機車停車資訊一次看",
+      "listMeta": [
+        "發布日期：115-10-28",
+        "更新日期：115-10-28",
+        "發布單位：交通處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=3fb60776-ade6-4ea2-b5a7-ef0966f23946",
+      "title": "2026新竹市立棒球場50週年交流賽11/1登場！會場不提供汽車停車位 免費接駁車、機車停車資訊一次看",
+      "summary": "「2026新竹市立棒球場50週年交流賽」將於11月1日盛大登場，為方便球迷及市民朋友前往觀賽，新竹市政府已規劃免費接駁車及周邊機車停放空間，並配合活動人潮實施交通管制。活動當日棒球場周邊不提供汽車停車位，開車的民眾可將車輛停放於晶品城停車場或樹林頭停車場，再轉搭免費接駁車前往；騎乘機車者則可利用棒球場地下停車場及廣州街規劃區域停放。建議民眾提前規劃交通方式及出發時間，讓觀賽行程更加順暢。",
+      "content": "「2026新竹市立棒球場50週年交流賽」將於11月1日盛大登場，為方便球迷及市民朋友前往觀賽，新竹市政府已規劃免費接駁車及周邊機車停放空間，並配合活動人潮實施交通管制。活動當日棒球場周邊不提供汽車停車位，開車的民眾可將車輛停放於晶品城停車場或樹林頭停車場，再轉搭免費接駁車前往；騎乘機車者則可利用棒球場地下停車場及廣州街規劃區域停放。建議民眾提前規劃交通方式及出發時間，讓觀賽行程更加順暢。\n\n市長高虹安表示，今年適逢新竹市立棒球場啟用50週年，市府以「COMEBACK 竹風再起」為主題舉辦交流賽，不僅是慶祝球場50週年的重要活動，也象徵球場改善完成後迎向新的起點。11月1日開幕活動將邀請「姐姐」謝金燕及韓國女團少女時代成員孝淵登台演出，並結合臺、日、韓球隊交流賽事及多元表演，邀請球迷與市民朋友一同感受棒球與音樂交織的熱情。市府也將做好交通疏導及相關配套，提醒民眾事先掌握停車與接駁資訊，共同維護活動期間交通順暢。\n\n高虹安市長指出，11月1日市府將提供往返新竹市立棒球場的免費接駁車，包含新竹火車站線及樹林頭線，方便民眾從指定停車場轉乘前往或搭乘台鐵轉乘前往。去程首班車為8時30分、末班車為19時；回程首班車為10時、末班車為21時。請民眾留意接駁車服務時段，並依現場指引搭乘；如有開幕演出及晚間活動安排，也請預留返程交通時間，避免因人潮集中影響行程。\n\n為維護活動期間行人及車輛安全，市府將於11月1日分時段實施周邊交通管制，請用路人提前留意管制範圍並規劃替代路線，相關措施如下：\n\n一、115年11月1日5時至11月2日5時：\n\n民富街（西大路至少年街）規劃為攤商區，禁止一般車輛進入。\n\n二、115年11月1日8時30分至22時：\n\n（一）民富街178巷、西大路559號一弄規劃為行人徒步區，禁止一般車輛進入。\n\n（二）廣州街（延平路一段至少年街）規劃為機車臨停區，禁止汽車進入。\n\n三、115年11月1日12時至22時：\n\n西大路（民富街至北大路）南下最外側車道規劃為行人徒步區，禁止車輛行駛。\n\n四、115年11月1日18時至22時：\n\n少年街（北大路至經國路）、少年街19巷及民富街(少年街至延平路一段)，禁止汽車進入。\n\n交通處提醒，活動期間周邊道路及停車空間將因人潮增加而較為繁忙，建議開車民眾優先利用晶品城停車場或樹林頭停車場，再轉乘免費接駁車；機車騎士則請依現場標誌及工作人員引導停放。行經管制路段的用路人，請提前改道並配合現場員警及義交人員指揮。市府將持續做好交通疏導與現場引導，也請民眾提前規劃出行方式，讓大家都能安心前往、順利返家。",
+      "info": {
+        "發布日期": "115-10-28",
+        "更新日期": "115-10-28",
+        "發布單位": "交通處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1564854806030323712&serno=3fb60776-ade6-4ea2-b5a7-ef0966f23946&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "2026新竹市立棒球場50週年交流賽，11/1免費接駁車、交管資訊edm。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1564854806114209792&serno=3fb60776-ade6-4ea2-b5a7-ef0966f23946&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "2026新竹市立棒球場50週年交流賽，11/1免費接駁車、交管資訊edm。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1564854806139375616&serno=3fb60776-ade6-4ea2-b5a7-ef0966f23946&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "2026新竹市立棒球場50週年交流賽，11/1免費接駁車、交管資訊edm。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1564854806084849664&serno=3fb60776-ade6-4ea2-b5a7-ef0966f23946&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "2026新竹市立棒球場50週年交流賽，11/1免費接駁車、交管資訊edm。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1564854806059683840&serno=3fb60776-ade6-4ea2-b5a7-ef0966f23946&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "2026新竹市立棒球場50週年交流賽，11/1免費接駁車、交管資訊edm。"
+        }
+      ]
+    },
+    {
+      "listTitle": "日本球星川崎宗則來了！新竹棒球場50週年交流賽11/1開打 高虹安市長邀球迷免費索票見證新竹棒球盛事",
+      "listMeta": [
+        "發布日期：115-10-21",
+        "更新日期：115-10-21",
+        "發布單位：教育處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=3f7a9eb5-9e01-4bbf-b34f-c576b2da5ef9",
+      "title": "日本球星川崎宗則來了！新竹棒球場50週年交流賽11/1開打 高虹安市長邀球迷免費索票見證新竹棒球盛事",
+      "summary": "新竹市立棒球場50週年交流賽再添話題！新竹市政府舉辦「2026新竹市立棒球場50週年交流賽《COME BACK 竹風再起》」，邀請日本栃木金色勇士、韓國職棒尚武鳳凰及國立體育大學棒球隊來新竹交流，地主新竹市城市棒球隊首戰將於11月1日16時迎戰日本栃木金色勇士。曾征戰美國、日本職棒，並以親民幽默形象深受球迷喜愛的日本球星川崎宗則，也確定隨隊來臺參賽，為這場跨國棒球盛事增添亮點，邀請全國球迷把握免費索票機會，走進新竹市立棒球場，感受臺日韓球隊同場競技的熱情。",
+      "content": "新竹市立棒球場50週年交流賽再添話題！新竹市政府舉辦「2026新竹市立棒球場50週年交流賽《COME BACK 竹風再起》」，邀請日本栃木金色勇士、韓國職棒尚武鳳凰及國立體育大學棒球隊來新竹交流，地主新竹市城市棒球隊首戰將於11月1日16時迎戰日本栃木金色勇士。曾征戰美國、日本職棒，並以親民幽默形象深受球迷喜愛的日本球星川崎宗則，也確定隨隊來臺參賽，為這場跨國棒球盛事增添亮點，邀請全國球迷把握免費索票機會，走進新竹市立棒球場，感受臺日韓球隊同場競技的熱情。\n\n市長高虹安表示，新竹市立棒球場自1976年啟用以來，陪伴無數球員與球迷走過半世紀，是許多市民共同的城市記憶。適逢球場50週年，市府以「COME BACK 竹風再起」為主題舉辦交流賽，邀請不同國家與層級的球隊齊聚新竹市，透過國際棒球交流迎接球場改善後的新篇章，也期盼讓更多市民及年輕世代親近棒球、支持在地球隊。\n\n高虹安市長指出，本次來臺的日本栃木金色勇士隸屬日本棒球挑戰聯盟，球隊於2016年成軍、2017年正式投入賽事，並於2019年奪下聯盟總冠軍。最受矚目的球星川崎宗則，1999年獲大榮鷹隊（福岡軟銀鷹隊前身）選中，曾效力日本職棒及美國職棒大聯盟，征戰過水手、藍鳥與小熊等隊，2013年效力藍鳥期間也曾與臺灣投手王建民短暫當過隊友。2019年，川崎宗則曾受邀擔任中華職棒味全龍客座教練兼球員，與臺灣棒球結下淵源；此番再度來臺，將隨栃木金色勇士與臺韓球隊展開交流。\n\n除川崎宗則外，栃木金色勇士投手教練兼球員吉川光夫同樣具備豐富職棒資歷。他曾效力日本職棒北海道日本火腿鬥士、讀賣巨人及埼玉西武獅，2012年效力火腿期間以14勝5敗、1.71防禦率拿下太平洋聯盟防禦率王，2022年起轉戰栃木金色勇士，持續投入球場。兩位具備日職經驗的球員來新竹市交流，也讓球迷有機會近距離感受不同層級與國家棒球文化的魅力。\n\n此次交流賽共有4支隊伍參賽，賽程自11月1日至3日。11月1日（日）上午10時，由韓國尚武鳳凰對戰國立體大台灣啤酒棒球隊；16時舉行開幕戰，由日本栃木金色勇士迎戰新竹市城市棒球隊。11月2日（一）13時30分，由韓國尚武鳳凰對戰日本栃木金色勇士；18時30分，由國立體大台灣啤酒棒球隊對戰新竹市城市棒球隊。11月3日（二）18時30分，則由韓國尚武鳳凰迎戰新竹市城市棒球隊。歡迎球迷朋友把握機會，免費進場觀賽，親臨球場感受臺日韓球隊交流的熱情，為選手加油，共同見證新竹市立棒球場50週年的重要時刻。\n\n市府表示，本次交流賽開放球迷免費進場觀賽，採兩階段索票方式辦理。第一階段為「新竹通」會員優先索票，於10月24日（六）中午12時起至10月25日（日）上午11時59分止開放，限量5,000張，每人每組限取4張；第二階段自10月26日（一）中午12時起至10月31日（六）晚上23時59分止全面開放索票，每人每組同樣限取4張。兩階段皆須於各自截止時間前完成實體取票，逾期未完成者，系統將清票並釋出名額，請民眾留意索票及取票期限。\n\n為維護公平索票秩序及球迷權益，門票不得以任何形式加價、轉售或作為營利用途；如有違反相關規定情形，市府將依活動規範辦理。請民眾透過官方指定管道索票，切勿向不明人士購票或提供個人資料，以免受騙。\n\n新竹通下載及服務連結：https://id.hccg.gov.tw/Home/ScanToDirect\n\n拓元售票頁面：https://tixcraft.com/activity/detail/26_comeback",
+      "info": {
+        "發布日期": "115-10-21",
+        "更新日期": "115-10-21",
+        "發布單位": "教育處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562385515729129472&serno=3f7a9eb5-9e01-4bbf-b34f-c576b2da5ef9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹棒球場50週年交流賽11/1開打，賽程資訊。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562385515926261760&serno=3f7a9eb5-9e01-4bbf-b34f-c576b2da5ef9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "索票資訊。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562385515838181376&serno=3f7a9eb5-9e01-4bbf-b34f-c576b2da5ef9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "索票資訊。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562385515787849728&serno=3f7a9eb5-9e01-4bbf-b34f-c576b2da5ef9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "日本球星川崎宗則確定隨隊來臺參賽（承辦單位勁力行銷提供）。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562385515976593408&serno=3f7a9eb5-9e01-4bbf-b34f-c576b2da5ef9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "日本球星川崎宗則確定隨隊來臺參賽（承辦單位勁力行銷提供）。"
+        }
+      ]
+    },
+    {
+      "listTitle": "竹市農會家政班70週年慶！高虹安市長感謝家政班傳承攜手守護家庭、溫暖農村",
+      "listMeta": [
+        "發布日期：115-10-21",
+        "更新日期：115-10-21",
+        "發布單位：產業發展處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=5d7f292d-6039-4dcf-9a0b-9962fb66dd8d",
+      "title": "竹市農會家政班70週年慶！高虹安市長感謝家政班傳承攜手守護家庭、溫暖農村",
+      "summary": "新竹市農會今(21)日舉辦「115年度家政班70週年紀念慶祝活動」，以「家政70 幸福傳承」為主題，邀集9個家政班班員齊聚一堂，回顧家政推廣工作70年來的發展歷程與溫暖故事。副市長林琨瀚代表市長高虹安出席，與家政班員共同製作70週年紀念拼豆，透過手作體驗與成果分享，見證家政班長年深耕家庭、連結社區的豐碩成果。",
+      "content": "新竹市農會今(21)日舉辦「115年度家政班70週年紀念慶祝活動」，以「家政70 幸福傳承」為主題，邀集9個家政班班員齊聚一堂，回顧家政推廣工作70年來的發展歷程與溫暖故事。副市長林琨瀚代表市長高虹安出席，與家政班員共同製作70週年紀念拼豆，透過手作體驗與成果分享，見證家政班長年深耕家庭、連結社區的豐碩成果。\n\n高虹安市長表示，家政推廣工作歷經70年持續耕耘，陪伴無數家庭成長，也凝聚各家政班的情感與向心力。從手工藝、編織、烘焙，到手工皂、拼布、環保創作及食農教育，家政課程隨著時代不斷創新，始終不變的是班員彼此陪伴、互相學習、共同成長的情誼。家政班不僅是農村與社區的重要支持力量，更是串聯家庭、傳承生活智慧的溫暖據點，市府也向所有長期投入家政推廣工作的班員表達誠摯感謝。\n\n高虹安市長指出，新竹市農會成立迄今已逾百年，長期扮演「農民的銀行、學校、超市」等多元角色，也是市府與農民之間重要的溝通橋梁，而家政班更是農會深入家庭、走進社區的重要窗口。115年度市府補助新竹市農會經費總額逾2,000萬元，較114年度增加近800萬元，展現市府對農業發展及農村生活支持的重視。未來市府將持續與農會攜手合作，強化農民及家政班員的支持網絡，讓農友在產業發展上獲得協助，也讓家政推廣工作持續扎根社區。\n\n高虹安市長強調，市府除支持農業及家政推廣，也持續透過多元福利措施照顧長輩與農友。針對65歲以上領有老農津貼的農友，市府提供農保及健保自付額補助；自今年10月起，敬老卡及愛心卡每月點數提高至1,200點，於農會農民直銷站單次使用上限也提高至300點，並放寬4類對象可由家屬代刷換購，讓長輩更便利地選購新鮮在地農特產品，同時帶動農產品消費，朝「長輩顧健康、農友增收益」的雙贏目標邁進。\n\n新竹市農會表示，本次活動規劃多元豐富，包括9個家政班的成果表演、老照片與家政故事分享、各班特色作品展示及拼豆DIY手作體驗，讓班員透過交流與創作，留下專屬於家政班70週年的紀念。現場另設置幸福留言板，邀請班員寫下參與家政班的心得，以及一路走來最難忘、最感動的人事物，活動結束後也將於農會展示，珍藏家政班共同走過的歲月與回憶。\n\n林副市長轉達高虹安市長對家政班員的問候與祝福，並表示，家政班70年來持續傳承生活智慧、創新課程內容、凝聚班員情誼，透過分享與陪伴，為家庭及社區注入溫暖力量。市府將持續與農會並肩同行，支持家政推廣工作，讓「家政70 幸福傳承」的精神延續下去，攜手打造更有溫度、更具凝聚力的新竹市。",
+      "info": {
+        "發布日期": "115-10-21",
+        "更新日期": "115-10-21",
+        "發布單位": "產業發展處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562321120693063680&serno=5d7f292d-6039-4dcf-9a0b-9962fb66dd8d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "林副市長琨瀚與新竹市農會內湖家政班合影"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562321120609177600&serno=5d7f292d-6039-4dcf-9a0b-9962fb66dd8d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "林副市長琨瀚與新竹市農會科園家政班合影"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562321120584011776&serno=5d7f292d-6039-4dcf-9a0b-9962fb66dd8d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "林副市長琨瀚與新竹市農會前溪家政班合影"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562321120672092160&serno=5d7f292d-6039-4dcf-9a0b-9962fb66dd8d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "林副市長琨瀚及產業發展處嚴處長翊琦體驗70週年紀念拼豆手作"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562321120634343424&serno=5d7f292d-6039-4dcf-9a0b-9962fb66dd8d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "林副市長琨瀚致詞"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562321120722423808&serno=5d7f292d-6039-4dcf-9a0b-9962fb66dd8d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "林副市長琨瀚手持70週年紀念拼豆手作作品與郭理事長瑞誠及家政班員合影"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562321120751783936&serno=5d7f292d-6039-4dcf-9a0b-9962fb66dd8d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市農會竹塹家政班成果作品展示"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1562321120776949760&serno=5d7f292d-6039-4dcf-9a0b-9962fb66dd8d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市農會明賢家政班成果作品展示"
+        }
+      ]
+    },
+    {
+      "listTitle": "COMEBACK 竹風再起！新竹棒球場50週年交流賽11/1登場！高虹安市長：臺日韓球隊齊聚 迎接新竹棒球新篇章",
+      "listMeta": [
+        "發布日期：115-10-19",
+        "更新日期：115-10-20",
+        "發布單位：教育處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=d873041f-0077-40bf-9737-2fec6ca5f12c",
+      "title": "COMEBACK 竹風再起！新竹棒球場50週年交流賽11/1登場！高虹安市長：臺日韓球隊齊聚 迎接新竹棒球新篇章",
+      "summary": "新竹市立棒球場自1976年啟用至今，走過半世紀歲月，承載無數球員與球迷的共同記憶。今(115)年9月球場改善工程正式完工，新竹市政府將於11月1日至3日舉辦「2026新竹市立棒球場50週年交流賽《COMEBACK 竹風再起》」，邀請新竹市城市棒球隊、日本獨立聯盟栃木金色勇士、韓國職棒二軍尚武鳳凰及國立體育大學棒球隊齊聚新竹，展開跨國棒球交流。市府今(19)日在芙洛麗大飯店舉辦賽事啟動記者會，市長高虹安與統一7-ELEVEN獅球員陳聖平、林泓弦及林培緯3位球星共同揭開活動序幕。",
+      "content": "新竹市立棒球場自1976年啟用至今，走過半世紀歲月，承載無數球員與球迷的共同記憶。今(115)年9月球場改善工程正式完工，新竹市政府將於11月1日至3日舉辦「2026新竹市立棒球場50週年交流賽《COMEBACK 竹風再起》」，邀請新竹市城市棒球隊、日本獨立聯盟栃木金色勇士、韓國職棒二軍尚武鳳凰及國立體育大學棒球隊齊聚新竹，展開跨國棒球交流。市府今(19)日在芙洛麗大飯店舉辦賽事啟動記者會，市長高虹安與統一7-ELEVEN獅球員陳聖平、林泓弦及林培緯3位球星共同揭開活動序幕。\n\n此次邀請的3位球星皆與新竹有深厚淵源，林泓弦出生於新竹市、林培緯出生於新竹縣，陳聖平則曾就讀新竹市成德高中，高虹安市長並致贈50週年紀念球衣予3位球星，共同為賽事宣傳，展現新竹棒球人才的傳承與在地連結。市府期盼透過50週年交流賽，迎接球場重新出發的重要時刻，讓球迷重溫經典回憶，共同開啟新竹棒球發展的新篇章。\n\n高虹安市長表示，新竹市立棒球場不只是一座體育場館，更是許多市民成長過程中珍貴的共同記憶，見證臺灣棒球發展的重要時刻，也陪伴無數球員在場上揮灑汗水、追逐夢想。球場歷經整修與改善，市府始終秉持「安全第一、專業優先」原則，針對結構安全、排水系統、人工草皮及相關設施設備持續辦理改善、檢測與驗收，並透過實際測試賽及球員使用回饋，檢視場地運作情形。此外，市府特別邀請國際專業球場檢測機構Labosport進行人工草皮檢測，針對場地平整度、衝擊力及彈跳等項目進行測試，相關項目均通過檢測要求。市府重視市民與球迷的期待，期盼在完善場地設施及相關準備後，讓球員安心比賽、球迷放心進場，為新竹棒球發展奠定更穩固的基礎。\n\n高虹安市長指出，今年適逢新竹市立棒球場啟用50週年，市府以「COMEBACK 竹風再起」為主題舉辦交流賽，不僅是慶祝球場50週年的重要活動，更象徵球場改善完成後重新出發。11月1日開幕活動將邀請「姐姐」謝金燕及韓國女團少女時代成員孝淵登台演出，為50週年交流賽揭開精彩序幕；活動期間也將結合臺日韓球隊對戰及多元表演，打造融合棒球熱情與娛樂魅力的賽事盛會。市府期盼藉由這場交流賽，帶動城市運動風氣，鼓勵更多年輕世代親近棒球，邀請全國球迷走進新竹市立棒球場，共同迎接新竹棒球新篇章。\n\n今年8月31日正式成軍的新竹城市棒球隊，由前兄弟象總教練陳瑞振領軍，教練團包括具有旅外經驗的倪福德、林羿豪，以及吳宗峻、蔡青峰、蔡政宏等教練，全隊共有29名球員，陣容兼具經驗與潛力。球隊近期積極安排練習賽，持續培養默契、尋找最佳陣容，並為接下來參與爆米花棒球聯盟做好準備。\n\n新竹城市棒球隊總教練陳瑞振表示，目前球隊仍處於磨合階段，將把握交流賽機會累積實戰經驗，面對各國球隊也會全力以赴。談到改善完成的新竹市立棒球場，陳瑞振給予高度肯定，直言「除了大巨蛋，新竹球場是臺灣目前最好球場。」球隊也期待在這座具有歷史意義的球場上，展現訓練成果，為新竹球迷帶來精彩表現。\n\n高虹安市長指出，本次受邀參賽的國外球隊各具特色，日本栃木金色勇士隸屬日本棒球挑戰聯盟，成軍10年，曾於2019年奪下聯盟總冠軍，前大聯盟球星川崎宗則及日職球星西岡剛都曾效力該隊；韓國尚武鳳凰由服替代役的球員組成，今年拿下韓職二軍聯賽總冠軍，實力備受關注；國內參賽隊伍國立體育大學棒球隊，去年於大專棒球聯賽獲得亞軍，今年春季聯賽排名第5。透過不同國家、不同層級球隊的交流，將為新竹球迷帶來多元且精彩的棒球對戰。\n\n統一7-ELEVEN獅球員陳聖平、林泓弦及林培緯也分享與新竹棒球的深厚淵源。陳聖平表示，高中時期就讀新竹市成德高中，當時曾在尚未改建的新竹市立棒球場練球，能在職棒球場訓練，對年輕球員而言是難得的經驗；林培緯回憶，國小放學後經常到新竹市觀看獅象大戰，賽後還會在球員出入口與選手擊掌，如今從球迷成為場上球員，別具意義；林泓弦則感謝西門國小啟蒙教練過去的嚴格指導，讓自己得以成為職業球員。3位球星也邀請大家11月1日走進新竹市立棒球場，體驗改善後的觀賽環境，欣賞台日韓精彩賽事及現場演出，並為新竹城市棒球隊加油，以實際行動支持臺灣棒球發展。\n\n回顧新竹市立棒球場歷史，球場自1976年啟用以來，便是臺灣職棒發展的重要場地之一。1990年中華職棒元年，新竹球場即已舉辦正式賽事，歷年留下多項經典紀錄，包括統一獅曹竣揚於1999年5月13日在此投出無安打比賽，兄弟象彭政閔生涯第100支全壘打、興農牛張泰山生涯第200支全壘打也都在此達成。2013年4月23日，曾締造大聯盟生涯500轟紀錄的重砲曼尼(Manny Ramirez)也曾在新竹球場開轟，為球場增添國際級球星的精彩篇章。隨著改善工程完成，市府將持續做好場地維護、設施管理、活動安全及周邊交通疏導，並透過實際賽事與使用者回饋持續優化營運品質，朝向未來重新納入中華職棒賽事場地的目標穩健邁進。\n\n高虹安市長表示，「2026新竹市立棒球場50週年交流賽《COMEBACK 竹風再起》」將於11月1日至3日舉行，開放球迷免費進場觀賽，並採兩階段索票方式：10月24日優先開放持有「新竹通」的球迷領票，10月26日起開放全臺球迷索票。歡迎所有熱愛棒球的朋友把握機會，走進新竹市立棒球場，為球員加油、重溫棒球經典回憶，一起見證球場重新出發的重要時刻，迎接新竹棒球的嶄新篇章。\n\n今日記者會來賓包括體育會總幹事鄭耕亞、體育會棒球委員會柳宗義主委、鍾淑英議員、蕭志潔議員、吳旭豐議員、黃美慧議員、林慈愛議員、陳啟源議員、鄭慶欽議員、李國璋議員、宋品瑩議員、鄭正鈐立法委員助理、立法委員盧縣一助理、徐美惠議員助理、許修睿議長助理、臺灣運彩顧問蔡明哲、阮瀚逸教練、陳政宇教練等，與高虹安市長共同為新竹市立棒球場50週年交流賽揭開序幕。",
+      "info": {
+        "發布日期": "115-10-19",
+        "更新日期": "115-10-20",
+        "發布單位": "教育處",
+        "分類": "運動體育"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561625911697084416&serno=d873041f-0077-40bf-9737-2fec6ca5f12c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「2026新竹市立棒球場50週年交流賽《COMEBACK 竹風再起》」11/1登場，市府今日舉辦賽事啟動記者會。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561625911848079360&serno=d873041f-0077-40bf-9737-2fec6ca5f12c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "高虹安市長與統一7-ELEVEN獅球員陳聖平、林泓弦及林培緯3位球星共同揭開活動序幕。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561625911885828096&serno=d873041f-0077-40bf-9737-2fec6ca5f12c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "11月1日開幕活動將邀請「姐姐」謝金燕及韓國女團少女時代成員孝淵登台演出。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561625911772581888&serno=d873041f-0077-40bf-9737-2fec6ca5f12c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "高虹安市長致詞。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561625911810330624&serno=d873041f-0077-40bf-9737-2fec6ca5f12c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "高虹安市長致贈50週年紀念球衣予3位球星。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561625911923576832&serno=d873041f-0077-40bf-9737-2fec6ca5f12c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "統一7-ELEVEN獅球員陳聖平、林泓弦及林培緯分享與新竹棒球的深厚淵源。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561650513664020480&serno=d873041f-0077-40bf-9737-2fec6ca5f12c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹棒球場50週年交流賽索票說明圖卡"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561650513886318592&serno=d873041f-0077-40bf-9737-2fec6ca5f12c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹棒球場50週年交流賽索票說明圖卡"
+        }
+      ]
+    },
+    {
+      "listTitle": "雲林鱻味大賞竹市巨城登場！高虹安市長：選購國產好魚、力挺臺灣漁業",
+      "listMeta": [
+        "發布日期：115-10-18",
+        "更新日期：115-10-18",
+        "發布單位：產業發展處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=48461a68-1f9b-4847-8606-18e23a10e735",
+      "title": "雲林鱻味大賞竹市巨城登場！高虹安市長：選購國產好魚、力挺臺灣漁業",
+      "summary": "雲林縣政府今(18)日於Big City遠東巨城購物中心舉辦「秋冬海味雙驕！雲林鱻味大賞」國產鰻魚及臺灣鯛行銷推廣活動，透過料理示範、試吃體驗及產品展售，帶領民眾認識雲林優質水產品。新竹市政府由副市長林琨瀚代表市長高虹安出席，與雲林縣副縣長陳璧君及農漁業界代表交流，共同推廣國產優質水產品，邀請市民以實際消費支持臺灣漁業，讓在地好魚走進更多家庭餐桌。",
+      "content": "雲林縣政府今(18)日於Big City遠東巨城購物中心舉辦「秋冬海味雙驕！雲林鱻味大賞」國產鰻魚及臺灣鯛行銷推廣活動，透過料理示範、試吃體驗及產品展售，帶領民眾認識雲林優質水產品。新竹市政府由副市長林琨瀚代表市長高虹安出席，與雲林縣副縣長陳璧君及農漁業界代表交流，共同推廣國產優質水產品，邀請市民以實際消費支持臺灣漁業，讓在地好魚走進更多家庭餐桌。\n\n高虹安市長表示，新竹市與雲林縣持續透過農漁產品行銷活動深化交流，去年9月雲林縣政府曾攜「雲林良品」參與新竹市購物節，向市民推廣優質農特產品，同年12月也在巨城舉辦「雲林鰻夯上場」活動，推廣國產優質鰻魚。今年再次歡迎雲林縣政府及產業夥伴來到新竹，除帶來鮮美鰻魚，也推廣臺灣鯛，讓民眾在購物休閒之餘，就能近距離認識國產水產品，感受臺灣優質漁產的鮮美與魅力。\n\n林副市長指出，優質水產品的背後，是漁民及產業夥伴長期投入的心血，透過產品展售、料理示範及試吃體驗，不僅能讓消費者深入了解食材特色與多元料理方式，也有助於提升國產水產品的市場能見度。歡迎市民朋友踴躍參與、支持選購，以實際消費行動肯定漁民的辛勞，為臺灣漁業注入更多發展動能。\n\n高虹安市長提到，竹市同樣擁有獨具地方特色的漁產「九降風烏魚子」，秋冬季節強勁的九降風，有利於烏魚子風乾熟成，造就獨特風味與品質。從雲林的鰻魚、臺灣鯛，到新竹的九降風烏魚子，各地優質漁產各具特色，期待透過跨縣市交流與行銷，讓更多民眾認識臺灣好魚，共同支持國產水產品。\n\n高虹安市長熱情邀請全國民眾走訪新竹漁港，體驗海港城市的多元魅力。市府近年積極推動新竹漁港漁業與觀光發展，民眾除了可以到「竹風漁市」選購新鮮漁獲、品嚐在地海鮮，也能走訪「波光市集」，或前往國際風箏賽場放風箏，沿著海岸騎乘自行車、欣賞海景。新竹漁港結合海鮮美食、特色市集與海岸休閒遊憩，適合親子及全家大小安排假日行程，歡迎民眾來新竹吃海鮮、逛市集、放風箏、騎自行車，感受豐富多元的海港觀光風情。\n\n高虹安市長表示，本次活動以國產鰻魚及臺灣鯛為推廣主角，結合秋冬進補、家庭團聚及節慶送禮需求，透過料理示範、試吃體驗與產品展售，呈現國產水產品的優良品質及多元料理方式，讓消費者更了解食材特色與選購價值。市府將持續透過跨縣市交流合作，串聯產地與消費市場，協助優質國產水產品拓展通路、提升市場能見度，帶動地方漁業及相關產業發展。\n\n高虹安市長補充，除今日行銷推廣活動外，Big City遠東巨城購物中心B1自115年10月7日至10月31日設有國產鰻魚及臺灣鯛限量快閃展售攤位，歡迎市民把握機會前往選購，將優質國產好魚帶回家，為秋冬餐桌增添鮮味，以實際行動支持臺灣農漁業。",
+      "info": {
+        "發布日期": "115-10-18",
+        "更新日期": "115-10-18",
+        "發布單位": "產業發展處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561268800953782272&serno=48461a68-1f9b-4847-8606-18e23a10e735&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「秋冬海味雙驕！雲林鱻味大賞」國產鰻魚及臺灣鯛行銷推廣活動新竹市巨城登場。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561268800978948096&serno=48461a68-1f9b-4847-8606-18e23a10e735&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「秋冬海味雙驕！雲林鱻味大賞」國產鰻魚及臺灣鯛行銷推廣活動新竹市巨城登場。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561268800932810752&serno=48461a68-1f9b-4847-8606-18e23a10e735&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「秋冬海味雙驕！雲林鱻味大賞」國產鰻魚及臺灣鯛行銷推廣活動新竹市巨城登場。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1561268801004113920&serno=48461a68-1f9b-4847-8606-18e23a10e735&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「秋冬海味雙驕！雲林鱻味大賞」國產鰻魚及臺灣鯛行銷推廣活動新竹市巨城登場。"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

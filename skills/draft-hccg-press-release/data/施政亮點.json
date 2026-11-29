@@ -1,0 +1,419 @@
+{
+  "type": "batch_articles",
+  "sourceUrl": "https://www.hccg.gov.tw/hccg/app/know/query?module=municipalnews&id=30122&startDate=&endDate=&startUpDate=&endUpDate=&dataClass=&selectArticleType=15&issueClass=&keyword=&page=0&pageSize=15&_csrf=d8d39661-9c6e-43f1-a689-ccdd1668bf0e",
+  "scrapedAt": "2026-11-29T03:24:15.079Z",
+  "totalFound": 10,
+  "successCount": 9,
+  "errorCount": 1,
+  "articles": [
+    {
+      "listTitle": "竹風漁市開幕2個月吸引逾60萬人次朝聖！加倍券助攻創3,000萬元產值佳績",
+      "listMeta": [
+        "發布日期：115-04-08",
+        "更新日期：115-04-08",
+        "發布單位：產業發展處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=ab0acc92-b17f-4aab-8ef6-2e3c58afe0c3",
+      "title": "竹風漁市開幕2個月吸引逾60萬人次朝聖！加倍券助攻創3,000萬元產值佳績",
+      "summary": "位於新竹漁港的「竹風漁市」自今(115)年2月7日開幕以來，在新竹市政府推出「加倍券」活動的助攻下，成功吸引市民及外地遊客人潮。活動期間累計吸引逾60萬人次，相較去年同期遊客人次，成長幅度達同期2倍，隨著4月6日加倍券全數發放完畢，整體活動圓滿落幕，推估額外創造超過3,000萬元產值，展現政策結合觀光行銷的亮眼成果。",
+      "content": "位於新竹漁港的「竹風漁市」自今(115)年2月7日開幕以來，在新竹市政府推出「加倍券」活動的助攻下，成功吸引市民及外地遊客人潮。活動期間累計吸引逾60萬人次，相較去年同期遊客人次，成長幅度達同期2倍，隨著4月6日加倍券全數發放完畢，整體活動圓滿落幕，推估額外創造超過3,000萬元產值，展現政策結合觀光行銷的亮眼成果。\n\n市長高虹安表示，竹風漁市加倍券活動共發放3萬2,500份，以「100元換200元」方式吸引民眾參與，有效帶動現場消費動能。尤其兒童節與清明連假期間加碼發放，每日皆吸引大量人潮排隊領券，進一步帶動周邊餐飲、伴手禮及觀光消費成長。「現撈尚鮮」市場區與「海味嘗鮮」餐廳區人潮絡繹不絕，攤商普遍反映業績顯著提升，成功活絡在地商機。\n\n高市長指出，加倍券不僅提升竹風漁市本體消費，更擴散至新竹漁港整體觀光動能。港區景點、濱海自行車道及休憩空間皆同步受惠，形成區域型觀光熱潮。許多民眾規劃一日或兩日輕旅行，結合採買新鮮漁獲與品嚐現做海鮮料理，使竹風漁市迅速躍升為春季最受歡迎的濱海遊憩據點之一。\n\n產發處表示，竹風漁市不僅吸引觀光人潮，也逐漸成為在地民眾的日常採買據點。平日上午時段，常可見熟門熟路的在地居民固定報到，挑選當日新鮮漁獲後直接帶回家料理，也有不少民眾專程開車前來，就是為了尋找最新鮮的食材，並於現場與攤商交流挑選，形成充滿人情味的市場風景。\n\n產發處提到，年輕族群則偏好即食體驗，現切生魚片攤位前經常聚集人潮，不少人直接在攤位旁的立食區享用，笑稱「很像在日本市場」。而餐廳區各家業者也各具特色，從熱炒、燒烤到創意海鮮料理，各有招牌菜色，讓遊客不只是採買，更能一次滿足味蕾，成為竹風漁市另一大吸引力。\n\n產發處指出，竹風漁市加倍券雖已全數發放完畢，但使用期限至4月30日止，歡迎民眾把握最後優惠期間持續前往消費，延續市場熱度。隨著春季旅遊旺季來臨，也鼓勵民眾安排輕旅行造訪新竹漁港，在竹風漁市品味最新鮮的海味，同時順遊周邊景點，感受海風、單車與市集交織的悠閒氛圍。\n\n產發處補充，市府近期推出「香山巡迴線」觀光巴士，以香山車站為轉運節點，串聯新竹漁港、海山漁港、香山濕地及沿線特色景點，並提供假日免費搭乘服務，便利民眾輕鬆安排行程。未來市府將持續結合節慶活動、觀光資源與特色行銷策略，擴大人潮引流效益，帶動新竹漁港整體發展，打造兼具觀光、休閒與在地產業特色的指標場域，讓竹風漁市成為北台灣重要的海港休憩新據點。相關活動資訊將陸續公布，歡迎市民及遊客持續關注「竹風漁市」官方粉絲專頁，掌握最新消息。",
+      "info": {
+        "發布日期": "115-04-08",
+        "更新日期": "115-04-08",
+        "發布單位": "產業發展處",
+        "分類": "產業觀光"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1491255090609131520&serno=ab0acc92-b17f-4aab-8ef6-2e3c58afe0c3&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風漁市開幕2個月吸引逾60萬人次朝聖。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1491255090642685952&serno=ab0acc92-b17f-4aab-8ef6-2e3c58afe0c3&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風漁市開幕2個月吸引逾60萬人次朝聖。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1491255090491691008&serno=ab0acc92-b17f-4aab-8ef6-2e3c58afe0c3&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風漁市開幕2個月吸引逾60萬人次朝聖。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1491255090554605568&serno=ab0acc92-b17f-4aab-8ef6-2e3c58afe0c3&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風漁市開幕2個月吸引逾60萬人次朝聖。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1491255090583965696&serno=ab0acc92-b17f-4aab-8ef6-2e3c58afe0c3&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風漁市開幕2個月吸引逾60萬人次朝聖。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1491255090521051136&serno=ab0acc92-b17f-4aab-8ef6-2e3c58afe0c3&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風漁市開幕2個月吸引逾60萬人次朝聖。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1491255090672046080&serno=ab0acc92-b17f-4aab-8ef6-2e3c58afe0c3&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹風漁市開幕2個月吸引逾60萬人次朝聖。"
+        }
+      ]
+    },
+    {
+      "listTitle": "「康軒樂活居」動土典禮 高虹安市長受邀見證竹市首座長租型樂齡宅開工",
+      "listMeta": [
+        "發布日期：115-03-03",
+        "更新日期：115-03-03",
+        "發布單位：都市發展處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=765d0ac5-2b9a-4cfc-a4a1-5ee495bccb8c",
+      "title": "「康軒樂活居」動土典禮 高虹安市長受邀見證竹市首座長租型樂齡宅開工",
+      "summary": "新竹市長高虹安今(3)日受邀參加康軒文教集團舉辦的「康軒樂活居」動土典禮，與康軒文教集團董事長李萬吉及各界共同見證竹市首座長租型樂齡宅開工，高市長表示，此案不僅象徵竹市在高齡友善居住政策上的重要里程碑，也為在地長者提供兼具專業照護、社交互動與生活品質的全新選擇。「康軒樂活居」的推動理念與市府「老幼共好」、「健康安心」的施政方向高度契合，盼未來能攜手打造更完善的樂齡生活環境，共同守護市民幸福。",
+      "content": "新竹市長高虹安今(3)日受邀參加康軒文教集團舉辦的「康軒樂活居」動土典禮，與康軒文教集團董事長李萬吉及各界共同見證竹市首座長租型樂齡宅開工，高市長表示，此案不僅象徵竹市在高齡友善居住政策上的重要里程碑，也為在地長者提供兼具專業照護、社交互動與生活品質的全新選擇。「康軒樂活居」的推動理念與市府「老幼共好」、「健康安心」的施政方向高度契合，盼未來能攜手打造更完善的樂齡生活環境，共同守護市民幸福。\n\n高市長表示，提到康軒，大家首先想到的是教育界的領航者，康橋國際學校在新竹的辦學績效有目共睹，為科技城培養了許多具備國際視野的下一代。李董事長是著名的「教育鐵人」，秉持永不放棄、積極創新的精神，將教育專業與人本關懷理念導入銀髮產業，選擇在竹市打造首座長租型樂齡宅，不僅看好竹市發展潛力，更是對城市居住品質與生活環境的高度肯定。\n\n高市長提到，市府團隊致力打造「老幼共好」與「幸福友善」的宜居城市。竹市除了擁有高產值的科學園區與蓬勃產業動能，更具備便捷交通網絡、完善醫療量能與優質綠帶環境，生活機能成熟、社區活力充沛，是長輩安心安養、拓展社交與維持健康生活的理想城市。市府團隊持續推動高齡友善政策，從托育、教育到長照與居住規劃，落實「從小到老、全面照顧」的承諾，讓年輕世代在園區安心打拚時，家中孩子能獲得良好教育，長輩也能享有專業照護與尊嚴生活空間，攜手營造世代共融、溫暖永續的新竹市。\n\n李董事長表示，康軒自1988年成立，一直以出版教育為主事業體，此次為首次嘗試朝樂齡樂活事業發展，感謝竹市府的協助，非常期待今日正式動土後，未來2年內能完成開張，為在地長者提供更好的晚年生活居所。\n\n都發處長蘇文彬表示，「康軒樂活居」規劃了170個單元，結合了智慧管理與24小時醫護關懷，市府非常樂見像康軒這樣具備專業與社會責任感的企業，與市府攜手為樂齡生活樹立新典範，預祝「康軒樂活居」工程圓滿順利、如期如質完工。",
+      "info": {
+        "發布日期": "115-03-03",
+        "更新日期": "115-03-03",
+        "發布單位": "都市發展處",
+        "分類": "都市發展"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478312004341993472&serno=765d0ac5-2b9a-4cfc-a4a1-5ee495bccb8c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "高虹安市長受邀參加「康軒樂活居」動土典禮大合照。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478312004300050432&serno=765d0ac5-2b9a-4cfc-a4a1-5ee495bccb8c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "高虹安市長獻上好彩頭祝福「康軒樂活居」。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478312004073558016&serno=765d0ac5-2b9a-4cfc-a4a1-5ee495bccb8c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "高虹安市長致詞。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478312004186804224&serno=765d0ac5-2b9a-4cfc-a4a1-5ee495bccb8c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "康軒文教集團董事長李萬吉致詞。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1478312004388130816&serno=765d0ac5-2b9a-4cfc-a4a1-5ee495bccb8c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "眾人誠心參香。"
+        }
+      ]
+    },
+    {
+      "listTitle": "2024竹市玻藝節、美術館百年特展 獲設計界奧斯卡德國「iF設計獎」肯定",
+      "listMeta": [
+        "發布日期：115-03-02",
+        "更新日期：115-03-02",
+        "發布單位：文化局"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=0ba520a1-47ef-4770-9660-6be6e340f83d",
+      "title": "2024竹市玻藝節、美術館百年特展 獲設計界奧斯卡德國「iF設計獎」肯定",
+      "summary": "有著「設計界奧斯卡」美譽的德國iF設計獎(iF Design Award)，近期揭曉2026年獲獎名單。在來自全球 68 個國家、破萬件參賽作品的激烈角逐下，「2024新竹市玻璃藝術節」與新竹市美術館《築跡永恆：新竹市役所的百年光影》特展，憑藉對傳統工藝的創新突破及歷史空間的跨時代詮釋，雙雙脫穎而出，成功獲得國際專家青睞，展現竹市卓越的文化設計力。市長高虹安表示，此次榮獲國際大獎，是對市府團隊推動「美感新竹」施政策略的莫大肯定，充分展現竹市「科技與人文並進」的深厚實力，市府將持續推出多元藝文活動，創造更多國際級美感體驗。",
+      "content": "有著「設計界奧斯卡」美譽的德國iF設計獎(iF Design Award)，近期揭曉2026年獲獎名單。在來自全球 68 個國家、破萬件參賽作品的激烈角逐下，「2024新竹市玻璃藝術節」與新竹市美術館《築跡永恆：新竹市役所的百年光影》特展，憑藉對傳統工藝的創新突破及歷史空間的跨時代詮釋，雙雙脫穎而出，成功獲得國際專家青睞，展現竹市卓越的文化設計力。市長高虹安表示，此次榮獲國際大獎，是對市府團隊推動「美感新竹」施政策略的莫大肯定，充分展現竹市「科技與人文並進」的深厚實力，市府將持續推出多元藝文活動，創造更多國際級美感體驗。\n\n文化局長王翔郁表示，德國iF設計獎自1954年創立以來，是全球最重要、最具聲望的設計獎項之一，每年吸引世界各地頂尖作品角逐。今年評審團由來自全球129位領先設計與永續專家組成，透過嚴謹且透明的流程評選每一件作品，此次獲獎是文化局全體同仁與策展團隊共同努力的成果。\n\n文化局表示，「2024新竹市玻璃藝術節」展出國際玻璃工藝作品及第16屆金玻獎創作比賽得獎作品。國際玻璃工藝交流展由國立清華大學藝術與設計學系蕭銘芚教授擔任策展人，以玻璃工藝的技法區分為六類，邀請國內外創作風格獨特的玻璃藝術家參展，包括8個國家（地區）共70位藝術家參展，展出逾83件精彩作品，展覽期間吸引逾6萬人次參觀，成功推廣竹市玻璃藝術的特色與魅力。今年10月中旬2年一度的玻璃藝術節將再次登場，邀請民眾共襄盛舉。\n\n文化局提到，建於1925年的新竹市役所（現為新竹市美術館），去(114)年迎來建築百年紀念，特別規劃《築跡永恆：新竹市役所的百年光影》特展。展覽以市定古蹟新竹市役所為核心，透過歷史照片、建築構件、政策文獻與當代藝術創作，系統性呈現這座建築從行政機構、文化載體到城市象徵的轉化歷程。美術館將持續以百年場館為基礎，規劃涵蓋當代藝術、建築、城市文化、跨領域創作等不同主題的展覽，深化藝術與市民生活的連結。\n\n文化局表示，市府團隊持續深耕在地文化，推出多元主題藝文展覽，廣受各界好評。新竹市美術館現正展出「城市畫卷：故宮X新竹數位特展」展期至5月10日止；黑蝙蝠中隊文物陳列館則有《暗影任務．蝙蝠回聲》特展，展期至116年底。文化藝廊「別存古意-2026大觀十秀書法聯展」、新竹241藝術空間「第24屆風城美展」展期皆至3月15日止。未來將規劃更多精彩的藝文饗宴，邀請市民走進展間，感受竹市豐沛的文化能量。至更多活動詳情請至「新竹市文化局」官網( https://culture.hccg.gov.tw/ )、臉書粉絲專頁( facebook.com/culture.hccg )查詢。",
+      "info": {
+        "發布日期": "115-03-02",
+        "更新日期": "115-03-02",
+        "發布單位": "文化局",
+        "分類": "文化藝術",
+        "新竹市美術館《築跡永恆": "新竹市役所的百年光影》特展，展出新竹市役所歷史記憶的保存與再生。"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1477856642207846400&serno=0ba520a1-47ef-4770-9660-6be6e340f83d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市美術館《築跡永恆：新竹市役所的百年光影》特展，藝術家李宸安作品「未竟之柱」。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1477856642149126144&serno=0ba520a1-47ef-4770-9660-6be6e340f83d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市美術館《築跡永恆：新竹市役所的百年光影》特展，藝術家陳瑞鴻作品「浮沉之境」。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1477856642375618560&serno=0ba520a1-47ef-4770-9660-6be6e340f83d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市美術館《築跡永恆：新竹市役所的百年光影》特展，展出新竹市役所歷史記憶的保存與再生。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1477856642291732480&serno=0ba520a1-47ef-4770-9660-6be6e340f83d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「2024新竹市玻璃藝術節」主展區-國際玻璃工藝交流展。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1477856642337869824&serno=0ba520a1-47ef-4770-9660-6be6e340f83d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「2024新竹市玻璃藝術節」國際玻璃工藝交流展，【加】展區作品《KR和XE 氣體》、《伊斯坦堡火焰》／湯姆．加爾布雷斯。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1477856642245595136&serno=0ba520a1-47ef-4770-9660-6be6e340f83d&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "「2024新竹市玻璃藝術節」主題展區-2024金玻獎得獎作品。"
+        }
+      ]
+    },
+    {
+      "listTitle": "響應自主學習節！竹市16校40場示範課導入科技力獲中央肯定",
+      "listMeta": [
+        "發布日期：114-12-21",
+        "更新日期：115-01-19",
+        "發布單位：教育處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=0bb2aa30-6b02-4912-b9ad-c06078568f60",
+      "title": "響應自主學習節！竹市16校40場示範課導入科技力獲中央肯定",
+      "summary": "教育部2025年自主學習節全國公開觀議課於日前圓滿落幕，新竹市共有16所學校參與和40場次的公開授課，課程涵蓋國語文、數學、自然、英語和校訂課程等多領域，展現竹市教師的教學專業以及導入科技力的教學成果，更獲得中央高度肯定。",
+      "content": "教育部2025年自主學習節全國公開觀議課於日前圓滿落幕，新竹市共有16所學校參與和40場次的公開授課，課程涵蓋國語文、數學、自然、英語和校訂課程等多領域，展現竹市教師的教學專業以及導入科技力的教學成果，更獲得中央高度肯定。\n\n市長高虹安表示，市府團隊透過「班班有大屏、一師一載具、生生用平板」等智慧教育建設，致力提升學生學習競爭力，以最新的數位設施協助孩子強化AI 素養，並讓教師能運用更多元的數位化教學策略與模式。感謝此次參與公開授課的學校與教師，以創新為孩子開創更多元的學習機會，攜手落實「新竹好學」教育目標，為城市未來的種下希望的種子。\n\n教育部資訊及科技教育司長吳穎沺蒞臨指導竹市關埔國小自主學習節公開觀議課，他表示，此次自主學習節展示出竹市教育現場的多元與深度，他高度肯定課程中展現的學生能動性與思辨文化，竹市在課堂呈現的科技應用方向非常正確，有效支持學生自主學習與深度理解。\n\n國教署署長彭富源蒞臨指導新竹市東門國小觀課後分享，此次課程看見孩子學習非常靈活，不僅能在小組中討論，也能照顧到需要協助的同學，展現108課綱所期待的「合作、共好」學習樣態。\n\n關埔國小校長陳彩文表示，學生不僅熟練操作科技工具，更能透過策略性提問調整AI產出，「孩子不是直接索取答案，而是引導 AI 協助自己變得更好。」南寮國小校長李麗娥指出，學生透過因材網自學、LoiloNote 共構與 AI 學伴修正策略，在組內與組間互學中深入理解圓面積與扇形面積，教師引導精準，學習氛圍熱絡。\n\n育賢國中校長王信友則認為，此次公開授課完整示範生成式AI與數位學習工具在「智慧四學教室」中的運用，不僅協助學生深化數學概念，也展現科技融入的高度效益。東門國小校長林啓誠則表示，老師對各項數位工具的熟練度讓教學流程自然銜接，教師的科技專業讓學習更流暢，也讓學生更能投入。\n\n教育處長林立生表示，今年自主學習節展現教師的專業自主發揮、學生的主動參與，以及科技工具的有效整合。科技不只是輔助，更是讓思考可視化、讓學生自我調整的重要工具；自主學習是在專業引導下，讓學生有能力探究、合作、推理與創造。\n\n教育處補充，未來市府將持續深化教師專業數位社群、跨校數位觀議課制度與智慧教育建設，讓竹市的孩子在優質的教育環境中茁壯，實踐新竹好學，邁向全國自主學習標竿的智慧城市。",
+      "info": {
+        "發布日期": "114-12-21",
+        "更新日期": "115-01-19",
+        "發布單位": "教育處",
+        "分類": "教育學習"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1452113854254288896&serno=0bb2aa30-6b02-4912-b9ad-c06078568f60&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市2025響應教育部自主學習節"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1452113854279454720&serno=0bb2aa30-6b02-4912-b9ad-c06078568f60&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "教育部資訊及科技教育司長吳穎沺蒞臨指導關埔國小精彩自主學習節"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1452113854212345856&serno=0bb2aa30-6b02-4912-b9ad-c06078568f60&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "國教署署長彭富源蒞臨指導東門國小自主學習節公開觀議課"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1452113854308814848&serno=0bb2aa30-6b02-4912-b9ad-c06078568f60&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "青草湖國小自主學習節公開授課"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1452113854363340800&serno=0bb2aa30-6b02-4912-b9ad-c06078568f60&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "榮獲114年教育部推動數位學習績優中小學領航獎-東門國小自主學習節公開授課"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1452113854333980672&serno=0bb2aa30-6b02-4912-b9ad-c06078568f60&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "榮獲114年教育部推動數位學習績優徵選PBL組教案設計競賽特優-關埔國小教師郭翊姍自主學習節公開授課"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1452113854396895232&serno=0bb2aa30-6b02-4912-b9ad-c06078568f60&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "榮獲114年教育部推動數位學習績優中小學人員徵選特優-育賢國中蘇漢哲老師數學公開觀課"
+        }
+      ]
+    },
+    {
+      "listTitle": "老幼共好實現跨齡共融！竹市府攜手8間福利機構啟動關懷服務計畫",
+      "listMeta": [
+        "發布日期：114-12-18",
+        "更新日期：114-12-18",
+        "發布單位：社會處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=2e22c537-559c-457c-9711-ed0925e9e4be",
+      "title": "老幼共好實現跨齡共融！竹市府攜手8間福利機構啟動關懷服務計畫",
+      "summary": "新竹市政府持續推動「老幼共好」施政策略，114年度持續攜手新竹市8間老人福利機構，共同推動「老人福利機構老人獨立倡導關懷計畫」，營造尊重、友善且具自主性的高齡照護環境，讓每位居住在機構的長者都能獲得應有的尊重與保障。",
+      "content": "新竹市政府持續推動「老幼共好」施政策略，114年度持續攜手新竹市8間老人福利機構，共同推動「老人福利機構老人獨立倡導關懷計畫」，營造尊重、友善且具自主性的高齡照護環境，讓每位居住在機構的長者都能獲得應有的尊重與保障。\n\n市長高虹安指出，市府傾聽居住在機構中的長者心聲、協助長輩表達需求，提升其生活自主權，保障自我權益，並結合跨世代互動，打造更具溫度與尊嚴的照護文化。截至114年10月底，已成功培訓58位倡導關懷人，服務92位機構長者，累計服務1,549人次。倡導關懷人深入關心長輩的身體狀況、飲食攝取與日常生活細節，並特別關注弱勢長者的需求，以確保其權益不被忽視。倡導關懷人透過定期訪視、個別化關懷與持續追蹤，倡導人能即時發現並傳達長輩可能面臨的困難，使機構得以及早介入協助。此舉不僅提升長者的安全感，也強化照護體系對弱勢族群的支持。\n\n社會處說明，本計畫展現跨齡共融的精神，倡導關懷人的年齡層橫跨35至80歲，形成珍貴的跨世代學習場域。年輕倡導者從長輩的生命故事歷練中汲取經驗，而年長的長輩則透過與年輕倡導關懷人的互動吸收現代知識。不同世代的相互交流，讓陪伴不僅是服務，更是雙向成長，形塑多元、包容且充滿活力的人際關係網絡。\n\n社會處指出，王奶奶是計畫中最令人印象深刻的案例之一。平時因與親屬聯繫較少，加上嚴重重聽，使她在機構中難以融入活動或與人交談。倡導關懷人這一年半來的每一次互動都透過紙筆進行，一筆一畫陪伴王奶奶聊天，也陪同她參加兩次院外農場一日遊活動。隨著時間累積，王奶奶逐漸依賴倡導人，互動宛如家人，一起聊天、訴苦、開玩笑，甚至會撒嬌、擔心倡導關懷人怎麼還沒來探望。從最初的憂愁滿面，到如今能看見她露出笑容、期待每一次的相見，這份轉變讓倡導關懷人深受感動，也再次肯定倡導工作的力量。\n\n社會處表示，市府期盼藉由「老人福利機構老人獨立倡導關懷計畫」，讓社會大眾更加關注這群缺乏家屬陪伴或身處弱勢的長輩，讓他們在機構中仍能感受到如家人般的關愛與支持。只要匯聚更多關懷與理解，就能讓每位長者都擁有被看見、被聽見、被尊重的美好晚年。",
+      "info": {
+        "發布日期": "114-12-18",
+        "更新日期": "114-12-18",
+        "發布單位": "社會處",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1451101236286722048&serno=2e22c537-559c-457c-9711-ed0925e9e4be&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹市府攜手新竹市8間老人福利機構，共同推動「老人福利機構老人獨立倡導關懷計畫」。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1451101236144115712&serno=2e22c537-559c-457c-9711-ed0925e9e4be&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹市府攜手新竹市8間老人福利機構，共同推動「老人福利機構老人獨立倡導關懷計畫」。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1451101236320276480&serno=2e22c537-559c-457c-9711-ed0925e9e4be&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹市府攜手新竹市8間老人福利機構，共同推動「老人福利機構老人獨立倡導關懷計畫」。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1451101236253167616&serno=2e22c537-559c-457c-9711-ed0925e9e4be&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹市府攜手新竹市8間老人福利機構，共同推動「老人福利機構老人獨立倡導關懷計畫」。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1451101236353830912&serno=2e22c537-559c-457c-9711-ed0925e9e4be&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹市府攜手新竹市8間老人福利機構，共同推動「老人福利機構老人獨立倡導關懷計畫」。"
+        }
+      ]
+    },
+    {
+      "listTitle": "竹市港北社區時間銀行展成果！茴香券帶動跨世代互助新風潮",
+      "listMeta": [
+        "發布日期：114-12-09",
+        "更新日期：114-12-09",
+        "發布單位：社會處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=25982f1e-e74d-41cd-ac3b-52ba38e52b75",
+      "title": "竹市港北社區時間銀行展成果！茴香券帶動跨世代互助新風潮",
+      "summary": "新竹市政府今(114)年持續推動「共惠時間銀行」計畫，新竹市港北社區發展協會在衛生福利部公益彩券回饋金補助下邁入第2年，成果相當亮眼。社會處表示，港北社區時間銀行透過「互助、服務、交換」核心精神，不僅促進居民交流與社會參與，更成功打造兼具生活支持、生產協力與生態守護的友善社區服務網絡。",
+      "content": "新竹市政府今(114)年持續推動「共惠時間銀行」計畫，新竹市港北社區發展協會在衛生福利部公益彩券回饋金補助下邁入第2年，成果相當亮眼。社會處表示，港北社區時間銀行透過「互助、服務、交換」核心精神，不僅促進居民交流與社會參與，更成功打造兼具生活支持、生產協力與生態守護的友善社區服務網絡。\n\n代理市長邱臣遠表示，時間銀行展現在地社區最純粹的互惠精神，透過一小時換一小時的概念，讓居民彼此支持、共同面對日常生活需求，同時也讓青年返鄉參與社區事務，強化跨世代連結，打造更具韌性的社區。「茴香券」象徵港北社區的在地特色，更成為串連社區能量的橋梁，市府將持續支持各社區發展多元互惠模式，互助共好擴大服務量能。\n\n社會處表示，港北社區共惠時間銀行自113年啟動後，114年持續擴大推動並以「茴香券」作為交換媒介，促使服務時數在社區內良性循環，建立更完整的互助網絡。港北社區時間銀行會員數量逐年成長，113年已有30名個人會員與3個團體會員加入，114年度再增加24名個人會員及4個團體會員，至今累計個人會員54人、團體會員7個。全年服務交換時數達1,187小時，發放茴香券570張、回收432張，回收率達76%，且會員兌換率高達100%，展現社區熱烈互動。\n\n社會處說明，時間銀行的服務內容涵蓋生活照顧、社區農務、生態維護三大類，分別累積480小時、462小時及245小時，服務模式已深度融入居民需求。港北社區以香草園區作為主要活動基地，每月第一個星期六固定辦理會員活動日，結合農村再生與健康促進，讓可交換的服務內容更加多元，今年更首度與雲林尚義社區交流，使服務模式跨出區域、拓展合作能量。114年度共辦理宣導說明會1場、移地教育訓練2場、座談會2場及交換媒合活動10場，並於11月16日舉行成果展示，採實際服務演示方式進行，吸引85名民眾熱烈參與，成效豐碩。\n\n社會處指出，港北社區時間銀行不只是交換服務，更建立起人與人之間的情誼。金蓮阿嬤因長期獨自整理菜園身心吃力，透過時間銀行提出協助需求後，由月雲與寶定阿嬤共同前往幫忙。三人在菜園一起工作、聊天，彼此交換茴香券與蔬菜，形成自然又溫暖的互動，也讓菜園成為固定的健康促進據點。\n\n社會處補充，時間銀行提供社區照顧與支持性服務，不僅滿足高齡者與弱勢族群需求，也讓青年、家庭能一起參與社區事務，提升社區凝聚力。未來市府將持續與各社區攜手，推動更多創新互惠模式，讓每小時的付出都能創造更多幸福循環。",
+      "info": {
+        "發布日期": "114-12-09",
+        "更新日期": "114-12-09",
+        "發布單位": "社會處",
+        "分類": "休閒生活"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1447785237470777344&serno=25982f1e-e74d-41cd-ac3b-52ba38e52b75&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市港北社區時間銀行成果報告。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1447785237546274816&serno=25982f1e-e74d-41cd-ac3b-52ba38e52b75&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "農事服務交換。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1447785237584023552&serno=25982f1e-e74d-41cd-ac3b-52ba38e52b75&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "農事服務交換。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1447785237428834304&serno=25982f1e-e74d-41cd-ac3b-52ba38e52b75&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "分組研討。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1447785237357531136&serno=25982f1e-e74d-41cd-ac3b-52ba38e52b75&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "社區成果展。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1447785237508526080&serno=25982f1e-e74d-41cd-ac3b-52ba38e52b75&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "社區成果展。"
+        }
+      ]
+    },
+    {
+      "listTitle": "從「我」到「我們」！竹市打造社區共融據點 陪伴身障者綻放光彩",
+      "listMeta": [
+        "發布日期：114-11-13",
+        "更新日期：114-11-13",
+        "發布單位：社會處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=a59a2b71-c94f-425a-9910-db67ea14bde9",
+      "title": "從「我」到「我們」！竹市打造社區共融據點 陪伴身障者綻放光彩",
+      "summary": "新竹市政府鼓勵身心障礙者融入社區生活、擴展生活經驗，近年來積極布建「社區式日間服務」資源，包含社區式日間照顧服務據點與社區日間作業設施（簡稱小作所）等服務，讓身心障礙者能在熟悉的生活環境中獲得陪伴與照顧，同時為家庭照顧者提供喘息空間。社會處表示，市府期盼以「從『我』到『我們』同行」的理念，打造共融的生活網絡，讓每一位身心障礙者都能在社區中找到生活方向，與家人、同儕及社區共同成長。",
+      "content": "新竹市政府鼓勵身心障礙者融入社區生活、擴展生活經驗，近年來積極布建「社區式日間服務」資源，包含社區式日間照顧服務據點與社區日間作業設施（簡稱小作所）等服務，讓身心障礙者能在熟悉的生活環境中獲得陪伴與照顧，同時為家庭照顧者提供喘息空間。社會處表示，市府期盼以「從『我』到『我們』同行」的理念，打造共融的生活網絡，讓每一位身心障礙者都能在社區中找到生活方向，與家人、同儕及社區共同成長。\n\n代理市長邱臣遠表示，市府積極落實市長高虹安擘劃的「幸福友善」施政藍圖，致力打造友善、共融、共生的社區照顧網絡，讓每位身心障礙者都能在熟悉的社區中安心生活成長，讓社區因大家互相幫助而更有溫度和活力。市府未來會持續布建小作所與日間照顧的複合式據點，並且在規劃服務時將身心障礙者權利公約的精神，尊重每個人的平等權利與自主選擇納入規劃，讓身心障礙者能參與社區生活、享受所需的服務與支持，更實現共融共生，完成從「我」到「我們」的路。\n\n社會處分享，小作所學員余余（化名），去年自新竹特殊教育學校畢業後進入據點，余余最愛園區的菜園生活，主動參與種植芭樂、木瓜與澆水除草。他開心地說，等水果長大後，大家都可以一起吃！父母也欣慰地表示，余余的戶外活動增加後，身體更健康、情緒更穩定，也讓家人更安心。\n\n社會處指出，另一位服務對象「小欣」（化名）剛到據點時內向害羞，總是靜靜地旁觀。沒想到幾次活動後，她主動開口詢問「可以幫忙裝袋嗎？」從那天起，她不僅積極參與分工，更經常提醒夥伴「要一起包，才會快喔！」這樣的改變，正是社區服務帶來的溫暖力量。\n\n社會處指出，自高中畢業後進入社區式日間服務據點的身心障礙者也在其他據點持續出現自我成長的改變。以東區「3-星願工坊」為例，服務對象許凱泓透過電腦小畫家創作，展現出令人驕傲的進步，他的8幅作品入選中華民國智障者家長總會於中正紀念堂舉辦的《無限：台灣X日本X韓國國際交流展》。透過創作，凱泓展現出細膩的觀察力與豐富的表達能力。這些成長與蛻變正是社區式日間服務的核心價值，讓每位身心障礙者在日常互動中建立自信，並在彼此陪伴裡從「我」到「我們」溫暖同行，也象徵著身心障礙者在社區支持下，能勇敢跨出一步，走向更寬廣的舞台。\n\n社會處表示，每個據點都有其特色，竹香北據點的小作所於上午安排手工餅乾製作、植栽與環境清潔等活動；日間照顧則以健康促進及藝術治療為主，下午依個別需求結合文康與體適能課程。目前竹市身心障礙者社區式日間服務仍有名額，歡迎有興趣的身心障礙者或家屬洽詢社會處身心障礙福利科（電話：03-5352386分機503），讓更多生命在社區中綻放光彩。",
+      "info": {
+        "發布日期": "114-11-13",
+        "更新日期": "114-11-13",
+        "發布單位": "社會處",
+        "分類": "人文關懷",
+        "文中的許凱泓受邀前往中正紀念堂參與無限": "2025台灣×日本×韓國 國際交流展」，與自己的作品合照。"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1438400146340581376&serno=a59a2b71-c94f-425a-9910-db67ea14bde9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市社區式日間照顧服務據點"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1438400146172809216&serno=a59a2b71-c94f-425a-9910-db67ea14bde9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹香北據點服務對象進行手工餅乾製作"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1438400146042785792&serno=a59a2b71-c94f-425a-9910-db67ea14bde9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "據點服務對象參與體適能課程"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1438400146277666816&serno=a59a2b71-c94f-425a-9910-db67ea14bde9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "服務對象前往社區進行社區共融，一起做湯圓"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1438400146235723776&serno=a59a2b71-c94f-425a-9910-db67ea14bde9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "竹香北據點服務對象進行園藝活動"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1438400146307026944&serno=a59a2b71-c94f-425a-9910-db67ea14bde9&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "文中的許凱泓受邀前往中正紀念堂參與無限：2025台灣×日本×韓國 國際交流展」，與自己的作品合照。"
+        }
+      ]
+    },
+    {
+      "listTitle": "深耕特殊教育34年！竹市東門國小劉菁華老師獲選教育部卓越特殊教育人員",
+      "listMeta": [
+        "發布日期：114-09-17",
+        "更新日期：114-09-17",
+        "發布單位：教育處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=16fb0490-f590-4e02-88a3-9c610ccadf4a",
+      "title": "深耕特殊教育34年！竹市東門國小劉菁華老師獲選教育部卓越特殊教育人員",
+      "summary": "教育部昨(16)日在台南福爾摩沙遊艇酒店舉辦「114年度表揚卓越特殊教育人員頒獎典禮」，新竹市東門國小劉菁華老師獲選，榮獲特教人員的最高榮譽，代理市長邱臣遠肯定劉老師34年來在特殊教育領域的深耕與奉獻，並感謝所有教學現場默默付出的教師們，與市府攜手落實新竹好學，共創友善教育環境。",
+      "content": "教育部昨(16)日在台南福爾摩沙遊艇酒店舉辦「114年度表揚卓越特殊教育人員頒獎典禮」，新竹市東門國小劉菁華老師獲選，榮獲特教人員的最高榮譽，代理市長邱臣遠肯定劉老師34年來在特殊教育領域的深耕與奉獻，並感謝所有教學現場默默付出的教師們，與市府攜手落實新竹好學，共創友善教育環境。\n\n邱代理市長表示，市府團隊秉持市長高虹安所推動的「新竹好學」施政策略，積極落實教育平權並持續強化特殊教育資源。114學年度市府已增聘27名特殊教育教師及8名學前特教教師，並新設13個國中小資源班、1個視障巡迴輔導班、1個學前集中式特教班及3個巡迴輔導班，並推動寒暑假專班，持續建置無障礙學習環境，完善教材教具配置，全面擴充支持能量，讓更多孩子獲得適切且周延的教育協助。\n\n「百年樹人之路任重道遠！」劉老師期許自己未來學不厭、教不倦，做個與時俱進的今時代教師。東門國小校長林啟誠表示，劉老師長年致力於資優教育、融合教學及數位課程推動，不僅陪伴無數特教學生成長，更展現教育專業與愛心，成就孩子的卓越與自信。\n\n教育處指出，劉老師不僅自編教材教具、發展創意教學，經常指導學生在全國性、全市性比賽屢次得獎，更在「竹塹文學獎」童詩組屢獲首獎，擅長以人文素養為核心，激發學生創造力與思辨力，設計多元課程，教室改造計畫、環境議題探索、公益實作等，打造學生主動學習、關懷社會的課堂，用行動實踐「以學生為本」、「教學相長」的教育信念。她亦為數位教學領航教師，積極分享教學經驗，推動校內教師共學共好，在融合教育與學習扶助方面，劉老師展現深切的關懷與耐心，針對雙重特殊需求學生提供個別化輔導與情緒支持，幫助孩子從被誤解中走出，重拾學習自信與成就感。\n\n教育處提到，劉老師在多次輔導雙重特殊學生過程中，曾有位兼具資優與專注力不集中特質的學生，剛升三年級時，說話總是又急又大聲，加上彷彿永遠停不下來的動作，常被視為「問題學生」。經劉老師細心觀察後發現他的理解力敏銳、語文與數理皆出眾，於是安排他參與專題研究，也在語文創作課中給他充足的想像空間，鼓勵他將靈感化為作品，並將其詩作整理後參加竹塹文學獎，勇奪第一名。劉老師也深刻體認，差異若能被理解與引導，就能轉化為「獨特」的才能與力量。\n\n教育處表示，市府將持續秉持「新竹好學」的教育理念，逐年增加特殊教育相關經費，從軟硬體同步強化，全面提升特教服務品質。感謝第一線特教教師長期的努力與付出，讓竹市特殊教育不斷向前邁進，為孩子們開創更多可能。",
+      "info": {
+        "發布日期": "114-09-17",
+        "更新日期": "114-09-17",
+        "發布單位": "教育處",
+        "分類": "教育學習"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1417692869270966272&serno=16fb0490-f590-4e02-88a3-9c610ccadf4a&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市東門國小劉菁華老師獲選教育部卓越特殊教育人員。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1417692869338075136&serno=16fb0490-f590-4e02-88a3-9c610ccadf4a&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹市東門國小劉菁華老師獲選教育部卓越特殊教育人員。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1417692869405184000&serno=16fb0490-f590-4e02-88a3-9c610ccadf4a&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "劉菁華老師深耕特殊教育34年，展現教育專業與愛心。"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1417692869371629568&serno=16fb0490-f590-4e02-88a3-9c610ccadf4a&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "劉菁華老師深耕特殊教育34年，展現教育專業與愛心。"
+        }
+      ]
+    },
+    {
+      "listTitle": "「新竹玩啤派對」熱鬧登場！邱臣遠代理市長與逾萬民眾逛市集、聽音樂 微醺週末chill一夏",
+      "listMeta": [
+        "發布日期：114-08-16",
+        "更新日期：114-08-16",
+        "發布單位：產業發展處"
+      ],
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=88696472-55c1-468e-b67b-ff6575706e3c",
+      "title": "「新竹玩啤派對」熱鬧登場！邱臣遠代理市長與逾萬民眾逛市集、聽音樂 微醺週末chill一夏",
+      "summary": "2025新竹夏日最Chill盛事「新竹玩啤派對」，今(16)日晚間於新竹漁港盛大登場。一連兩天活動，結合超過17家來自新竹、全台及國際的啤酒品牌，搭配在地美食市集、音樂舞台與互動體驗，為市民與遊客打造一場結合啤酒、美食、音樂的海風派對。活動首日即吸引逾萬民眾同樂，代理市長邱臣遠特地出席，期望透過活動串聯在地產業與觀光，讓更多人愛上風城的獨特魅力。",
+      "content": "2025新竹夏日最Chill盛事「新竹玩啤派對」，今(16)日晚間於新竹漁港盛大登場。一連兩天活動，結合超過17家來自新竹、全台及國際的啤酒品牌，搭配在地美食市集、音樂舞台與互動體驗，為市民與遊客打造一場結合啤酒、美食、音樂的海風派對。活動首日即吸引逾萬民眾同樂，代理市長邱臣遠特地出席，期望透過活動串聯在地產業與觀光，讓更多人愛上風城的獨特魅力。\n\n邱代理市長指出，新竹市啤酒節活動是市長高虹安上任後舉辦的夏日特色活動，今(114)年邁入第二屆，活動規模全面升級，啤酒品牌包含新竹在地的水鹿精釀、酒匠瘋釀造、台灣纖碧爾、賽門酒窖等，也有金色三麥、台灣啤酒、虎牌、西班牙星達姆等國內外知名品牌，現場提供各式特色風味啤酒，滿足不同口味的啤酒愛好者。邱代理市長指出，除了啤酒饗宴外，市集區更網羅多家新竹優質品牌，包括海瑞摃丸、新福源花生醬、赫曼咖啡、醉茶室、外星人餐具等，從熱騰騰的在地小吃到精緻選物，讓民眾在舉杯同歡的同時，也能細細品味新竹的飲食文化與生活美學。\n\n產發處表示，現場除了啤酒美食之外，音樂舞台更是星光熠熠，市府特地邀請金曲歌王陳昇，以獨特的「昇式」音樂風格帶來深情演出；人氣樂團理想混蛋以暖心又熱血的旋律點燃現場氛圍；甜美女聲郭靜帶來療癒金曲；更有新竹之光、金曲獎得主呂士軒，展現風城音樂實力，觀眾們隨著海風吹拂與舞台燈光閃爍，沉浸在音樂與啤酒交織的夏日夜晚。\n\n產發處說明，「新竹玩啤派對」不僅是一場夏日啤酒盛會，更是活絡地方經濟、推廣在地品牌的重要平台。今年活動結合啤酒、美食、選物與音樂演出，吸引來自全台與國際的品牌進駐，帶動觀光人潮的同時，也創造在地產業的交流與合作機會。透過將新竹優質品牌推向全國市場，市府希望讓更多人認識新竹的產品力與文化故事，促進品牌形象提升與市場拓展。\n\n市府指出，產業發展不僅依靠工業與科技，更需要文化與創意的加值。「新竹玩啤派對」正是將觀光、飲食、音樂、設計等多元元素融合，形成「城市品牌行銷」的重要示範。未來，市府將持續與在地業者攜手，透過舉辦特色活動與跨界合作，推動城市的創新力與競爭力，讓新竹在國內外市場都能被看見。\n\n市府補充，「2025新竹玩啤派對」全程免費入場，除了有樂團演出、美食市集，更設有互動闖關遊戲、打卡好禮及精釀體驗等豐富內容，歡迎啤酒迷、音樂愛好者，或是親子家庭一起來感受夏日活動樂趣。更多詳情與即時資訊，歡迎關注「新竹市政府產業發展處」(https://reurl.cc/K9lOLj)臉書粉絲專頁！也提醒民眾「喝酒不開車，開車不喝酒」，現場將設有計程車叫車服務與接駁車，方便民眾安心返家，共同打造一場安全又歡樂的盛夏派對。",
+      "info": {
+        "發布日期": "114-08-16",
+        "更新日期": "114-08-16",
+        "發布單位": "工商科",
+        "分類": "市政新聞"
+      },
+      "images": [
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1406280206942998528&serno=88696472-55c1-468e-b67b-ff6575706e3c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "代理市長邱臣遠與民眾一起聽歌同樂"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1406280206880083968&serno=88696472-55c1-468e-b67b-ff6575706e3c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "金曲歌王陳昇以獨特的「昇式」音樂，帶來精采演出"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1406280206909444096&serno=88696472-55c1-468e-b67b-ff6575706e3c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "新竹之光金曲獎得主呂士軒現場演唱嗨翻全場"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1406280206766837760&serno=88696472-55c1-468e-b67b-ff6575706e3c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "現場有各式特色風味啤酒及在地美食市集，滿足遊客味蕾"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1406280206792003584&serno=88696472-55c1-468e-b67b-ff6575706e3c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "現場有各式特色風味啤酒及在地美食市集，滿足遊客味蕾"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1406280206821363712&serno=88696472-55c1-468e-b67b-ff6575706e3c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "現場有各式特色風味啤酒及在地美食市集，滿足遊客味蕾"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1406280206846529536&serno=88696472-55c1-468e-b67b-ff6575706e3c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "現場有各式特色風味啤酒及在地美食市集，滿足遊客味蕾"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1406280206674563072&serno=88696472-55c1-468e-b67b-ff6575706e3c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "代理市長邱臣遠希望透過活動串聯在地產業與觀光，吸引更多人來新竹遊玩"
+        },
+        {
+          "url": "https://www.hccg.gov.tw/hccg/app/data/image?id=30122&module=municipalnews&detailNo=1406280206729089024&serno=88696472-55c1-468e-b67b-ff6575706e3c&type=pic&init=Y&preview=&aplistdn=ou=data,ou=municipalnews,ou=function,ou=ap_root,o=hccg,c=tw",
+          "caption": "代理市長邱臣遠及貴賓們與現場民眾大合影"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "title": "竹市推智慧治理與科技執法改善空品展成效！高虹安市長：守護市民呼吸正義",
+      "url": "https://www.hccg.gov.tw/hccg/app/know/view?module=municipalnews&id=30122&serno=674b3b3f-7407-4a3d-a8e4-426eb5a976ef",
+      "error": "HTTP 504"
+    }
+  ]
+}
