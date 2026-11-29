@@ -10,6 +10,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [`cambridge-dictionary-lookup`](cambridge-dictionary-lookup/README.md) | 劍橋雙解詞典快速查詢 | 語言學習 / 閱讀輔助 | `v1.0.0` | Chrome MV3 (Service Worker) | 選取網頁文字後點擊右鍵選單，快速直達劍橋官方繁體中文雙解詞典查詢釋義與例句。 |
 | [`anti-logout-assistant`](anti-logout-assistant/README.md) | 防登出雙模式助手 | 工作生產力 / 連線維持 | `v2.3.0` | Chrome MV3 (Alarms + Scripting + Observer) | 支援 e等公務園雙軌維持（MutationObserver 0秒即時攔截彈窗、Session 探測）與一般網頁定時自動重整。 |
+| [`hccg-scraper-ext`](hccg-scraper-ext/README.md) | 新竹市府新聞擷取器 (HCCG Scraper) | 市政語料蒐集 / 爬蟲 | `v1.1.0` | Chrome MV3 (ActiveTab + Scripting) | 擷取新竹市政府官網列表與新聞內文，自動辨識五大新聞分類並支援限量增量匯出 JSON。 |
 
 ---
 

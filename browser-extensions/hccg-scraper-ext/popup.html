@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HCCG 新聞擷取器</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>HCCG 新聞擷取器</h1>
+        <span id="pageTypeBadge" class="badge">偵測中</span>
+      </header>
+
+      <p id="statusText" class="status">正在檢查目前分頁...</p>
+
+      <div class="actions">
+        <button id="scrapeBtn" class="btn btn-primary" disabled>
+          擷取目前頁面
+        </button>
+        <button id="batchBtn" class="btn btn-accent" disabled>
+          批次抓全部內頁
+        </button>
+        <button id="stopBtn" class="btn btn-danger" disabled>停止</button>
+      </div>
+
+      <div class="options-row">
+        <label for="delayInput">請求間隔 (ms)：</label>
+        <input
+          id="delayInput"
+          type="number"
+          min="200"
+          max="10000"
+          step="100"
+          value="800"
+        />
+      </div>
+
+      <div class="options-row">
+        <label for="limitInput">最多抓取筆數 (空白=全部)：</label>
+        <input
+          id="limitInput"
+          type="number"
+          min="1"
+          max="200"
+          step="1"
+          placeholder="全部"
+        />
+      </div>
+
+      <div class="progress-wrap">
+        <progress id="progressBar" max="100" value="0"></progress>
+        <span id="progressLabel" class="progress-label">0 / 0</span>
+      </div>
+
+      <div class="actions export-actions">
+        <button id="copyBtn" class="btn btn-secondary" disabled>
+          複製 JSON
+        </button>
+        <button id="downloadBtn" class="btn btn-secondary" disabled>
+          下載 JSON
+        </button>
+      </div>
+
+      <section class="preview-section">
+        <div class="preview-header">
+          <span>擷取結果預覽</span>
+          <span id="countLabel" class="count">0 筆</span>
+        </div>
+        <pre id="resultPreview" class="preview">尚未擷取資料</pre>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

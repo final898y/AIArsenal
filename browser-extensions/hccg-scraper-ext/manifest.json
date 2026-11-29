@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "新竹市府新聞擷取器 (HCCG Scraper)",
+  "version": "1.1.0",
+  "description": "擷取新竹市政府全球資訊網列表頁連結與新聞內頁內容，支援五大分類自動辨識與限量增量匯出",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://www.hccg.gov.tw/*", "http://www.hccg.gov.tw/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HCCG 新聞擷取器"
+  }
+}
