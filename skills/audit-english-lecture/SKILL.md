@@ -2,7 +2,7 @@
 name: "audit-english-lecture"
 id: "audit-english-lecture"
 title: "英文學習筆記獨立複審與品管校正 Skill (Independent Multi-Archetype English Auditor)"
-version: "2.0.0"
+version: "2.1.0"
 type: "skill"
 category: "language"
 tags:
@@ -25,8 +25,8 @@ target_models:
   - "claude-3.5-sonnet"
 author: "ai-arsenal"
 created_at: "2026-11-27"
-updated_at: "2026-11-30"
-summary: "專為 generate-english-lecture v3.0.0 設計的獨立複審引擎。支援依筆記體裁（Lecture / Grammar / Vocab / Shadowing / Review-Output）動態切換稽核標準，透過全新上下文執行考題盲測、文法事實勘誤與舉一反三檢驗、IPA 連音校驗、搭配詞自然度審查與 YAML 合規稽核。"
+updated_at: "2026-12-01"
+summary: "專為 generate-english-lecture v3.1.0 設計的獨立複審引擎。支援依筆記體裁（Lecture / Grammar / Vocab / Shadowing / Review-Output）動態切換稽核標準，透過全新上下文執行考題盲測、文法事實勘誤與舉一反三檢驗、IPA 連音校驗、搭配詞自然度審查、YAML 合規稽核，以及純 Markdown / Mermaid / Obsidian LaTeX Suite ($$) 零 HTML 語法淨化。"
 description: "Independent quality auditor aligned with generate-english-lecture v3.0.0. Operates in a fresh context and adapts audit criteria by content archetype (Lecture, Grammar, Vocab, Shadowing, Review-Output) and exam track (TOEIC, IELTS, TOEFL, General), performing blind exam verification, grammar myth-busting checks, IPA/connected speech audits, collocation naturalness checks, and Obsidian YAML validation."
 ---
 
@@ -100,10 +100,14 @@ description: "Independent quality auditor aligned with generate-english-lecture 
   - **`Lecture`**：確認已產出對應軌道（TOEIC / IELTS / TOEFL / General）的完整專屬模組。
   - **非 `Lecture` 體裁**：確認僅適度融入軌道考點視角（如 TOEIC Part 5 陷阱、IELTS GRA 升級），**沒有強行硬塞不相干的軌道模組**。
 
-#### 維度 6：繁體中文在地化、Series 導航路徑與 Markdown 健壯性
-- **用語在地化**：替換非臺灣慣用語或簡體殘留（如「視頻」$\to$ 影片、「信息」$\to$ 資訊）。
+#### 維度 6：繁體中文在地化、Series 導航路徑與純淨語法健壯性
+- **用語在地化**：替換非臺灣慣用語或簡體殘留（如「視頻」→ 影片、「信息」→ 資訊）。
 - **Series 完整路徑檢查**：確認導航條使用完整 Vault 相對路徑，且第 2 章起具「模組零：前情提要」。
-- **排版健壯性**：確認標題層級連貫、表格欄數對齊、Mermaid 語法與 callout 語法正確無誤。
+- **純淨語法白名單與零 HTML 稽核**：
+  - **嚴禁任何 HTML 標籤**：排查並清除 `<br>`、`<details>`、`<summary>`、`<span>`、`<div>`、`<u>`、`<mark>`、`<table>` 等 HTML 殘留。折疊解答須改為 Obsidian Callout（`> [!info]-`）；表格換行須改為分號（`；`）或拆列；高亮改用 `**粗體**` 或 `==高亮==`。
+  - **Mermaid 語法檢查**：確認圖表節點內無 `<br>` 等 HTML 標籤，且含括號之節點文字已加引號。
+  - **Obsidian LaTeX Suite 規範檢查**：確認僅於確有必要時使用 LaTeX（一般箭頭或符號應直接使用 Unicode `→`），且所有 LaTeX 公式皆統一以 `$$...$$` 框住（嚴禁使用單 `$...$` 或 `\(...\)` / `\[...\]`）。
+- **排版健壯性**：確認標題層級連貫、表格欄數對齊、Callout 語法正確無誤。
 
 ---
 
@@ -112,7 +116,7 @@ description: "Independent quality auditor aligned with generate-english-lecture 
 | 等級 | 定義與判定標準 | 處置要求 |
 | :--- | :--- | :--- |
 | 🔴 **Critical (嚴重缺陷)** | 考題雙解或無解、答案給錯、**文法規則本身傳遞錯誤或未糾正原講義明顯誤區**、IPA 音標錯誤、體裁完全錯置（如文法教學硬套文章精讀致支離破碎）、YAML 損壞。 | **必須立即修復**，並產出完整修訂版筆記。 |
-| 🟡 **Major (中度瑕疵)** | 搭配詞不道地（中式英文）、缺少「舉一反三」遷移練習或例外邊界、硬塞與體裁無關的軌道模組、連音或閃音違反語音規律、`Lecture` 核心詞彙低於 8 個。 | **建議修復**，並於修訂版筆記中補齊強化。 |
+| 🟡 **Major (中度瑕疵)** | 搭配詞不道地（中式英文）、缺少「舉一反三」遷移練習或例外邊界、硬塞與體裁無關的軌道模組、連音或閃音違反語音規律、`Lecture` 核心詞彙低於 8 個、**夾雜 HTML 標籤（如 `<br>`、`<details>`）或未依 Obsidian LaTeX Suite 規範使用 `$$...$$`**。 | **建議修復**，並於修訂版筆記中補齊強化／淨化。 |
 | 🟢 **Minor (輕微優化)** | 繁體中文譯文不夠流暢、微調表格與排版可讀性、補充更佳的對比例句或情境。 | 視情況於修訂版順手潤飾。 |
 
 ---
@@ -158,6 +162,7 @@ description: "Independent quality auditor aligned with generate-english-lecture 
 
 | 版本 | 日期 | 修改重點 | 調整動機 / 對照說明 |
 | :--- | :--- | :--- | :--- |
+| `2.1.0` | 2026-12-01 | **新增「純淨語法白名單與零 HTML 稽核」** | 對齊 `generate-english-lecture v3.1.0`，排查並清除 `<br>`、`<details>` 等 HTML 標籤，確保僅輸出純 Markdown（含 Callout 折疊）、Mermaid 與 Obsidian LaTeX Suite（`$$...$$`）語法 |
 | `2.0.0` | 2026-11-30 | **升級為體裁適配複審引擎 (Archetype-Aware Auditing)** | 對齊 `generate-english-lecture v3.0.0`，依 `Lecture`/`Grammar`/`Vocab`/`Shadowing`/`Review-Output` 動態切換維度標準；新增「體裁錯置檢查」、「文法事實勘誤檢查」與「舉一反三遷移力檢查」，避免用精讀單字數量誤殺文法或跟讀筆記 |
 | `1.1.0` | 2026-11-27 | 新增 Series 連載與完整路徑 Wikilink 稽核 | 配合 `v2.3.0` 加入 `series`/`chapter` 檢查與完整路徑驗證 |
 | `1.0.0` | 2026-11-27 | 初版建立 | 建立考題盲測、IPA 校驗與六大維度複審 Skill |

@@ -28,7 +28,7 @@ Shadowing 筆記的最高原則是 **「看著畫面就能直接開口跟讀、�
    - `(括號)`：弱讀 (Weak Forms / Schwa `/ə/`) 或省略音 (Elision)
    - `↗` / `↘`：升調與降調
 2. **自然繁體中文意譯**（貼近語氣與斷句順序）。
-3. **關鍵語流拆解標註 (Connected Speech Callout)**：針對該句最容易聽漏的地方，標出精準 IPA 與發音機制（例如：`pull forward` 滑向連結、`sort of` $\to$ `/ˈsɔːr.ɾəv/`、功能詞 `to/for/at` 弱化）。
+3. **關鍵語流拆解標註 (Connected Speech Callout)**：針對該句最容易聽漏的地方，標出精準 IPA 與發音機制（例如：`pull forward` 滑向連結、`sort of` → `/ˈsɔːr.ɾəv/`、功能詞 `to/for/at` 弱化）。
 
 ### 模組三：口語高頻詞彙與發音提醒 (Spoken Vocabulary & Pronunciation Tips)
 精選 **5~8 個**對理解本音檔與開口說最關鍵的詞彙／口語片語（如 `do a one-up on`, `pull forward`），每個附：

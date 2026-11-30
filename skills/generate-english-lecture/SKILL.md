@@ -2,7 +2,7 @@
 name: "generate-english-lecture"
 id: "generate-english-lecture"
 title: "全方位英語學習筆記與講義生成引擎 (Universal Multi-Archetype & Multi-Track English Engine)"
-version: "3.0.0"
+version: "3.1.0"
 type: "skill"
 category: "language"
 tags:
@@ -28,7 +28,7 @@ target_models:
   - "claude-3.5-sonnet"
 author: "ai-arsenal"
 created_at: "2026-11-15"
-updated_at: "2026-11-30"
+updated_at: "2026-12-01"
 summary: "雙維度英語學習筆記引擎。先判定學習體裁（精讀 Lecture / 文法 Grammar / 字彙辨析 Vocab / 跟讀 Shadowing / 錯題與輸出 Review-Output），再疊加考試視角（TOEIC/IELTS/TOEFL/General）與 Series 連載模式；內建「人為分流確認閘門」避免誤套模板，並於既有講義重構時強制執行勘誤補正、知識增量與舉一反三遷移設計。"
 description: "Universal English study material engine using two-dimension progressive loading (5 content archetypes x 4 exam tracks + optional Series overlay) with a human-in-the-loop routing gate to prevent forcing non-passage handouts into passage templates, plus fact-checking, readability refactoring, and generative transfer drills."
 ---
@@ -173,6 +173,21 @@ tags:
 ```
 *(若為 `Series` 書籍連載，依 [`references/series-mode.md`](./references/series-mode.md) 補齊 `series`, `series_type`, `chapter`, `chapter_title`, `moc`, `previous`, `next`，且 Wikilink 一律使用完整 Vault 相對路徑。)*
 
+### 4.1 輸出語法白名單與零 HTML 鐵律 (Syntax Whitelist & No-HTML Policy)
+
+產出的所有 Obsidian 筆記內容，**僅允許使用以下三種語法，嚴禁夾雜任何 HTML 標籤**：
+
+1. **純 Markdown 語法（含 Obsidian 原生擴充）**：
+   - **嚴禁 HTML 標籤**：禁止出現 `<br>`、`<details>`、`<summary>`、`<span>`、`<div>`、`<u>`、`<b>`、`<i>`、`<font>`、`<mark>`、`<table>`、`<hr>` 等任何 HTML 語法。
+   - **折疊解答與提示**：一律使用 **Obsidian Callout 折疊語法**（例如 `> [!info]- 參考答案與詳解` 或 `> [!tip]- 點擊展開解析`），禁止使用 `<details><summary>`。
+   - **表格與換行**：表格儲存格內禁止使用 `<br>`；請改用分號（`；`）、斜線（`/`）、頓號（`、`）連接，或拆分為獨立清單項目。
+   - **重點標記**：使用 `**粗體**`、`*斜體*`、`==高亮==`（Obsidian 原生語法），禁止使用 `<mark>` 或 `<span style="...">`。
+2. **Mermaid 語法 (` ```mermaid `)**：
+   - 適用於文法決策樹、邏輯推演與結構圖；節點文字若有括號等特殊符號須加雙引號，且**圖表標籤內嚴禁使用 `<br>` 等 HTML 標籤**（需換行時請使用 `\n` 或保持精簡單行）。
+3. **LaTeX 語法（符合 Obsidian LaTeX Suite 規範）**：
+   - 僅在確有必要時（如數學推導、抽象句型公式）才使用 LaTeX；一般箭頭、比較與符號優先使用純文字／Unicode（如 `→`、`↔`、`≠`、`≈`）。
+   - 若需要使用 LaTeX，**必須符合 Obsidian LaTeX Suite 用法，統一使用 `$$...$$` 框住**（例如區塊公式以獨立成行的 `$$` 包覆，或依 LaTeX Suite 規範以 `$$...$$` 標記），**嚴禁使用單 `$...$` 或 `\(...\)` / `\[...\]`**，避免與金額符號 `$` 或外掛觸發範圍衝突。
+
 ---
 
 ## 5. 二階段自我審核機制 (Archetype-Aware Two-Pass QA)
@@ -190,6 +205,7 @@ tags:
 | **YAML 與歸檔合規度** | `type/` 標籤與體裁一致，`-` 陣列符號合規 | [Pass] | `type/grammar`，建議歸檔於 `01_Grammar/` |
 | **既有講義重構增值** | *(重構模式)* 保留核心知識並完成勘誤補正、閱讀動線優化與知識擴充 | [Pass / N/A] | [例如：已修正原稿過度簡化之處並補上 3 項例外邊界] |
 | **體裁核心品質驗收** | 依體裁檢核：精讀(8~10詞+唯一解考題) / 文法(對比+舉一反三) / 辨析(邊界+禁忌) / 跟讀(IPA+節奏譜) / 複盤(變體遷移) | [Pass] | [具體說明驗收通過項目] |
+| **純淨語法與 Obsidian 相容性** | 零 HTML 標籤（無 `<br>`/`<details>`）；折疊用 Callout；Mermaid 無 HTML；LaTeX 僅必要時使用並以 `$$...$$` 框住 | [Pass] | 符合純 Markdown / Mermaid / Obsidian LaTeX Suite 規範 |
 | **Series 導航合規度** | *(僅系列模式)* `series`/`chapter` 齊全且導航使用完整路徑 | [Pass / N/A] | — |
 ```
 
@@ -199,6 +215,7 @@ tags:
 
 | 版本 | 日期 | 修改重點 | 調整動機 / 對照說明 |
 | :--- | :--- | :--- | :--- |
+| `3.1.0` | 2026-12-01 | **新增「輸出語法白名單與零 HTML 鐵律」** | 禁止輸出夾雜 `<br>`、`<details>` 等 HTML 語法；限定僅使用純 Markdown（含 Obsidian Callout 折疊）、Mermaid 與符合 Obsidian LaTeX Suite 規範（`$$...$$`）之 LaTeX 語法，並於 QA 摘要與參考手冊同步清潔 |
 | `3.0.0` | 2026-11-30 | **重構為雙維度架構 (`Archetype x Track`) + 人為分流確認閘門** | 解決既有文法／辨析／跟讀講義被強迫套入文章精讀模板而「四不像」的問題。新增 `references/modes/` 五大體裁手冊、釐清軌道手冊跨體裁邊界、為既有講義重構導入「勘誤補正、知識增量、舉一反三遷移訓練」，並使文末 QA 隨體裁動態適配 |
 | `2.3.0` | 2026-11-27 | 新增長篇書籍與系列連載疊加模式 (`references/series-mode.md`) | 支援逐章輸入書籍內容，提供完整路徑 Wikilink 導航、模組零前情提要、跨章詞彙復現標記與 Book MOC 範本 |
 | `2.2.0` | 2026-11-27 | 導入雙模輸入識別與內容繼承鐵律 | 新增「生語料提煉模式」與「既有講義重構升級模式」分流 |

@@ -65,7 +65,7 @@ tags:
 - **雙欄對照範例**：
   | 聽力教授講話內容 (Lecture Segment) | 托福考生速記筆記 (Cornell/Split Notes) |
   | :--- | :--- |
-  | "Due to sudden volcanic ash blocking sunlight, global temperatures dropped significantly, which eventually led to the collapse of the local vegetation." | `volcanic ash → block sunlight` <br> `temp ↓↓ ∴ veg collapse` |
+  | "Due to sudden volcanic ash blocking sunlight, global temperatures dropped significantly, which eventually led to the collapse of the local vegetation." | `volcanic ash → block sunlight；temp ↓↓ ∴ veg collapse` |
 
 ---
 
