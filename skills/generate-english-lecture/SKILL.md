@@ -1,21 +1,25 @@
 ---
 name: "generate-english-lecture"
 id: "generate-english-lecture"
-title: "全方位英語精讀與檢定講義生成引擎 (Universal Multi-Track English Engine)"
-version: "2.3.0"
+title: "全方位英語學習筆記與講義生成引擎 (Universal Multi-Archetype & Multi-Track English Engine)"
+version: "3.0.0"
 type: "skill"
 category: "language"
 tags:
   - english-engine
+  - multi-archetype
   - multi-track
+  - human-in-the-loop
   - toeic
   - ielts
   - toefl
   - general-english
+  - grammar
+  - vocabulary
+  - shadowing
   - progressive-disclosure
   - quality-assurance
   - handout-refactoring
-  - content-inheritance
   - series-mode
 target_platform: "general"
 target_models:
@@ -24,193 +28,169 @@ target_models:
   - "claude-3.5-sonnet"
 author: "ai-arsenal"
 created_at: "2026-11-15"
-updated_at: "2026-11-27"
-summary: "全能型英語精讀講義生成引擎。具備雙模輸入識別（生語料提煉 vs. 既有講義重構升級）、智慧模式路由（TOEIC/IELTS/TOEFL/General 四軌）、長篇書籍連載疊加模式 (Series Mode) 與漸進式按需加載 (Progressive Disclosure) 架構，嚴格遵循內容繼承鐵律，產出標準 YAML 元數據並內建二階段自我稽核機制。"
-description: "Universal English study material engine with dual-mode input handling (raw extraction vs. handout refactoring), 4-track routing (TOEIC, IELTS, TOEFL, General), optional Series/Book overlay mode (full-path Wikilink navigation, continuity bridge, Book MOC), and progressive disclosure architecture with Two-Pass QA."
+updated_at: "2026-11-30"
+summary: "雙維度英語學習筆記引擎。先判定學習體裁（精讀 Lecture / 文法 Grammar / 字彙辨析 Vocab / 跟讀 Shadowing / 錯題與輸出 Review-Output），再疊加考試視角（TOEIC/IELTS/TOEFL/General）與 Series 連載模式；內建「人為分流確認閘門」避免誤套模板，並於既有講義重構時強制執行勘誤補正、知識增量與舉一反三遷移設計。"
+description: "Universal English study material engine using two-dimension progressive loading (5 content archetypes x 4 exam tracks + optional Series overlay) with a human-in-the-loop routing gate to prevent forcing non-passage handouts into passage templates, plus fact-checking, readability refactoring, and generative transfer drills."
 ---
 
-# Universal Multi-Track English Engine (全方位英語精讀與檢定講義生成引擎)
+# Universal Multi-Archetype & Multi-Track English Engine (全方位英語學習筆記與講義生成引擎)
 
-> **核心定位**
-> 本 Skill 為知識庫的主力講義生成引擎。專門解決「日常素材混著讀」以及「既有講義現代化重構」的雙重需求：
-> 1. **生語料提煉 (Raw Material Extraction)**：將任何未經加工的英文文本（新聞、Podcast/影片逐字稿、學術論文、考試真題）提煉為高學習密度的專業講義。
-> 2. **既有講義升級重構 (Existing Handout Refactoring)**：輸入已具備單字、文法或註釋的現成講義時，**強制啟動內容繼承鐵律**，嚴禁丟棄原有單字或自己重寫，而是針對既有內容進行規格深化並補齊缺漏模組。
-> 採用**漸進式按需加載架構 (Progressive Disclosure)**：主入口負責判定素材型態、專精軌道與通用基礎標準，接著**按需讀取專屬手冊**，避免單次載入過多上下文，同時維持多益、雅思、托福與通用領域最頂級的教學專精深度。
+> **核心定位與設計哲學 (`v3.0.0`)**
+> 英文學習的不同需求（文章精讀、文法系統、字彙辨析、跟讀語流、錯題與寫作輸出）各自需要截然不同的知識架構，**嚴禁將所有素材一律硬套「單篇英文文章精讀模板」**。
+> 本引擎採用 **雙維度漸進式加載 (Two-Dimension Progressive Disclosure)** 與 **人為分流確認閘門 (Human-in-the-Loop Routing Gate)**：
+> 1. **第一維度 — 內容體裁 (`Archetype`)**：決定筆記骨架、歸檔資料夾、YAML `type` 標籤與學習驗收方式（5 大手冊位於 `references/modes/`）。
+> 2. **第二維度 — 考試視角 (`Track`)**：決定目標考試難度與考點風味（`TOEIC` / `IELTS` / `TOEFL` / `General`，加上可選的 `Series` 疊加）。
+> 3. **既有講義重構原則 (Refactor Value-Add)**：當輸入為既有講義或筆記時，**目標不是「拆解填表」**，而是 **「提升可讀性 + 勘誤與迷思破除 + 知識深度擴充 + 舉一反三遷移訓練」**。
 
 ---
 
-## 1. 執行流程與漸進式載入檢核表 (Workflow & Progressive Loading)
+## 1. 執行流程與雙維度載入檢核表 (Workflow & Progressive Loading)
 
-處理輸入素材時，請依序執行以下 6 個標準化步驟：
+處理輸入素材時，依序執行以下 5 個步驟：
 
 ```markdown
-- [ ] 步驟 0【素材型態偵測】：判定輸入是「🅰️ 生語料提煉模式」還是「🅱️ 既有講義重構升級模式」。
-- [ ] 步驟 1【軌道路由判定】：依據「優先級 1 使用者指令 > 優先級 2 關鍵字特徵 > 優先級 3 通用預設」，確定本次講義之軌道 (TOEIC / IELTS / TOEFL / General)。
-- [ ] 步驟 2【按需載入專屬手冊】：使用 read_file 工具動態讀取對應的專精指南（嚴禁一次讀取所有非相關手冊）：
-      - TOEIC 模式   --> 讀取 .agents/skills/generate-english-lecture/references/toeic-track.md
-      - IELTS 模式   --> 讀取 .agents/skills/generate-english-lecture/references/ielts-track.md
-      - TOEFL 模式   --> 讀取 .agents/skills/generate-english-lecture/references/toefl-track.md
-      - General 模式 --> 讀取 .agents/skills/generate-english-lecture/references/general-track.md
-      - 📚 Series 疊加 --> 若輸入為書籍章節/系列連載，額外讀取 references/series-mode.md
-- [ ] 步驟 3【構建公共基礎層（執行型態專屬規範）】：
-      - 🅰️ 生語料模式：自主提取 100% 原始語料、可讀精煉版、精選 8~10 個核心詞彙與語法長難句。
-      - 🅱️ 既有講義模式：【強制繼承】原講義核心單字清單（進行規格深化補全，不重挑）與既有文法解析，並重構為標準 YAML 表頭與規範版面。
-- [ ] 步驟 4【構建分流專精層】：依據加載之專精手冊，嚴格產出該軌道專屬模組（如多益連讀與跟讀視覺譜、雅思改寫與PEEL、托福速記與學術討論寫作）。若為既有講義，則無縫補齊其欠缺的高階專精模組。
-- [ ] 步驟 5【二階段自我檢核】：執行 Pass 2 審查（出題唯一正解、標籤合規、音標正確、既有內容繼承度），並於講義文末附上 QA 審查表格。
+- [ ] 步驟 0【輸入偵測與人為分流閘門】：
+      1. 偵測素材屬「🅰️ 生語料」或「🅱️ 既有講義／筆記」。
+      2. 檢查使用者是否已顯式指定「體裁 + 軌道」。若邊界模糊或屬非精讀類既有講義（如文法教學、語錄逐字稿、詞彙比較、錯題），**立即觸發人為確認閘門，先問再寫**。
+- [ ] 步驟 1【雙維度路由確認】：
+      - 維度 1（體裁 Archetype）：`Lecture` | `Grammar` | `Vocab` | `Shadowing` | `Review & Output`
+      - 維度 2（考試軌道 Track）：`TOEIC` | `IELTS` | `TOEFL` | `General`（+ 可選 `Series` 疊加）
+- [ ] 步驟 2【按需載入雙維度手冊】（嚴禁一次讀取非相關手冊）：
+      1. 必讀 1 份**體裁手冊**（決定模組骨架）：
+         - `Lecture`         --> references/modes/lecture-mode.md
+         - `Grammar`         --> references/modes/grammar-mode.md
+         - `Vocab`           --> references/modes/vocab-nuance-mode.md
+         - `Shadowing`       --> references/modes/shadowing-mode.md
+         - `Review & Output` --> references/modes/review-output-mode.md
+      2. 必讀 1 份**軌道手冊**（決定考試視角與語域）：
+         - references/toeic-track.md | ielts-track.md | toefl-track.md | general-track.md
+         - *(若為書籍/系列連載之精讀，額外讀取 references/series-mode.md)*
+- [ ] 步驟 3【依體裁骨架產出並融入軌道視角】：
+      - 嚴格遵守體裁手冊的**豁免條款**（例如 `Grammar` 模式不硬湊原文保留與 8~10 基礎字）。
+      - 若為既有講義重構，執行**內容繼承 + 事實勘誤 + 知識增量 + 舉一反三練習**。
+      - 寫入合規 YAML Frontmatter 與建議歸檔路徑。
+- [ ] 步驟 4【二階段自我檢核】：依所選體裁對應之標準執行 Pass 2 審查，並於文末附上「品質複審摘要 (QA Summary)」。
 ```
 
 ---
 
-## 2. 雙模輸入識別與智慧路由矩陣 (Dual-Mode Input & Routing Matrix)
+## 2. 人為分流確認閘門與智慧路由 (Human-in-the-Loop Gate & Routing)
 
 ```mermaid
 flowchart TD
-    Start[輸入素材與提示詞] --> DetectType{步驟 0: 素材型態特徵判定}
+    Start[接收素材與提示詞] --> CheckExplicit{使用者是否已明確指定體裁與用途?}
     
-    DetectType -- 純文章 / 逐字稿 / 論文 / 考試生語料 --> ModeA[🅰️ 生語料提煉模式 Raw Extraction]
-    DetectType -- 內含單字清單 / 中文註釋 / 文法解說 / 現成講義 --> ModeB[🅱️ 既有講義升級模式 Handout Refactoring]
+    CheckExplicit -- "是（如 [文法] / [跟讀] / 用托福模式精讀）" --> FastTrack[⚡ 快速通道：直接鎖定雙維度]
+    CheckExplicit -- "否（未指定用途）" --> CheckAmbiguity{是否出現模糊或非文章精讀特徵?}
     
-    ModeA --> RouteTrack{步驟 1: 專精軌道路由判定}
-    ModeB --> RouteTrack
+    CheckAmbiguity -- "純外文長篇文章/新聞/學術論文" --> FastTrack
+    CheckAmbiguity -- "含大量中文講解、規則、既有講義、口語逐字稿或錯題" --> AskGate[🛑 人為分流確認閘門：用 ask_question 確認後再動筆]
     
-    RouteTrack -- 使用者指定或商務特徵 --> TrackTOEIC[TOEIC 模式: 讀取 references/toeic-track.md]
-    RouteTrack -- 使用者指定或社會社論 --> TrackIELTS[IELTS 模式: 讀取 references/ielts-track.md]
-    RouteTrack -- 使用者指定或科普講座 --> TrackTOEFL[TOEFL 模式: 讀取 references/toefl-track.md]
-    RouteTrack -- 通用日常通識 --> TrackGeneral[General 模式: 讀取 references/general-track.md]
-    
-    TrackTOEIC --> BuildBase[步驟 3: 構建公共基礎層]
-    TrackIELTS --> BuildBase
-    TrackTOEFL --> BuildBase
-    TrackGeneral --> BuildBase
-    
-    BuildBase --> BuildSpec[步驟 4: 依手冊補齊分流專精層]
-    BuildSpec --> TwoPassQA[步驟 5: 二階段 QA 檢核輸出]
+    AskGate --> FastTrack
+    FastTrack --> LoadDim1[步驟 2a: 載入體裁手冊 references/modes/*.md]
+    FastTrack --> LoadDim2[步驟 2b: 載入考試軌道 references/*-track.md]
+    LoadDim1 --> Build[步驟 3: 依體裁架構 + 軌道視角生成]
+    LoadDim2 --> Build
+    Build --> QA[步驟 4: 依體裁標準執行 Two-Pass QA]
 ```
 
-### 1. 輸入素材型態判定規則 (Input Type Detection)
+### 2.1 何時必須觸發「人為分流確認閘門」？
+當使用者**沒有明確指定體裁或目標資料夾**，且素材出現以下任一訊號時，Agent **禁止擅自套用 `Lecture` 精讀模板硬寫**，必須先使用 `ask_question`（或簡明選項）向使用者確認：
 
-| 輸入型態 | 識別特徵 (Keywords / Structural Cues) | 處理方針 |
-| :--- | :--- | :--- |
-| **🅰️ 生語料模式 (Raw Material)** | 純英文文本、YouTube/Podcast 完整逐字稿、未附解說之新聞報導、純學術論文段落。 | **全自動提煉**：Agent 完整扮演解構者，自主挑選核心詞、撰寫文法剖析並設計題目。 |
-| **🅱️ 既有講義升級模式 (Handout Refactoring)** | 文本中已出現：`單字`、`Vocabulary`、`詞彙`、`片語`、`IPA/音標`、`文法解析`、`考點`、`例句中譯`、`Part 5/7`、舊版 Markdown/YAML 表頭。 | **繼承優先與規格補全**：**嚴禁丟棄原講義單字另起爐灶**！必須尊重原作者的教學選詞，予以保留並按規範升級補全。 |
+1. **偵測到大量中文講解、規則條列、公式或舊版講義**（例如貼入一篇文法教學、近義字比較文章或舊筆記）：
+   - 詢問目標體裁（`文法系統重構 01_Grammar` / `詞彙辨析 02_Vocabulary` / `錯題檢討 Mock_Review` / `文章精讀 Lectures`）。
+   - 若為既有講義，確認加工期望（例如：「重整排版＋勘誤補充＋舉一反三練習」vs.「額外轉成特定考試題型」）。
+2. **偵測到純英文口語／訪談／影片逐字稿**：
+   - 確認使用者這次是要做 **聽力跟讀訓練 (`Shadowing` $\to$ `05_Shadowing_Listening/`)**，還是要做成 **完整閱讀精讀講義 (`Lecture` $\to$ `03_TOEIC/Lectures/` 等)**。
+3. **素材同時包含「主題關鍵字」與「文法／寫作指令」**（避免關鍵字劫持，例如「商務書信時態文法」被誤導成 TOEIC Part 7 閱讀題）。
 
-### 2. 既有講義升級模式的四大鐵律 (Inheritance & Refactoring Mandates)
-
-當判定為 **🅱️ 既有講義升級模式** 時，Agent 必須強制遵守以下四大原則：
-
-1. **核心詞彙 100% 繼承與規格深化 (Vocabulary Fidelity & Enrichment)**：
-   - **原講義單字清單為最高優先級**：直接採用原講義已列出的所有單字作為「模組三」的基底，**絕對不得任意替換成其他單字**。
-   - **深化補全標準欄位**：若原講義僅有單字與簡略中文釋義，Agent 負責將每個單字深化補齊為：`IPA 國際音標` + `詞性` + `英英精準釋義` + `2 組強搭配詞 (Collocations)` + `2 個繁中情境例句`。
-   - **數量調節**：若原講義單字少於 8 個，才由 Agent 從文本中精選高價值詞彙補足至 8~10 個；若原講義已有 8 個以上，則全數保留並深化。
-2. **既有文法長難句保留與結構化拆解 (Grammar Preservation & Depth)**：
-   - 提取原講義中所提及的核心句型、時態與語法解說，整併入「模組四」。
-   - 在保留原解說的基礎上，依據進階句構規範（主幹、從屬子句、修飾語拆解）進行排版與結構升級。
-3. **專精層無縫補齊 (Specialized Gap Filling)**：
-   - 檢視原講義缺乏哪些專精模組，並依照加載之軌道手冊（`toeic-track.md` 等）無縫補足：
-     - 若缺少連讀與語流標記，補足 `Connected Speech` 與**跟讀視覺譜 (Shadowing Notation)**。
-     - 若缺少模擬題，補足 **Part 5/7 題型與干擾項破綻分析**。
-4. **標準化元數據對齊 (YAML Frontmatter Alignment)**：
-   - 將原講義中散落的標題、來源、日期整合為標準 Dataview YAML 表頭。
+### 2.2 支援使用者快捷指令 (Fast-Track Prefix / Keywords)
+若使用者在提示詞中直接包含以下明確指示，則跳過確認閘門直接執行：
+- **體裁快捷詞**：
+  - `精讀` / `[精讀]` / `Lecture` $\to$ `Lecture` 模式
+  - `文法` / `[文法]` / `[文法重構]` / `Grammar` $\to$ `Grammar` 模式
+  - `單字` / `辨析` / `[辨析]` / `Vocab` $\to$ `Vocab` 模式
+  - `跟讀` / `[跟讀]` / `Shadowing` $\to$ `Shadowing` 模式
+  - `錯題` / `[錯題]` / `寫作` / `口說` / `Task 1` / `Task 2` $\to$ `Review & Output` 模式
+- **軌道快捷詞**：`多益/TOEIC`、`雅思/IELTS`、`托福/TOEFL`、`通用/General`、`書籍連載/Series`。
 
 ---
 
-### 3. 智慧軌道路由判定規則 (Track Routing Rules)
+## 3. 雙維度手冊路由表 (Dual-Dimension Dispatch Matrix)
 
-1. **優先級 1：使用者顯式指令 (User Explicit Override)**
-   - 使用者在提示中提及「多益/TOEIC」、「雅思/IELTS」、「托福/TOEFL」或「通用/General」（例如：`請用托福模式精讀這篇` 或輸入帶有 `#toeic` 標籤），**一律以使用者指示為最高準則**。
+### 3.1 第一維度：內容體裁手冊（決定筆記架構、歸檔目錄與 `type/` 標籤）
 
-2. **優先級 2：自動特徵識別 (Content & Keyword Auto-Detection)**
-   - **🅰️ TOEIC 商務職場模式**：
-     - *特徵關鍵字*：`CEO`, `revenue`, `quarterly report`, `supply chain`, `merger`, `acquisition`, `human resources`, `logistics`, `contract`, `itinerary`, `press release`, `conference`, `discount`, `client`, `customer service`, `podcast interview`。
-     - *素材屬性*：商業財經新聞（Yahoo Finance, Bloomberg, WSJ）、職場通告、商務訪談錄音逐字稿。
-   - **🅱️ IELTS 雅思學術模式**：
-     - *特徵關鍵字*：`global warming`, `biodiversity`, `urbanization`, `cultural heritage`, `government spending`, `education system`, `social inequality`, `discuss both views`, `agree or disagree`, `Task 1`, `Task 2`, `The Guardian`, `BBC News`, `The Economist`。
-     - *素材屬性*：英聯邦社論、人文社會與環境議題長文、雅思作文真題。
-   - **🅲 TOEFL 托福學術模式**：
-     - *特徵關鍵字*：`astronomy`, `geology`, `paleontology`, `evolutionary biology`, `archaeology`, `dormitory`, `campus facility`, `professor's lecture`, `Scientific American`, `National Geographic`, `Academic Discussion`, `integrated task`。
-     - *素材屬性*：北美大學課堂演講逐字稿、自然科學科普文章、校園生活情境對話。
+| 體裁 (Archetype) | 載入參考手冊 | 核心產出重心（與豁免項目） | 建議歸檔目錄 | `tags` 必備 `type/` |
+| :--- | :--- | :--- | :--- | :--- |
+| **🅰️ 文本精讀 (`Lecture`)** | [`references/modes/lecture-mode.md`](./references/modes/lecture-mode.md) | 原文保留 + Readable + 8~10 核心詞 + 長難句 + **完整軌道專屬模組** | `03_TOEIC/Lectures/`<br>`04_IELTS/Academic_Reading/`<br>`08_TOEFL/Lectures/`<br>`09_General_Lectures/`<br>`07_Books/<Book>/` | `type/lecture`<br>*(連載加 `type/series-lecture`)* |
+| **🅱️ 文法系統 (`Grammar`)** | [`references/modes/grammar-mode.md`](./references/modes/grammar-mode.md) | 核心直覺決策樹 + 規則結構重整 + **勘誤與迷思破除** + L1 陷阱 + Minimal Pairs + **舉一反三遷移題**。<br>*(豁免原文保留與硬湊 8~10 基礎字)* | `01_Grammar/`<br>*(或 `03_TOEIC/Part5_Grammar_Vocab/`)* | `type/grammar` |
+| **🅲 詞彙辨析 (`Vocab`)** | [`references/modes/vocab-nuance-mode.md`](./references/modes/vocab-nuance-mode.md) | **辨析型**：差異光譜表、語意邊界與搭配禁忌 `❌`、語境選詞。<br>**主題型**：情境微段落串聯 + 詞族表。<br>*(豁免原文與閱讀題)* | `02_Vocabulary/Collocations_Nuances/`<br>`02_Vocabulary/Thematic/` | `type/vocabulary` |
+| **🅳 跟讀語流 (`Shadowing`)** | [`references/modes/shadowing-mode.md`](./references/modes/shadowing-mode.md) | 逐句中英斷句 + 節奏視覺譜 + 連音/Flap T/弱讀標記 + 口語發音提示。<br>*(豁免長篇閱讀題與作文)* | `05_Shadowing_Listening/`<br>`04_IELTS/Listening/` | `type/shadowing` |
+| **🅴 複盤輸出 (`Review & Output`)** | [`references/modes/review-output-mode.md`](./references/modes/review-output-mode.md) | **錯題**：誤選心理診斷 + 考場反射動作 + **同考點變體舉一反三**。<br>**寫作/口說**：PEEL 論點鏈 + Band 6→8 改寫 + 衍生題遷移 | `03_TOEIC/Mock_Review/`<br>`04_IELTS/Writing_Task1\|2/`<br>`04_IELTS/Speaking/`<br>`08_TOEFL/Academic_Discussion/` | `type/mistake-log`<br>`type/essay`<br>`type/essay-bank` |
 
-3. **優先級 3：預設通用精讀模式 (General Track)**
-   - 當素材為廣泛的生活散文、科技通識、人物故事或無法明確歸類時，自動套用通用精讀模式。
+### 3.2 第二維度：考試軌道視角（決定考點深度與 `exam`/`level` 規格）
+
+- **優先級 1**：使用者顯式指定（最高準則）。
+- **優先級 2**：素材特徵偵測（`TOEIC` 商務職場 / `IELTS` 學術社論與寫作口說 / `TOEFL` 北美科普講座 / `General` 通用通識；**注意：純文法講義不可因例句出現單字就被誤判鎖死**）。
+- **對應手冊**：
+  - [`references/toeic-track.md`](./references/toeic-track.md)（`exam: TOEIC`, `level: TOEIC-860+`）
+  - [`references/ielts-track.md`](./references/ielts-track.md)（`exam: IELTS`, `level: IELTS-Band-7.5+`）
+  - [`references/toefl-track.md`](./references/toefl-track.md)（`exam: TOEFL`, `level: TOEFL-100+`）
+  - [`references/general-track.md`](./references/general-track.md)（`exam: General`, `level: CEFR-B2-C1`）
+  - *(橫向疊加)* [`references/series-mode.md`](./references/series-mode.md)（長篇書籍／連載章節，使用完整路徑 Wikilink）
+
+> **⚠️ 跨體裁軌道適用邊界 (Track Scope Boundary)**：
+> 各 `*-track.md` 內定義的「模組五～九」完整流程，**僅在 `Lecture` 體裁下完整產出**。當體裁為 `Grammar`、`Vocab`、`Shadowing` 或 `Review & Output` 時，軌道手冊僅提供**目標考試考點視角、語域標準與高頻陷阱補充**，嚴禁硬塞無關的模組。
 
 ---
 
-## 3. 公共基礎層規範 (Core Foundation)
+## 4. 標準 YAML Frontmatter 規範 (Metadata Standards)
 
-所有講義均需包含以下前置架構：
+所有產出筆記最上方必須包含標準合規 YAML（`tags` 陣列符號強制使用 `-`，嚴禁 `*`）：
 
-### 1. 標準 YAML Frontmatter 表頭
 ```yaml
 ---
-title: "[模式識別] 精讀講義：[繁體中文精煉標題]"
+title: "[依體裁與軌道命名，如 文法精析：... / TOEIC 金色證書精讀講義：...]"
 aliases: []
-source: "[原始資料來源名稱或 URL]"
+source: "[原始資料來源 URL、書名或教材名稱]"
 category: Language
 subcategory: English
 exam: "TOEIC | IELTS | TOEFL | General"
 level: "TOEIC-860+ | IELTS-Band-7.5+ | TOEFL-100+ | CEFR-B2-C1"
-topic: "[主題範疇，如 Business / Environment / Technology / Astronomy]"
+topic: "[具體主題，如 Verb-Tenses / Business-Organization / AI-Revenue]"
 status: learning
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 review: false
-anki-ready: false
+anki-ready: false    # Vocab 卡片類可視情況設為 true
 dataview: true
 tags:
   - lang/en
   - exam/[toeic | ielts | toefl | general]
-  - type/lecture
+  - type/[lecture | grammar | vocabulary | shadowing | mistake-log | essay | essay-bank | series-lecture]
   - topic/[具體主題]
-  - [選填專項標籤，依加載手冊指示]
 ---
 ```
-
-### 2. 基礎模組一至四 (雙模處置指引)
-
-- **模組一：原文保留 (Verbatim Source Material)**：
-  - 100% 完整保留原始英文語料（若為既有講義，則提取其核心文章/文本段落）。
-- **模組二：可讀精煉版本 (Polished Readable Version)**：
-  - 進行意群切分、斷句優化、消除原語料口誤，附修訂註記。
-- **模組三：核心詞彙與強搭配詞 (Core Vocabulary & Collocations)**：
-  - *生語料模式*：精選 8~10 個具備高學習價值的核心詞。
-  - *既有講義模式*：**強制優先繼承原講義單字清單**，將每個原單字擴充補齊為標準 5 大欄位（IPA 音標、詞性、英英精準釋義、2 組強搭配詞、2 個繁中語境例句）。
-- **模組四：高級長難句與語法多樣性剖析 (Grammatical Range & Syntax)**：
-  - *生語料模式*：自主拆解 2~3 個進階長難句的主幹與修飾成分。
-  - *既有講義模式*：**繼承原講義之語法考點與難句解析**，升級為結構化句構拆解並提供句型改造示範。
+*(若為 `Series` 書籍連載，依 [`references/series-mode.md`](./references/series-mode.md) 補齊 `series`, `series_type`, `chapter`, `chapter_title`, `moc`, `previous`, `next`，且 Wikilink 一律使用完整 Vault 相對路徑。)*
 
 ---
 
-## 4. 分流專精層加載指引 (Specialized Reference Dispatch)
+## 5. 二階段自我審核機制 (Archetype-Aware Two-Pass QA)
 
-完成公共基礎層後，Agent 必須根據加載的專精手冊內容產出後續模組（既有講義模式則用於補齊其原先欠缺之模組）：
-
-| 模式 (Track) | 對應專精參考手冊 | 專屬核心模組內容 |
-| :--- | :--- | :--- |
-| **🅰️ TOEIC** | [`references/toeic-track.md`](./references/toeic-track.md) | 職場語塊、連讀語流標記 (Linking/Flap T/Weak Forms)、**跟讀視覺譜**、**Part 5/6/7 題型 + 干擾項破綻分析** |
-| **🅱️ IELTS** | [`references/ielts-track.md`](./references/ielts-track.md) | **同義改寫矩陣 (4欄)**、GRA 語法升級對比 (Band 6 vs 8)、**Writing Task 2 PEEL 論點鏈**、Speaking Part 2/3、閱讀題 |
-| **🅲 TOEFL** | [`references/toefl-track.md`](./references/toefl-track.md) | **學術講座路標詞與雙欄速記筆記**、**句子插入題 [A][B][C][D]**、**文章總結題 (6選3)**、**新制學術討論寫作範例** |
-| **🅳 General** | [`references/general-track.md`](./references/general-track.md) | **語境正式度切換矩陣** (Informal vs. Semi-formal vs. Formal)、**自然語調節奏跟讀指引**、雙向實戰應用場景 |
-| **📚 Series 疊加** | [`references/series-mode.md`](./references/series-mode.md) | **完整路徑章節導航條**、**模組零：前情提要與術語追蹤**、跨章詞彙復現標記、**Book MOC 儀表板範本** |
-
----
-
-## 5. 二階段自我審核機制 (Two-Pass Self-Correction)
-
-在講義輸出最末端，必須包含 QA 品質複審摘要表格（在既有講義模式下，特別檢核單字繼承之忠實度）：
+在輸出最末端，必須依**本次選定的體裁**進行 Pass 2 自檢，並附上品質複審摘要表格（**不再用單一文章精讀標準去誤審文法或跟讀筆記**）：
 
 ```markdown
 ---
 
 ### 講義品質複審摘要 (Quality Assurance Summary)
 | 檢核項目 | 標準要求 | 審查結果 | 備註說明 |
-| :--- | :--- | :--- | :--- |
-| **素材型態與繼承度** | 正確辨識生語料或講義；既有講義單字與解析 100% 繼承 | [Pass] | [例如：已辨識為既有講義，原列 6 個單字全數保留並深化補齊] |
-| **模式路由精確度** | 準確匹配素材特徵或遵從使用者指示 | [Pass] | [例如：偵測到科技科普詞彙，啟用 TOEFL 模式] |
-| **專精手冊加載** | 正確讀取指定 track 參考手冊 | [Pass] | 已加載 references/[track]-track.md |
-| **YAML 表頭完整度** | 欄位符合 Dataview 規範，標籤正確 | [Pass] | exam, level, tags 設定合規 |
-| **考題唯一正解驗證** | 題目正解唯一，干擾選項合理誘答 | [Pass] | 題型設計嚴謹，干擾項破綻解析完整 |
-| **專精模組落實度** | 完整產出或無縫補齊對應模式之專屬模組 | [Pass] | [例如：已補齊跟讀視覺譜與 Part 5 題目] |
-| **Series 導航合規度** | *(僅系列模式)* `series`/`chapter` 齊全且導航使用完整路徑 | [Pass / N/A] | [例如：已使用 `[[07_Books/...]]` 完整路徑並附前情提要] |
+| :--- | :--- | :---: | :--- |
+| **體裁與軌道精準度** | 正確匹配學習需求體裁與考試視角（未硬套無關模組） | [Pass] | [例如：體裁為 Grammar (01_Grammar)，軌道視角為 TOEIC] |
+| **手冊雙維度加載** | 正確讀取指定 `modes/*.md` 與 `*-track.md` | [Pass] | 已加載 grammar-mode.md + toeic-track.md |
+| **YAML 與歸檔合規度** | `type/` 標籤與體裁一致，`-` 陣列符號合規 | [Pass] | `type/grammar`，建議歸檔於 `01_Grammar/` |
+| **既有講義重構增值** | *(重構模式)* 保留核心知識並完成勘誤補正、閱讀動線優化與知識擴充 | [Pass / N/A] | [例如：已修正原稿過度簡化之處並補上 3 項例外邊界] |
+| **體裁核心品質驗收** | 依體裁檢核：精讀(8~10詞+唯一解考題) / 文法(對比+舉一反三) / 辨析(邊界+禁忌) / 跟讀(IPA+節奏譜) / 複盤(變體遷移) | [Pass] | [具體說明驗收通過項目] |
+| **Series 導航合規度** | *(僅系列模式)* `series`/`chapter` 齊全且導航使用完整路徑 | [Pass / N/A] | — |
 ```
 
 ---
@@ -219,7 +199,8 @@ tags:
 
 | 版本 | 日期 | 修改重點 | 調整動機 / 對照說明 |
 | :--- | :--- | :--- | :--- |
+| `3.0.0` | 2026-11-30 | **重構為雙維度架構 (`Archetype x Track`) + 人為分流確認閘門** | 解決既有文法／辨析／跟讀講義被強迫套入文章精讀模板而「四不像」的問題。新增 `references/modes/` 五大體裁手冊、釐清軌道手冊跨體裁邊界、為既有講義重構導入「勘誤補正、知識增量、舉一反三遷移訓練」，並使文末 QA 隨體裁動態適配 |
 | `2.3.0` | 2026-11-27 | 新增長篇書籍與系列連載疊加模式 (`references/series-mode.md`) | 支援逐章輸入書籍內容，提供完整路徑 Wikilink 導航、模組零前情提要、跨章詞彙復現標記與 Book MOC 範本 |
-| `2.2.0` | 2026-11-27 | 導入雙模輸入識別與內容繼承鐵律 | 新增「生語料提煉模式」與「既有講義重構升級模式」分流；強制規定既有講義之單字與文法解析 100% 繼承深化，禁止丟棄原有單字另行自選，並在文末 QA 加入繼承度審核 |
-| `2.1.0` | 2026-11-15 | 支援四軌分流與漸進式按需加載架構 | 整合 TOEIC、IELTS、TOEFL 與 General 四大軌道，透過 references/ 按需載入參考指南 |
-| `2.0.0` | 2026-11-15 | 初版建立 (旗艦英語講義生成引擎) | 整合各獨立英語考試講義生成邏輯 |
+| `2.2.0` | 2026-11-27 | 導入雙模輸入識別與內容繼承鐵律 | 新增「生語料提煉模式」與「既有講義重構升級模式」分流 |
+| `2.1.0` | 2026-11-15 | 支援四軌分流與漸進式按需加載架構 | 整合 TOEIC、IELTS、TOEFL 與 General 四大軌道 |
+| `2.0.0` | 2026-11-15 | 初版建立 | 整合各獨立英語考試講義生成邏輯 |

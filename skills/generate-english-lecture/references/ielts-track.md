@@ -1,6 +1,9 @@
 # IELTS Track Reference Manual (雅思高分學術講義專精手冊)
 
-> **本文件用途**：當主引擎判定或使用者指定進入 **IELTS 模式** 時，AI 代理應加載本手冊，嚴格依照以下規格生成 Band 7.5 - 8.5 高分學術講義。
+> **本文件用途**：當第二維度判定或使用者指定進入 **IELTS 視角** 時載入。
+> **跨體裁適用邊界**：
+> - 若第一維度為 **🅰️ 文本精讀 (`Lecture`)**：於完成公共基礎層後，完整產出下方「模組五～九」。
+> - 若第一維度為 **`Grammar` / `Vocab` / `Shadowing` / `Review & Output`**：僅採用本手冊之 **YAML 規格 (`exam: IELTS`, `level: IELTS-Band-7.5+`)** 與相關高分視角（如 Academic 語域、Nominalization/Hedging GRA 升級、Task 2 PEEL 邏輯鏈），**嚴禁強行補齊不相關的模組**。
 
 ---
 

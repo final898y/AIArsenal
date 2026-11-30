@@ -56,10 +56,10 @@
 │   ├── convert-course-to-markdown/  # AI 課程轉 Markdown 筆記 Skill
 │   ├── convert-vocabulary-to-obsidian/ # 英文教材單字轉 Obsidian 結構化筆記 Skill
 │   ├── audit-course-markdown/       # 課程講義審核校對與修訂 Skill
-│   ├── audit-english-lecture/       # 英文精讀講義獨立複審與考題盲測校正 Skill
+│   ├── audit-english-lecture/       # 英文學習筆記獨立複審與品管校正 Skill (支援多體裁與盲測)
 │   ├── draft-government-memo/       # 公文簽呈與便簽生成 Skill (含 examples/ 範例庫)
 │   ├── draft-hccg-press-release/    # 新竹市政府新聞稿撰寫與雙軌語料同步 Skill
-│   ├── generate-english-lecture/    # 全方位英語精讀講義生成引擎 (TOEIC/IELTS/TOEFL/General 四軌)
+│   ├── generate-english-lecture/    # 全方位英語學習筆記與講義生成引擎 (五大體裁 × 四大軌道)
 │   ├── organize-english-vault/      # Obsidian 英文知識庫架構整理與 Frontmatter 稽核 Skill
 │   └── archive/                     # 歷史技能快照封存 (單一 .md，避免 Agent 誤觸)
 ├── scripts/                         # 程式碼與自動化工具
@@ -99,9 +99,9 @@
 | `audit-course-markdown`      | Markdown 課程講義審核、校對與修訂改寫 | General / Gemini / Antigravity | `v1.0.0` | [`skills/audit-course-markdown/SKILL.md`](skills/audit-course-markdown/SKILL.md)         | 深度稽核講義疏漏、技術錯誤、YAML 規範並產出訂正改寫版                            |
 | `draft-government-memo`     | 公文簽呈與便簽生成                    | General / Gemini / Antigravity | `v1.0.0` | [`skills/draft-government-memo/SKILL.md`](skills/draft-government-memo/SKILL.md)         | 依來函自動生成簽或便簽草稿，支援派員參訓表單與模組化範例庫 (examples/)           |
 | `draft-hccg-press-release`  | 新竹市政府新聞稿撰寫與語料同步        | General / Gemini / Antigravity | `v1.0.0` | [`skills/draft-hccg-press-release/SKILL.md`](skills/draft-hccg-press-release/SKILL.md)   | 依據竹市府五大新聞體例撰寫新聞稿，內建首長語錄人工覆寫層與 `sync_corpus.py` 增量更新機制 |
-| `generate-english-lecture`  | 全方位英語精讀與檢定講義生成引擎      | General / Gemini / Antigravity | `v2.3.0` | [`skills/generate-english-lecture/SKILL.md`](skills/generate-english-lecture/SKILL.md)     | 具備雙模輸入識別（生語料 vs. 既有講義）、四軌分流與 **Series 書籍連載疊加**（完整路徑導航、Book MOC），落實內容繼承鐵律與二階段品管 |
-| `audit-english-lecture`     | 英文精讀講義獨立複審與品管校正        | General / Gemini / Antigravity | `v1.1.0` | [`skills/audit-english-lecture/SKILL.md`](skills/audit-english-lecture/SKILL.md)           | 透過獨立上下文執行考題唯一正解盲測、IPA 音標與連音語流校驗、搭配詞審查、Series 完整路徑驗證與四軌模組稽核 |
-| `organize-english-vault`    | Obsidian 英文知識庫架構整理與 Frontmatter 稽核 | General / Gemini / Antigravity | `v1.1.0` | [`skills/organize-english-vault/SKILL.md`](skills/organize-english-vault/SKILL.md)       | 對齊四軌與 Series 書籍連載規格，支援 TOEIC/IELTS/TOEFL/General 歸檔、YAML 稽核及搬家後完整路徑 Wikilink 同步修復 |
+| `generate-english-lecture`  | 全方位英語學習筆記與講義生成引擎      | General / Gemini / Antigravity | `v3.0.0` | [`skills/generate-english-lecture/SKILL.md`](skills/generate-english-lecture/SKILL.md)     | 雙維度漸進式加載引擎（五大體裁 × 四大考試軌道 + Series 連載疊加），內建人為分流確認閘門、既有講義勘誤補正與舉一反三遷移設計 |
+| `audit-english-lecture`     | 英文學習筆記獨立複審與品管校正        | General / Gemini / Antigravity | `v2.0.0` | [`skills/audit-english-lecture/SKILL.md`](skills/audit-english-lecture/SKILL.md)           | 對齊 `generate-english-lecture v3.0.0`，依體裁動態切換稽核標準，透過獨立上下文執行考題盲測、文法事實勘誤、IPA 連音校驗、搭配詞審查與 YAML 稽核 |
+| `organize-english-vault`    | Obsidian 英文知識庫架構整理與 Frontmatter 稽核 | General / Gemini / Antigravity | `v1.2.0` | [`skills/organize-english-vault/SKILL.md`](skills/organize-english-vault/SKILL.md)       | 對齊五大體裁與四軌 + Series 連載規格，支援 TOEIC/IELTS/TOEFL/General 標準歸檔、YAML 稽核、搬家後完整路徑 Wikilink 修復與 Dataview 維護 |
 
 #### 歷史技能版本快照 (Archived Skills)
 > 為避免 Agent 進行技能掃描時產生重複或路由衝突，已全面整併的舊版獨立技能已封存為靜態 Markdown 快照：

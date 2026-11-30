@@ -2,7 +2,7 @@
 name: "organize-english-vault"
 id: "organize-english-vault"
 title: "Obsidian 英文知識庫架構整理與 Frontmatter 稽核 Skill"
-version: "1.1.0"
+version: "1.2.0"
 type: "skill"
 category: "productivity"
 tags:
@@ -21,15 +21,15 @@ target_models:
   - "claude-3.5-sonnet"
 author: "ai-arsenal"
 created_at: "2026-11-14"
-updated_at: "2026-11-27"
-summary: "自動化檢測與規範化 Obsidian 英文筆記庫結構。對齊 generate-english-lecture v2.3.0 與 audit-english-lecture v1.1.0 規格，支援 TOEIC/IELTS/TOEFL/General 四軌與 Series 書籍連載歸檔、標準 YAML Frontmatter 稽核、搬家後完整路徑 Wikilink 同步修復，並維護 Dataview Dashboard 查詢。"
-description: "Maintains and organizes the English Obsidian vault aligned with generate-english-lecture v2.3.0 and audit-english-lecture v1.1.0. Audits YAML frontmatter schemas across all 4 exam tracks (TOEIC, IELTS, TOEFL, General) and Series/Book chapters, moves files into standardized directories, updates full-path Wikilinks (moc, previous, next, and navigation bars) upon relocation, and verifies Dataview dashboards."
+updated_at: "2026-11-30"
+summary: "自動化檢測與規範化 Obsidian 英文筆記庫結構。對齊 generate-english-lecture v3.0.0 與 audit-english-lecture v2.0.0 規格，支援五大體裁（精讀/文法/辨析/跟讀/複盤輸出）與四軌（TOEIC/IELTS/TOEFL/General）標準歸檔、YAML Frontmatter 稽核、搬家後完整路徑 Wikilink 同步修復，並維護 Dataview Dashboard 查詢。"
+description: "Maintains and organizes the English Obsidian vault aligned with generate-english-lecture v3.0.0 and audit-english-lecture v2.0.0. Audits YAML frontmatter schemas across 5 content archetypes and 4 exam tracks plus Series/Book chapters, moves files into standardized directories, updates full-path Wikilinks (moc, previous, next, and navigation bars) upon relocation, and verifies Dataview dashboards."
 ---
 
 # Organize English Vault (Obsidian 英文知識庫架構整理與 Frontmatter 稽核)
 
 > **摘要與用途說明**
-> 維護 Obsidian 英文學習 Vault 的整潔度、結構一致性與資料可檢索性，並與 `generate-english-lecture` (`v2.3.0`) 及 `audit-english-lecture` (`v1.1.0`) 規範完全對齊。
+> 維護 Obsidian 英文學習 Vault 的整潔度、結構一致性與資料可檢索性，並與 `generate-english-lecture` (`v3.0.0`) 及 `audit-english-lecture` (`v2.0.0`) 規範完全對齊。
 > 專門處理：
 > 1. 散落於根目錄或 `06_Raw_Inputs/` 之筆記分類與歸檔（涵蓋 TOEIC、IELTS、TOEFL、General 與長篇書籍 Series）。
 > 2. 筆記 YAML Frontmatter 元數據 (Metadata) 補齊與正規化。
@@ -127,5 +127,6 @@ next: "[[07_Books/<Book_Name>/Ch0Y_...]]"
 
 | 版本 | 日期 | 修改重點 | 調整動機 / 對照說明 |
 | :--- | :--- | :--- | :--- |
+| `1.2.0` | 2026-11-30 | 對齊雙維度五大體裁架構 (`v3.0.0` / `v2.0.0`) | 明確校對文法 (`type/grammar`)、詞彙 (`type/vocabulary`)、跟讀 (`type/shadowing`)、錯題輸出 (`type/mistake-log`/`essay`) 與精讀 (`type/lecture`) 之目錄與標籤對應 |
 | `1.1.0` | 2026-11-27 | 對齊四軌與 Series 連載規範、新增搬遷路徑修復 | 補齊 `07_Books/`、`08_TOEFL/`、`09_General_Lectures/` 目錄規範；更新 Frontmatter 欄位（含 `TOEFL`、`aliases`、`anki-ready` 及 Series 欄位）；新增搬移檔案後強制同步修復完整路徑 Wikilink 規則 |
 | `1.0.0` | 2026-11-14 | 初版建立 | 建立 Obsidian 英文筆記庫目錄分類與基本 Frontmatter 稽核規範 |
