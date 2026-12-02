@@ -2,7 +2,7 @@
 name: "audit-english-lecture"
 id: "audit-english-lecture"
 title: "英文學習筆記獨立複審與品管校正 Skill (Independent Multi-Archetype English Auditor)"
-version: "2.1.0"
+version: "2.1.1"
 type: "skill"
 category: "language"
 tags:
@@ -25,7 +25,7 @@ target_models:
   - "claude-3.5-sonnet"
 author: "ai-arsenal"
 created_at: "2026-11-27"
-updated_at: "2026-12-01"
+updated_at: "2026-12-02"
 summary: "專為 generate-english-lecture v3.1.0 設計的獨立複審引擎。支援依筆記體裁（Lecture / Grammar / Vocab / Shadowing / Review-Output）動態切換稽核標準，透過全新上下文執行考題盲測、文法事實勘誤與舉一反三檢驗、IPA 連音校驗、搭配詞自然度審查、YAML 合規稽核，以及純 Markdown / Mermaid / Obsidian LaTeX Suite ($$) 零 HTML 語法淨化。"
 description: "Independent quality auditor aligned with generate-english-lecture v3.0.0. Operates in a fresh context and adapts audit criteria by content archetype (Lecture, Grammar, Vocab, Shadowing, Review-Output) and exam track (TOEIC, IELTS, TOEFL, General), performing blind exam verification, grammar myth-busting checks, IPA/connected speech audits, collocation naturalness checks, and Obsidian YAML validation."
 ---
@@ -77,7 +77,9 @@ description: "Independent quality auditor aligned with generate-english-lecture 
 - **若為 `Lecture`**：核心詞彙是否達 8~10 個以上；IPA 音標是否精準；搭配詞是否符合母語者語料庫（嚴查中式搭配詞）；英英釋義是否吻合原文語境。
 - **若為 `Grammar`**：規則陳述是否精確？**嚴查是否照搬傳統教學的「過度簡化／錯誤絕對化規則」而未勘誤**（如誤稱「`since` 只能接過去式」）；是否具備「例外邊界」與「母語負遷移陷阱 (L1 Interference)」。
 - **若為 `Vocab`**：近義詞辨析是否清楚點出「語意邊界與搭配禁忌 (`❌`)」，而非僅給出幾乎一樣的中文翻譯；IPA 與詞性是否正確。
-- **若為 `Shadowing` / `Review & Output`**：口語重點字音標或錯題原題幹重現是否準確無誤。
+- **若為 `Shadowing` / `Review & Output`**：
+  - `Shadowing`：確認已先附上**乾淨完整原文**供盲聽對照，再進入逐句節奏視覺譜；確認口語重點字音標精準，且文末附有**軌道詞彙備查表**與輕量語境小測驗供查詢延伸。
+  - `Review & Output`：確認錯題原題幹重現準確無誤，並具同考點變體舉一反三。
 
 #### 維度 3：語流連音、語音節奏與結構可讀性
 - **適用 `Shadowing` / `Lecture (TOEIC, General)`**：
@@ -162,6 +164,7 @@ description: "Independent quality auditor aligned with generate-english-lecture 
 
 | 版本 | 日期 | 修改重點 | 調整動機 / 對照說明 |
 | :--- | :--- | :--- | :--- |
+| `2.1.1` | 2026-12-02 | **補充 `Shadowing` 完整原文與軌道詞彙備查檢核** | 對齊 `generate-english-lecture v3.2.0` 之 `shadowing-mode.md` 更新，確認跟讀筆記先提供完整原文且文末含軌道單字備查與輕量測驗 |
 | `2.1.0` | 2026-12-01 | **新增「純淨語法白名單與零 HTML 稽核」** | 對齊 `generate-english-lecture v3.1.0`，排查並清除 `<br>`、`<details>` 等 HTML 標籤，確保僅輸出純 Markdown（含 Callout 折疊）、Mermaid 與 Obsidian LaTeX Suite（`$$...$$`）語法 |
 | `2.0.0` | 2026-11-30 | **升級為體裁適配複審引擎 (Archetype-Aware Auditing)** | 對齊 `generate-english-lecture v3.0.0`，依 `Lecture`/`Grammar`/`Vocab`/`Shadowing`/`Review-Output` 動態切換維度標準；新增「體裁錯置檢查」、「文法事實勘誤檢查」與「舉一反三遷移力檢查」，避免用精讀單字數量誤殺文法或跟讀筆記 |
 | `1.1.0` | 2026-11-27 | 新增 Series 連載與完整路徑 Wikilink 稽核 | 配合 `v2.3.0` 加入 `series`/`chapter` 檢查與完整路徑驗證 |

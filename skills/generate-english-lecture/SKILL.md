@@ -2,7 +2,7 @@
 name: "generate-english-lecture"
 id: "generate-english-lecture"
 title: "全方位英語學習筆記與講義生成引擎 (Universal Multi-Archetype & Multi-Track English Engine)"
-version: "3.1.0"
+version: "3.2.0"
 type: "skill"
 category: "language"
 tags:
@@ -28,7 +28,7 @@ target_models:
   - "claude-3.5-sonnet"
 author: "ai-arsenal"
 created_at: "2026-11-15"
-updated_at: "2026-12-01"
+updated_at: "2026-12-02"
 summary: "雙維度英語學習筆記引擎。先判定學習體裁（精讀 Lecture / 文法 Grammar / 字彙辨析 Vocab / 跟讀 Shadowing / 錯題與輸出 Review-Output），再疊加考試視角（TOEIC/IELTS/TOEFL/General）與 Series 連載模式；內建「人為分流確認閘門」避免誤套模板，並於既有講義重構時強制執行勘誤補正、知識增量與舉一反三遷移設計。"
 description: "Universal English study material engine using two-dimension progressive loading (5 content archetypes x 4 exam tracks + optional Series overlay) with a human-in-the-loop routing gate to prevent forcing non-passage handouts into passage templates, plus fact-checking, readability refactoring, and generative transfer drills."
 ---
@@ -125,7 +125,7 @@ flowchart TD
 | **🅰️ 文本精讀 (`Lecture`)** | [`references/modes/lecture-mode.md`](./references/modes/lecture-mode.md) | 原文保留 + Readable + 8~10 核心詞 + 長難句 + **完整軌道專屬模組** | `03_TOEIC/Lectures/`<br>`04_IELTS/Academic_Reading/`<br>`08_TOEFL/Lectures/`<br>`09_General_Lectures/`<br>`07_Books/<Book>/` | `type/lecture`<br>*(連載加 `type/series-lecture`)* |
 | **🅱️ 文法系統 (`Grammar`)** | [`references/modes/grammar-mode.md`](./references/modes/grammar-mode.md) | 核心直覺決策樹 + 規則結構重整 + **勘誤與迷思破除** + L1 陷阱 + Minimal Pairs + **舉一反三遷移題**。<br>*(豁免原文保留與硬湊 8~10 基礎字)* | `01_Grammar/`<br>*(或 `03_TOEIC/Part5_Grammar_Vocab/`)* | `type/grammar` |
 | **🅲 詞彙辨析 (`Vocab`)** | [`references/modes/vocab-nuance-mode.md`](./references/modes/vocab-nuance-mode.md) | **辨析型**：差異光譜表、語意邊界與搭配禁忌 `❌`、語境選詞。<br>**主題型**：情境微段落串聯 + 詞族表。<br>*(豁免原文與閱讀題)* | `02_Vocabulary/Collocations_Nuances/`<br>`02_Vocabulary/Thematic/` | `type/vocabulary` |
-| **🅳 跟讀語流 (`Shadowing`)** | [`references/modes/shadowing-mode.md`](./references/modes/shadowing-mode.md) | 逐句中英斷句 + 節奏視覺譜 + 連音/Flap T/弱讀標記 + 口語發音提示。<br>*(豁免長篇閱讀題與作文)* | `05_Shadowing_Listening/`<br>`04_IELTS/Listening/` | `type/shadowing` |
+| **🅳 跟讀語流 (`Shadowing`)** | [`references/modes/shadowing-mode.md`](./references/modes/shadowing-mode.md) | 乾淨完整原文 + 逐句中英斷句與節奏視覺譜 + 連音/Flap T/弱讀標記 + 口語發音 + 文末軌道詞彙備查與輕量驗收。<br>*(豁免長篇閱讀題與作文)* | `05_Shadowing_Listening/`<br>`04_IELTS/Listening/` | `type/shadowing` |
 | **🅴 複盤輸出 (`Review & Output`)** | [`references/modes/review-output-mode.md`](./references/modes/review-output-mode.md) | **錯題**：誤選心理診斷 + 考場反射動作 + **同考點變體舉一反三**。<br>**寫作/口說**：PEEL 論點鏈 + Band 6→8 改寫 + 衍生題遷移 | `03_TOEIC/Mock_Review/`<br>`04_IELTS/Writing_Task1\|2/`<br>`04_IELTS/Speaking/`<br>`08_TOEFL/Academic_Discussion/` | `type/mistake-log`<br>`type/essay`<br>`type/essay-bank` |
 
 ### 3.2 第二維度：考試軌道視角（決定考點深度與 `exam`/`level` 規格）
@@ -215,6 +215,7 @@ tags:
 
 | 版本 | 日期 | 修改重點 | 調整動機 / 對照說明 |
 | :--- | :--- | :--- | :--- |
+| `3.2.0` | 2026-12-02 | **優化 `Shadowing` 體裁手冊 (`shadowing-mode.md`)** | 先提供乾淨完整原文（含可選折疊譯文）供盲聽對照再進入逐句講解，並於文末新增「軌道詞彙備查與延伸學習附錄」（含 TOEIC/IELTS/TOEFL/General 進階單字表與輕量語境小測驗） |
 | `3.1.0` | 2026-12-01 | **新增「輸出語法白名單與零 HTML 鐵律」** | 禁止輸出夾雜 `<br>`、`<details>` 等 HTML 語法；限定僅使用純 Markdown（含 Obsidian Callout 折疊）、Mermaid 與符合 Obsidian LaTeX Suite 規範（`$$...$$`）之 LaTeX 語法，並於 QA 摘要與參考手冊同步清潔 |
 | `3.0.0` | 2026-11-30 | **重構為雙維度架構 (`Archetype x Track`) + 人為分流確認閘門** | 解決既有文法／辨析／跟讀講義被強迫套入文章精讀模板而「四不像」的問題。新增 `references/modes/` 五大體裁手冊、釐清軌道手冊跨體裁邊界、為既有講義重構導入「勘誤補正、知識增量、舉一反三遷移訓練」，並使文末 QA 隨體裁動態適配 |
 | `2.3.0` | 2026-11-27 | 新增長篇書籍與系列連載疊加模式 (`references/series-mode.md`) | 支援逐章輸入書籍內容，提供完整路徑 Wikilink 導航、模組零前情提要、跨章詞彙復現標記與 Book MOC 範本 |
