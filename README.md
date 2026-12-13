@@ -1,6 +1,6 @@
 ﻿# 🧰 AI Arsenal & Knowledge Vault
 
-> 個人專屬的 AI 智慧中樞與自動化工具庫：收錄 **Gemini Gems**、**精選 Prompts**、**Agent Skills**、**Google Apps Script (GAS)** 自動化腳本與**瀏覽器擴充套件 (Chrome Extensions)**。
+> 個人專屬的 AI 智慧中樞與自動化工具庫：收錄 **Gemini Gems**、**精選 Prompts**、**Agent Skills**、**Google Apps Script (GAS)** 自動化腳本、**瀏覽器擴充套件 (Chrome Extensions)** 與 **Meta Muse 實作空間規格**。
 
 [![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](AGENTS.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](#)
@@ -17,6 +17,7 @@
   - [2. Agent 技能組 (Skills)](#2-agent-技能組-skills)
   - [3. Google Apps Script 自動化 (GAS)](#3-google-apps-script-自動化-gas)
   - [4. 瀏覽器擴充套件 (Browser Extensions)](#4-瀏覽器擴充套件-browser-extensions)
+  - [5. Meta Muse 實作空間規格 (Meta Muse Spaces)](#5-meta-muse-實作空間規格-meta-muse-spaces)
 - [版本管理與比對機制](#-版本管理與比對機制)
 - [規格與維護規範 (AGENTS.md)](#-規格與維護規範)
 - [授權與聲明](#-授權與聲明)
@@ -31,6 +32,7 @@
 2. **Skills**：適用於 AI Agent（如 Antigravity / Claude Code）的自定義執行技能。
 3. **Google Apps Script**：串接 LINE、Google Workspace 等雲端自動化程式碼。
 4. **Browser Extensions**：適用於 Google Chrome (Manifest V3) 的自製輕量擴充套件。
+5. **Meta Muse Spaces**：利用 Meta Muse 內建唯讀工具串聯 Instagram 與 Threads 的個人空間實作規格文件。
 
 ---
 
@@ -43,6 +45,13 @@
 │   ├── anti-logout-assistant/       # 防登出雙模式助手 (e等公務園 / 一般網頁)
 │   ├── hccg-scraper-ext/            # 新竹市府新聞擷取器 (支援五大分類與增量匯出)
 │   └── README.md                    # 擴充套件庫總覽說明
+├── meta-muse/                       # Meta Muse 實作空間規格 (IG / Threads 串聯)
+│   ├── ig-liked-space-design.md     # IG 按愛心／珍藏整理空間規格 (v2.1)
+│   ├── threads-liked-space-spec.md  # Threads 按愛心整理空間規格 (v3.1)
+│   ├── db-schema-crosscheck.md      # 雙空間 SQLite Schema 與規格對帳報告 (D1–D11)
+│   ├── ig-schema.sql                # IG 空間正式庫唯讀匯出 SQLite DDL (v2.1)
+│   ├── threads-schema.sql           # Threads 空間正式庫唯讀匯出 SQLite DDL (v3.1)
+│   └── README.md                    # Meta Muse 空間規格總覽與索引
 ├── prompts/                         # 提示詞庫與 Gemini Gems (統一收錄)
 │   ├── python-ml-tutor.md           # Python & ML 零基礎學習導師
 │   ├── shadowing-coach.md           # Shadowing（跟讀）教練
@@ -126,6 +135,16 @@
 | `cambridge-dictionary-lookup` | 劍橋雙解詞典快速查詢 | 語言學習 / 閱讀輔助 | Chrome MV3 (Context Menu) | `v1.0.0` | [`browser-extensions/cambridge-dictionary-lookup/`](browser-extensions/cambridge-dictionary-lookup/README.md) | 選取網頁文字後透過右鍵選單，快速直達劍橋官方繁體中文雙解詞典查詢釋義與例句。 |
 | `anti-logout-assistant` | 防登出雙模式助手 | 工作生產力 / 連線維持 | Chrome MV3 (Alarms + Observer) | `v2.3.0` | [`browser-extensions/anti-logout-assistant/`](browser-extensions/anti-logout-assistant/README.md) | 支援 e等公務園雙軌維持（MutationObserver 0秒即時攔截彈窗、Session 探測）與一般網頁定時重整之雙模式工具。 |
 | `hccg-scraper-ext` | 新竹市府新聞擷取器 | 市政語料蒐集 / 爬蟲 | Chrome MV3 (ActiveTab + Scripting) | `v1.1.0` | [`browser-extensions/hccg-scraper-ext/`](browser-extensions/hccg-scraper-ext/README.md) | 擷取新竹市政府官網列表與新聞內文，自動辨識五大分類並支援限量增量匯出 JSON 供語料同步。 |
+
+---
+
+### 5. Meta Muse 實作空間規格 (Meta Muse Spaces)
+
+| 空間 Slug | 空間名稱 | 串聯來源 | 規格版本 | 檔案路徑 | 說明 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `ig-an-ai-xin-zheng-li` | IG 按愛心整理 | Instagram (`instagram-cli`) | `v2.1` | [`meta-muse/ig-liked-space-design.md`](meta-muse/ig-liked-space-design.md) | 統一 7 表正規化、八大主分類 `slug`、冷熱分離懶載入、FTS5 落盤混合搜尋、代表縮圖補齊與外部推送防漏推佇列 |
+| `threads-an-ai-xin-zheng-li` | Threads 按愛心整理 | Threads (`threads-cli`) | `v3.1` | [`meta-muse/threads-liked-space-spec.md`](meta-muse/threads-liked-space-spec.md) | 統一 7 表正規化無損遷移、作者連續串文合併、八大分類 `slug`、FTS5 混合搜尋、純文字預篩聰明補圖與推送 Actions |
+| `db-schema-crosscheck` | 雙空間 Schema 對帳報告與 DDL | SQLite Readonly Audit (`ig-schema.sql` / `threads-schema.sql`) | `v2.1 / v3.1` | [`meta-muse/db-schema-crosscheck.md`](meta-muse/db-schema-crosscheck.md) | 雙空間收尾對齊後針對 17 張物理表、欄位預設值、索引、FTS5 與媒體語意零違規之唯讀查核報告與匯出 DDL |
 
 ---
 

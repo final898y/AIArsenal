@@ -12,6 +12,9 @@
 ├── browser-extensions/           # 瀏覽器擴充套件 (Chrome Extensions Manifest V3)
 │   ├── <extension-id>/           # 獨立套件資料夾 (含 manifest.json、代碼與 README.md)
 │   └── README.md                 # 擴充套件庫總覽與索引
+├── meta-muse/                    # Meta Muse 實作空間規格 (IG / Threads 個人空間文件)
+│   ├── <space-spec>.md           # 空間設計規格文件
+│   └── README.md                 # Meta Muse 空間總覽與索引
 ├── prompts/                      # 存放各類通用 Prompt / Gemini Gems
 │   ├── <prompt-id>.md            # 各別 Prompt 檔案
 │   └── archive/                  # 重大歷史版本快照
