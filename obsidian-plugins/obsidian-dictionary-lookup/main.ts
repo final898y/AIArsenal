@@ -1,10 +1,11 @@
-import { App, Modal, Notice, Plugin, PluginSettingTab, Setting, requestUrl } from "obsidian";
+import { App, Modal, Notice, Platform, Plugin, PluginSettingTab, Setting, requestUrl } from "obsidian";
 
-type Provider = "free" | "mw";
+type Provider = "free" | "mw" | "cambridge";
 interface Settings { provider: Provider; mwApiKey: string }
 interface Definition { part: string; text: string; examples: string[]; note?: string }
 interface WordData { word: string; phonetic?: string; definitions: Definition[]; audios: string[] }
 const DEFAULTS: Settings = { provider: "free", mwApiKey: "" };
+const CAMBRIDGE_ZHT_URL = "https://dictionary.cambridge.org/zht/%E8%A9%9E%E5%85%B8/%E8%8B%B1%E8%AA%9E-%E6%BC%A2%E8%AA%9E-%E7%B9%81%E9%AB%94/";
 
 export default class DictionaryLookupPlugin extends Plugin {
   settings: Settings = { ...DEFAULTS };
@@ -25,6 +26,25 @@ export default class DictionaryLookupPlugin extends Plugin {
   async lookup(input: string) {
     const word = input.trim().split(/\s+/)[0].replace(/^[^\p{L}]+|[^\p{L}'-]+$/gu, "");
     if (!word) { new Notice("請選取有效的英文單字。"); return; }
+    if (this.settings.provider === "cambridge") {
+      const url = `${CAMBRIDGE_ZHT_URL}${encodeURIComponent(word.toLowerCase())}`;
+      if (!Platform.isMobile) {
+        const modal = new DictionaryModal(this.app, word);
+        modal.open();
+        modal.showIframe(url);
+        return;
+      }
+      new Notice("手機版不支援內嵌劍橋網頁，已自動改用 Free Dictionary API 查詢。");
+      const modal = new DictionaryModal(this.app, word);
+      modal.open();
+      try {
+        const data = await fetchFree(word);
+        modal.show(data, url);
+      } catch (error) {
+        modal.showError(error instanceof Error ? error.message : "查詢失敗，請稍後再試。", url);
+      }
+      return;
+    }
     if (this.settings.provider === "mw" && !this.settings.mwApiKey.trim()) {
       new Notice("請先到外掛設定填入 Merriam-Webster API Key。"); return;
     }
@@ -206,8 +226,31 @@ class DictionaryModal extends Modal {
   constructor(app: App, private word: string) { super(app); }
   onOpen() { this.modalEl.addClass("dictionary-lookup-modal"); this.titleEl.setText(`字典：${this.word}`); this.showLoading(); }
   showLoading() { this.contentEl.empty(); this.contentEl.createEl("p", { text: "正在查詢…" }); }
-  showError(message: string) { this.contentEl.empty(); this.contentEl.createEl("p", { text: message }); }
-  show(data: WordData) {
+  showError(message: string, externalUrl?: string) {
+    this.contentEl.empty();
+    this.contentEl.createEl("p", { text: message });
+    if (externalUrl) {
+      const btn = this.contentEl.createEl("button", { text: "在瀏覽器開啟劍橋詞典", cls: "dictionary-audio-button" });
+      btn.addEventListener("click", () => window.open(externalUrl, "_blank", "noopener"));
+    }
+  }
+  showIframe(url: string) {
+    this.modalEl.addClass("dictionary-lookup-modal-iframe");
+    this.contentEl.empty();
+    const toolbar = this.contentEl.createDiv({ cls: "dictionary-iframe-toolbar" });
+    toolbar.createEl("span", { text: "若頁面無法載入或顯示受限，可改用外部瀏覽器開啟。", cls: "dictionary-iframe-hint" });
+    const openBtn = toolbar.createEl("button", { text: "在瀏覽器開啟", cls: "dictionary-audio-button" });
+    openBtn.addEventListener("click", () => window.open(url, "_blank", "noopener"));
+    this.contentEl.createEl("iframe", {
+      cls: "dictionary-iframe",
+      attr: {
+        src: url,
+        title: `Cambridge Dictionary: ${this.word}`,
+        sandbox: "allow-forms allow-scripts allow-same-origin allow-popups",
+      },
+    });
+  }
+  show(data: WordData, externalUrl?: string) {
     this.contentEl.empty();
     const header = this.contentEl.createDiv({ cls: "dictionary-header" });
     header.createEl("h2", { text: data.word });
@@ -216,6 +259,10 @@ class DictionaryModal extends Modal {
     for (const [i, url] of data.audios.entries()) {
       const button = audioControls.createEl("button", { text: `播放發音${data.audios.length > 1 ? ` ${i + 1}` : ""}`, cls: "dictionary-audio-button" });
       button.addEventListener("click", () => void playPronunciation(url, data.word));
+    }
+    if (externalUrl) {
+      const extBtn = audioControls.createEl("button", { text: "在瀏覽器開啟劍橋詞典", cls: "dictionary-audio-button" });
+      extBtn.addEventListener("click", () => window.open(externalUrl, "_blank", "noopener"));
     }
     if (!data.audios.length) header.createEl("div", { text: "此單字沒有音檔", cls: "dictionary-no-audio" });
     const section = this.contentEl.createDiv({ cls: "dictionary-meanings" });
@@ -237,7 +284,7 @@ class DictionaryModal extends Modal {
       }
     });
   }
-  onClose() { this.contentEl.empty(); }
+  onClose() { this.modalEl.removeClass("dictionary-lookup-modal-iframe"); this.contentEl.empty(); }
 }
 
 async function playPronunciation(url: string, word: string) {
@@ -271,15 +318,20 @@ class DictionarySettingsTab extends PluginSettingTab {
   constructor(app: App, private plugin: DictionaryLookupPlugin) { super(app, plugin); }
   display() {
     const { containerEl } = this; containerEl.empty(); containerEl.createEl("h2", { text: "Dictionary Lookup" });
-    new Setting(containerEl).setName("字典來源").setDesc("選擇用來查詢單字與發音的 API。").addDropdown(dropdown => dropdown
-      .addOption("free", "Free Dictionary API（免 Key）")
-      .addOption("mw", "Merriam-Webster Collegiate API")
+    new Setting(containerEl).setName("字典來源").setDesc("選擇用來查詢單字的模式或 API。").addDropdown(dropdown => dropdown
+      .addOption("free", "Free Dictionary API（免 Key，桌機／手機）")
+      .addOption("mw", "Merriam-Webster Collegiate API（需 Key，桌機／手機）")
+      .addOption("cambridge", "Cambridge 劍橋英漢雙解（內嵌 iframe，僅限桌機）")
       .setValue(this.plugin.settings.provider)
       .onChange(async value => { this.plugin.settings.provider = value as Provider; await this.plugin.saveSettings(); this.display(); }));
     if (this.plugin.settings.provider === "mw") new Setting(containerEl).setName("Merriam-Webster API Key").setDesc("需先申請 Collegiate Dictionary API Key；Key 儲存在此 Vault 的外掛設定檔。").addText(text => text
       .setPlaceholder("輸入 API Key")
       .setValue(this.plugin.settings.mwApiKey)
       .onChange(async value => { this.plugin.settings.mwApiKey = value.trim(); await this.plugin.saveSettings(); }));
-    containerEl.createEl("p", { text: "發音由 API 提供音檔並在裝置上播放；若某詞沒有音檔，會顯示提示。" });
+    if (this.plugin.settings.provider === "cambridge") {
+      containerEl.createEl("p", { text: "桌機版會直接在視窗內嵌開啟 Cambridge 英語-漢語（繁體）雙解詞典頁面；若同步設定至手機版使用，會自動改用 Free Dictionary API 查詢並提供外部瀏覽器開啟按鈕。" });
+    } else {
+      containerEl.createEl("p", { text: "發音由 API 提供音檔並在裝置上播放；若某詞沒有音檔，會顯示提示。" });
+    }
   }
 }

@@ -1,6 +1,6 @@
 ﻿# 🧰 AI Arsenal & Knowledge Vault
 
-> 個人專屬的 AI 智慧中樞與自動化工具庫：收錄 **Gemini Gems**、**精選 Prompts**、**Agent Skills**、**Google Apps Script (GAS)** 自動化腳本、**瀏覽器擴充套件 (Chrome Extensions)** 與 **Meta Muse 實作空間規格**。
+> 個人專屬的 AI 智慧中樞與自動化工具庫：收錄 **Gemini Gems**、**精選 Prompts**、**Agent Skills**、**Google Apps Script (GAS)** 自動化腳本、**瀏覽器擴充套件 (Chrome Extensions)**、**Meta Muse 實作空間規格** 與 **Obsidian 外掛 (Obsidian Plugins)**。
 
 [![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](AGENTS.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](#)
@@ -18,6 +18,7 @@
   - [3. Google Apps Script 自動化 (GAS)](#3-google-apps-script-自動化-gas)
   - [4. 瀏覽器擴充套件 (Browser Extensions)](#4-瀏覽器擴充套件-browser-extensions)
   - [5. Meta Muse 實作空間規格 (Meta Muse Spaces)](#5-meta-muse-實作空間規格-meta-muse-spaces)
+  - [6. Obsidian 外掛 (Obsidian Plugins)](#6-obsidian-外掛-obsidian-plugins)
 - [版本管理與比對機制](#-版本管理與比對機制)
 - [規格與維護規範 (AGENTS.md)](#-規格與維護規範)
 - [授權與聲明](#-授權與聲明)
@@ -33,6 +34,7 @@
 3. **Google Apps Script**：串接 LINE、Google Workspace 等雲端自動化程式碼。
 4. **Browser Extensions**：適用於 Google Chrome (Manifest V3) 的自製輕量擴充套件。
 5. **Meta Muse Spaces**：利用 Meta Muse 內建唯讀工具串聯 Instagram 與 Threads 的個人空間實作規格文件。
+6. **Obsidian Plugins**：專為 Obsidian 閱讀與筆記工作流開發的自製外掛專案。
 
 ---
 
@@ -52,6 +54,9 @@
 │   ├── ig-schema.sql                # IG 空間正式庫唯讀匯出 SQLite DDL (v2.1)
 │   ├── threads-schema.sql           # Threads 空間正式庫唯讀匯出 SQLite DDL (v3.1)
 │   └── README.md                    # Meta Muse 空間規格總覽與索引
+├── obsidian-plugins/                # Obsidian 外掛專案
+│   ├── obsidian-dictionary-lookup/  # 反白字典查詢外掛 (Free / MW / 桌機 Cambridge iframe)
+│   └── README.md                    # Obsidian 外掛總覽與索引
 ├── prompts/                         # 提示詞庫與 Gemini Gems (統一收錄)
 │   ├── python-ml-tutor.md           # Python & ML 零基礎學習導師
 │   ├── shadowing-coach.md           # Shadowing（跟讀）教練
@@ -148,6 +153,16 @@
 
 ---
 
+### 6. Obsidian 外掛 (Obsidian Plugins)
+
+> 外掛專案總覽請見 [`obsidian-plugins/README.md`](obsidian-plugins/README.md)。
+
+| 外掛 ID | 外掛名稱 | 適用平台 | 最新版本 | 檔案路徑 | 說明 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `obsidian-dictionary-lookup` | Dictionary Lookup（反白字典查詢） | Desktop & Mobile | `v1.8.0` | [`obsidian-plugins/obsidian-dictionary-lookup/`](obsidian-plugins/obsidian-dictionary-lookup/README.md) | 選取英文單字後透過右鍵選單或指令查詢，支援 Free Dictionary API、Merriam-Webster Collegiate API（含發音播放、用法說明與完整例句），以及桌機專用 Cambridge 英漢繁體雙解內嵌 iframe（手機自動降級並附外部開啟按鈕）。 |
+
+---
+
 ## 🔄 版本管理與比對機制
 
 為確保每一版 Prompt 的效果演進可追溯、可對照，本倉庫制定了兩大版本保障機制：
@@ -172,10 +187,3 @@
 ## 📄 授權與聲明
 
 本專案採用 [MIT License](LICENSE) 授權開源。歡迎自由引用、修改與分享。
-## Obsidian Plugins
-
-Obsidian plugin projects live under [`obsidian-plugins/`](obsidian-plugins/README.md).
-
-| Plugin ID | Name | Version | Description |
-| :--- | :--- | :--- | :--- |
-| `obsidian-dictionary-lookup` | Dictionary Lookup | `1.7.0` | Look up selected text from the editor context menu via Free Dictionary API or Merriam-Webster Collegiate API with pronunciation playback, usage notes, and examples. |
