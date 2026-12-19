@@ -178,4 +178,4 @@ Obsidian plugin projects live under [`obsidian-plugins/`](obsidian-plugins/READM
 
 | Plugin ID | Name | Version | Description |
 | :--- | :--- | :--- | :--- |
-| `obsidian-dictionary-lookup` | Dictionary Lookup | `1.0.0` | Look up selected text from the editor context menu and read dictionary results inside Obsidian when the site permits embedding. |
+| `obsidian-dictionary-lookup` | Dictionary Lookup | `1.7.0` | Look up selected text from the editor context menu via Free Dictionary API or Merriam-Webster Collegiate API with pronunciation playback, usage notes, and examples. |

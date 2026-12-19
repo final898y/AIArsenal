@@ -1,2 +1,20 @@
-/* Keep the dictionary iframe readable in both Obsidian themes. */
-.dictionary-lookup-modal { width: min(900px, 90vw); }
+.dictionary-lookup-modal { width: min(760px, 92vw); }
+.dictionary-lookup-modal .modal-content { padding: 1rem 1.25rem 1.4rem; }
+.dictionary-header { padding: .25rem 0 1.15rem; border-bottom: 1px solid var(--background-modifier-border); }
+.dictionary-header h2 { margin: 0; font-size: 1.8rem; line-height: 1.2; }
+.dictionary-phonetic { margin-top: .4rem; color: var(--text-muted); font-size: 1.05rem; letter-spacing: .02em; }
+.dictionary-audio-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.dictionary-audio-button { border-radius: 999px; padding: .35rem .85rem; }
+.dictionary-no-audio { margin-top: .75rem; color: var(--text-faint); font-size: .9rem; }
+.dictionary-meanings { padding-top: .9rem; }
+.dictionary-meanings h3 { margin: 0 0 .75rem; color: var(--text-muted); font-size: .9rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.dictionary-definition { padding: .85rem 0; border-bottom: 1px solid var(--background-modifier-border); }
+.dictionary-definition:last-child { border-bottom: 0; }
+.dictionary-definition-heading { display: flex; align-items: center; gap: .55rem; margin-bottom: .35rem; }
+.dictionary-definition-number { display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--background-secondary); color: var(--text-muted); font-size: .78rem; }
+.dictionary-part-of-speech { color: var(--interactive-accent); font-size: .88rem; font-weight: 600; }
+.dictionary-definition-text { font-size: 1rem; line-height: 1.6; }
+.dictionary-note { margin-top: .35rem; color: var(--text-muted); font-size: .88rem; font-style: italic; }
+.dictionary-example { display: flex; flex-direction: column; gap: .3rem; margin: .55rem 0 0; padding: .55rem .75rem; border-left: 2px solid var(--interactive-accent); background: var(--background-secondary); color: var(--text-muted); font-size: .92rem; line-height: 1.5; }
+.dictionary-example-label { color: var(--text-faint); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.dictionary-example-item + .dictionary-example-item { padding-top: .25rem; border-top: 1px dashed var(--background-modifier-border); }
