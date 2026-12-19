@@ -1,0 +1,2 @@
+/* Keep the dictionary iframe readable in both Obsidian themes. */
+.dictionary-lookup-modal { width: min(900px, 90vw); }

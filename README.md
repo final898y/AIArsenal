@@ -172,3 +172,10 @@
 ## 📄 授權與聲明
 
 本專案採用 [MIT License](LICENSE) 授權開源。歡迎自由引用、修改與分享。
+## Obsidian Plugins
+
+Obsidian plugin projects live under [`obsidian-plugins/`](obsidian-plugins/README.md).
+
+| Plugin ID | Name | Version | Description |
+| :--- | :--- | :--- | :--- |
+| `obsidian-dictionary-lookup` | Dictionary Lookup | `1.0.0` | Look up selected text from the editor context menu and read dictionary results inside Obsidian when the site permits embedding. |

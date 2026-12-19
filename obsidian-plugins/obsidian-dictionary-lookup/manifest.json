@@ -1,0 +1,9 @@
+{
+  "id": "obsidian-dictionary-lookup",
+  "name": "Dictionary Lookup",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Look up selected text in a web dictionary from the context menu.",
+  "author": "AIArsenal",
+  "isDesktopOnly": false
+}
