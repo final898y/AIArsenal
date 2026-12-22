@@ -1,6 +1,6 @@
 ﻿# 🧰 AI Arsenal & Knowledge Vault
 
-> 個人專屬的 AI 智慧中樞與自動化工具庫：收錄 **Gemini Gems**、**精選 Prompts**、**Agent Skills**、**Google Apps Script (GAS)** 自動化腳本、**瀏覽器擴充套件 (Chrome Extensions)**、**Meta Muse 實作空間規格** 與 **Obsidian 外掛 (Obsidian Plugins)**。
+> 個人專屬的 AI 智慧中樞與自動化工具庫：收錄 **精選 Prompts**、**Agent Skills**、**Gemini Web Skills**、**Google Apps Script (GAS)** 自動化腳本、**瀏覽器擴充套件 (Chrome Extensions)**、**Meta Muse 實作空間規格** 與 **Obsidian 外掛 (Obsidian Plugins)**。
 
 [![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](AGENTS.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](#)
@@ -13,7 +13,7 @@
 - [倉庫簡介](#-倉庫簡介)
 - [資料夾結構](#-資料夾結構)
 - [資源索引目錄](#-資源索引目錄)
-  - [1. Gemini Gems & 提示詞庫 (Prompts)](#1-gemini-gems--提示詞庫-prompts)
+  - [1. 提示詞庫 (Prompts)](#1-提示詞庫-prompts)
   - [2. Agent 技能組 (Skills)](#2-agent-技能組-skills)
   - [3. Google Apps Script 自動化 (GAS)](#3-google-apps-script-自動化-gas)
   - [4. 瀏覽器擴充套件 (Browser Extensions)](#4-瀏覽器擴充套件-browser-extensions)
@@ -29,7 +29,7 @@
 
 本倉庫旨在將日常開發、語言學習、內容重構與自動化流程中累積的高價值資產進行系統化管理：
 
-1. **Prompts & Gems**：經過反覆調優的高效提示詞與 Google Gemini Gem 範本。
+1. **Prompts**：經過反覆調優的高效通用提示詞範本。
 2. **Skills**：適用於 AI Agent（如 Antigravity / Claude Code）的自定義執行技能。
 3. **Google Apps Script**：串接 LINE、Google Workspace 等雲端自動化程式碼。
 4. **Browser Extensions**：適用於 Google Chrome (Manifest V3) 的自製輕量擴充套件。
@@ -58,7 +58,7 @@
 ├── obsidian-plugins/                # Obsidian 外掛專案
 │   ├── obsidian-dictionary-lookup/  # 反白字典查詢外掛 (Free / MW / 桌機 Cambridge iframe)
 │   └── README.md                    # Obsidian 外掛總覽與索引
-├── prompts/                         # 提示詞庫與 Gemini Gems (統一收錄)
+├── prompts/                         # 精選通用提示詞庫 (統一收錄)
 │   ├── python-ml-tutor.md           # Python & ML 零基礎學習導師
 │   ├── shadowing-coach.md           # Shadowing（跟讀）教練
 │   ├── toeic-golden-lecture.md      # TOEIC 金色證書講義生成
@@ -67,6 +67,9 @@
 │   ├── exam-question-to-handout.md  # 考古題轉自足式精讀講義
 │   ├── markdown-knowledge-handout-generator.md # Markdown 知識講義自動生成
 │   └── archive/                     # 歷史重大版本快照 (提供離線對照)
+├── gemini-skills/                   # Google Gemini 網頁版專用純淨 Skills (零聯網腳本，可直接上傳)
+│   ├── draft-hccg-press-release/    # 新竹市政府新聞稿撰寫技能 (Gemini 網頁版)
+│   └── README.md                    # Gemini 網頁版上傳指南與索引
 ├── skills/                          # AI Agent 技能 (含 SKILL.md 與輔助工具)
 │   ├── convert-course-to-markdown/  # AI 課程轉 Markdown 筆記 Skill
 │   ├── convert-vocabulary-to-obsidian/ # 英文教材單字轉 Obsidian 結構化筆記 Skill
@@ -89,12 +92,12 @@
 
 ## 📑 資源索引目錄
 
-### 1. 提示詞與 Gemini Gems 庫 (Prompts)
+### 1. 提示詞庫 (Prompts)
 
 | ID                          | 名稱                       | 類別        | 目標平台 / 模型        | 最新版本 | 檔案路徑                                                                       | 說明                                                                            |
 | :-------------------------- | :------------------------- | :---------- | :--------------------- | :------- | :----------------------------------------------------------------------------- | :------------------------------------------------------------------------------ |
-| `python-ml-tutor`           | Python & ML 零基礎學習導師 | 教育 / 程式 | Gemini Gem / 2.0 Flash | `v1.0.0` | [`prompts/python-ml-tutor.md`](prompts/python-ml-tutor.md)                     | 為零基礎自學者拆解 ML 程式碼與語法原理                                          |
-| `shadowing-coach`           | Shadowing（跟讀）教練      | 語言學習    | Gemini Gem / 2.0 Flash | `v1.1.0` | [`prompts/shadowing-coach.md`](prompts/shadowing-coach.md)                     | 英文跟讀口說訓練、多益10+核心與主題延伸單字、文法深度舉一反三與發音糾錯         |
+| `python-ml-tutor`           | Python & ML 零基礎學習導師 | 教育 / 程式 | Gemini / 2.0 Flash     | `v1.0.0` | [`prompts/python-ml-tutor.md`](prompts/python-ml-tutor.md)                     | 為零基礎自學者拆解 ML 程式碼與語法原理                                          |
+| `shadowing-coach`           | Shadowing（跟讀）教練      | 語言學習    | Gemini / 2.0 Flash     | `v1.1.0` | [`prompts/shadowing-coach.md`](prompts/shadowing-coach.md)                     | 英文跟讀口說訓練、多益10+核心與主題延伸單字、文法深度舉一反三與發音糾錯         |
 | `toeic-golden-lecture`      | TOEIC 金色證書講義生成     | 語言學習    | General / Pro          | `v2.7.0` | [`prompts/toeic-golden-lecture.md`](prompts/toeic-golden-lecture.md)           | 依據真實語料生成自帶 YAML 表頭之高擬真金色證書講義、詞彙語塊與連讀跟讀強化       |
 | `markdown-course-converter` | AI 課程轉 Markdown 筆記    | 內容轉化    | General / 1.5 Pro      | `v1.2.4` | [`prompts/markdown-course-converter.md`](prompts/markdown-course-converter.md) | 將線上課程文字重組為高結構化、自帶 YAML Metadata 與延伸概念解析的 Markdown 筆記 |
 | `markdown-course-auditor`   | 課程講義審核校對與修訂     | 內容審核    | General / 2.0 Flash    | `v1.1.0` | [`prompts/markdown-course-auditor.md`](prompts/markdown-course-auditor.md)     | 深度稽核講義疏漏、技術錯誤與術語規範並產出訂正改寫版                            |
@@ -117,6 +120,10 @@
 | `generate-english-lecture`  | 全方位英語學習筆記與講義生成引擎      | General / Gemini / Antigravity | `v3.2.0` | [`skills/generate-english-lecture/SKILL.md`](skills/generate-english-lecture/SKILL.md)     | 雙維度漸進式加載引擎（五大體裁 × 四大考試軌道 + Series 連載疊加），內建人為分流確認閘門、既有講義勘誤、舉一反三遷移與純 Markdown/Mermaid/LaTeX Suite (`$$`) 零 HTML 輸出規範 |
 | `audit-english-lecture`     | 英文學習筆記獨立複審與品管校正        | General / Gemini / Antigravity | `v2.1.1` | [`skills/audit-english-lecture/SKILL.md`](skills/audit-english-lecture/SKILL.md)           | 對齊 `generate-english-lecture v3.2.0`，依體裁動態切換稽核標準，透過獨立上下文執行考題盲測、文法事實勘誤、IPA 連音校驗、搭配詞審查、YAML 稽核與零 HTML 語法淨化 |
 | `organize-english-vault`    | Obsidian 英文知識庫架構整理與 Frontmatter 稽核 | General / Gemini / Antigravity | `v1.2.0` | [`skills/organize-english-vault/SKILL.md`](skills/organize-english-vault/SKILL.md)       | 對齊五大體裁與四軌 + Series 連載規格，支援 TOEIC/IELTS/TOEFL/General 標準歸檔、YAML 稽核、搬家後完整路徑 Wikilink 修復與 Dataview 維護 |
+
+#### Google Gemini 網頁版純淨技能包 (`gemini-skills/`)
+> 專為 Google Gemini 網頁版「技能 (Skills)」上傳規範（禁止聯網指令碼、無 `.pyc` 隱藏二進位檔）獨立隔離，總覽請見 [`gemini-skills/README.md`](gemini-skills/README.md)：
+- [`gemini-skills/draft-hccg-press-release/`](gemini-skills/draft-hccg-press-release/SKILL.md)（新竹市政府新聞稿撰寫技能・無腳本版，由 `sync_corpus.py` 自動同步最新 `references/*.md`）
 
 #### 歷史技能版本快照 (Archived Skills)
 > 為避免 Agent 進行技能掃描時產生重複或路由衝突，已全面整併的舊版獨立技能已封存為靜態 Markdown 快照：

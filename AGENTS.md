@@ -18,9 +18,12 @@
 ├── prompts/                      # 存放各類通用 Prompt / Gemini Gems
 │   ├── <prompt-id>.md            # 各別 Prompt 檔案
 │   └── archive/                  # 重大歷史版本快照
-├── skills/                       # Antigravity / AI Agent Skills
+├── skills/                       # Antigravity / AI Agent Skills (本機完整版，可含 scripts/ 與 data/)
 │   ├── <skill-name>/             # 獨立 Skill 資料夾 (含 SKILL.md 等)
 │   └── archive/                  # 歷史技能快照 (採單一 .md 保存，避免 Agent 誤觸)
+├── gemini-skills/                # Google Gemini 網頁版專用純淨 Skills (零聯網指令碼、無二進位檔)
+│   ├── <skill-name>/             # 可直接整資料夾上傳至 Gemini 網頁版 (含 SKILL.md + references/)
+│   └── README.md                 # Gemini 網頁版技能上傳指南與索引
 ├── scripts/                      # 程式碼與自動化腳本
 │   └── gas/                      # Google Apps Script (GAS) 專用
 │       ├── line-bots/            # LINE 相關機器人 / 自動化

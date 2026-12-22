@@ -15,6 +15,7 @@ import argparse
 import html.parser
 import json
 import re
+import shutil
 import sys
 import time
 import urllib.error
@@ -30,6 +31,8 @@ DATA_DIR = SKILL_ROOT / "data"
 REFS_DIR = SKILL_ROOT / "references"
 DIGEST_PATH = REFS_DIR / "corpus-digest.md"
 OVERRIDE_PATH = REFS_DIR / "leadership-and-slogans.md"
+GEMINI_SKILL_DIR = SKILL_ROOT.parent.parent / "gemini-skills" / "draft-hccg-press-release"
+GEMINI_REFS_DIR = GEMINI_SKILL_DIR / "references"
 
 ARTICLE_TYPES: dict[str, str] = {
     "9": "做好準備",
@@ -429,7 +432,7 @@ class ArticleDetailParser(html.parser.HTMLParser):
         }
 
 
-def http_get_text(url: str, timeout: int = 15) -> str:
+def http_get_text(url: str, timeout: int = 30, retries: int = 2) -> str:
     req = urllib.request.Request(
         url,
         headers={
@@ -439,8 +442,19 @@ def http_get_text(url: str, timeout: int = 15) -> str:
             )
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+    last_exc: Exception | None = None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+            if attempt < retries:
+                time.sleep(2.0 * (attempt + 1))
+                continue
+            raise
+    assert last_exc is not None
+    raise last_exc
 
 
 def cmd_fetch(categories: list[str], limit: int, delay: float) -> None:
@@ -455,7 +469,7 @@ def cmd_fetch(categories: list[str], limit: int, delay: float) -> None:
         print(f"[FETCH] {ARTICLE_TYPES[type_id]} ({type_id}) -> {list_url}")
         try:
             list_html = http_get_text(list_url)
-        except urllib.error.URLError as exc:
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
             print(f"[ERROR] 無法連線取得列表 ({ARTICLE_TYPES[type_id]}): {exc}", file=sys.stderr)
             continue
 
@@ -480,7 +494,7 @@ def cmd_fetch(categories: list[str], limit: int, delay: float) -> None:
                 if parsed:
                     fetched_articles.append(parsed)
                     print(f"  + ({idx+1}/{len(new_items)}) {parsed['title'][:36]}")
-            except urllib.error.URLError as exc:
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 print(f"  ! 擷取失敗 {item['url']}: {exc}", file=sys.stderr)
             if idx < len(new_items) - 1:
                 time.sleep(delay)
@@ -630,6 +644,22 @@ def cmd_digest() -> None:
 
     DIGEST_PATH.write_text("\n".join(md_lines), encoding="utf-8")
     print(f"[DIGEST] 已更新 {DIGEST_PATH}")
+    sync_gemini_web_references()
+
+
+def sync_gemini_web_references() -> None:
+    """Sync pure Markdown reference files to gemini-skills/ for Google Gemini Web upload."""
+    if not GEMINI_SKILL_DIR.exists():
+        return
+    GEMINI_REFS_DIR.mkdir(parents=True, exist_ok=True)
+    synced: list[str] = []
+    for md_file in sorted(REFS_DIR.glob("*.md")):
+        if md_file.name.startswith("."):
+            continue
+        shutil.copy2(md_file, GEMINI_REFS_DIR / md_file.name)
+        synced.append(md_file.name)
+    if synced:
+        print(f"[GEMINI-SYNC] 已同步 {len(synced)} 份參考檔至 {GEMINI_REFS_DIR}: {', '.join(synced)}")
 
 
 def main() -> None:
