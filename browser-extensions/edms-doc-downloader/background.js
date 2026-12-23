@@ -5,7 +5,7 @@
  * 1. 建立與維護右鍵選單 (支援 frame / page / selection)
  * 2. 跨頁框擷取公文本文（發文日期、完整發文字號、主旨）與主頁面附件下載清單
  * 3. 協調浮動編輯面板 (content-panel.js) 與快速複製動作
- * 4. 透過 chrome.downloads + onDeterminingFilename 實現自動建資料夾與保留原副檔名之批次下載
+ * 4. 解包 Editor_LIB_Viewer_File 檢視頁並透過 chrome.downloads + onDeterminingFilename 下載
  */
 
 const MENU_IDS = {
@@ -20,7 +20,8 @@ const MENU_IDS = {
 };
 
 const STORAGE_KEY_PENDING = 'pendingDownloads';
-const PENDING_TTL_MS = 10 * 60 * 1000; // 10 分鐘自動過期清理
+const STORAGE_KEY_LAST_DOWNLOAD = 'lastDownloadId';
+const PENDING_TTL_MS = 10 * 60 * 1000;
 
 const MIME_EXT_MAP = {
   'application/pdf': '.pdf',
@@ -70,7 +71,7 @@ async function registerContextMenus() {
     chrome.contextMenus.create({
       id: MENU_IDS.OPEN_PANEL,
       parentId: MENU_IDS.ROOT,
-      title: '📋 開啟命名與批次下載面板',
+      title: '開啟命名與批次下載面板',
       contexts
     });
 
@@ -84,21 +85,21 @@ async function registerContextMenus() {
     chrome.contextMenus.create({
       id: MENU_IDS.COPY_FOLDER,
       parentId: MENU_IDS.ROOT,
-      title: '📁 複製資料夾名稱 (日期_摘要)',
+      title: '複製資料夾名稱 (日期_摘要)',
       contexts
     });
 
     chrome.contextMenus.create({
       id: MENU_IDS.COPY_DOC,
       parentId: MENU_IDS.ROOT,
-      title: '📄 複製本文檔名 (日期_文號_摘要)',
+      title: '複製本文檔名 (日期_文號_摘要)',
       contexts
     });
 
     chrome.contextMenus.create({
       id: MENU_IDS.COPY_ATTACHMENTS,
       parentId: MENU_IDS.ROOT,
-      title: '📎 複製附件檔名清單 (日期_文號_附件N)',
+      title: '複製附件檔名清單 (日期_文號_附件N)',
       contexts
     });
 
@@ -112,7 +113,7 @@ async function registerContextMenus() {
     chrome.contextMenus.create({
       id: MENU_IDS.DOWNLOAD_ALL,
       parentId: MENU_IDS.ROOT,
-      title: '⬇️ 一鍵下載全部（自動建資料夾）',
+      title: '一鍵下載全部（自動建資料夾）',
       contexts
     });
   } catch (err) {
@@ -128,7 +129,6 @@ chrome.runtime.onStartup.addListener(async () => {
   await registerContextMenus();
 });
 
-// 分頁關閉時清理該分頁相關的暫存下載佇列（避免殘留）
 chrome.tabs.onRemoved.addListener(async (tabId) => {
   try {
     const list = await getPendingDownloads();
@@ -141,7 +141,6 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
   }
 });
 
-// 點擊工具列圖示亦可直接開啟浮動面板
 chrome.action.onClicked.addListener(async (tab) => {
   if (!tab?.id) return;
   await handleOpenPanel(tab.id, 0);
@@ -172,7 +171,6 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   }
 });
 
-// 接收來自浮動面板的批次下載請求
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === 'START_BATCH_DOWNLOAD') {
     (async () => {
@@ -187,11 +185,59 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     })();
     return true;
   }
+
+  if (message?.type === 'OPEN_DOWNLOAD_FOLDER') {
+    (async () => {
+      try {
+        let targetId = typeof message.downloadId === 'number' ? message.downloadId : null;
+        if (targetId === null) {
+          const stored = await chrome.storage.session.get(STORAGE_KEY_LAST_DOWNLOAD);
+          if (typeof stored[STORAGE_KEY_LAST_DOWNLOAD] === 'number') {
+            targetId = stored[STORAGE_KEY_LAST_DOWNLOAD];
+          }
+        }
+
+        if (targetId !== null) {
+          chrome.downloads.show(targetId);
+          sendResponse({ ok: true, mode: 'item', downloadId: targetId });
+        } else {
+          chrome.downloads.showDefaultFolder();
+          sendResponse({ ok: true, mode: 'default' });
+        }
+      } catch (err) {
+        console.error('[EDMS] 開啟下載資料夾失敗:', err);
+        try {
+          chrome.downloads.showDefaultFolder();
+          sendResponse({ ok: true, mode: 'default' });
+        } catch (fallbackErr) {
+          sendResponse({ ok: false, error: fallbackErr?.message || '無法開啟下載資料夾' });
+        }
+      }
+    })();
+    return true;
+  }
+
+  if (message?.type === 'GET_LAST_DOWNLOAD_ID') {
+    (async () => {
+      try {
+        const stored = await chrome.storage.session.get(STORAGE_KEY_LAST_DOWNLOAD);
+        const lastDownloadId =
+          typeof stored[STORAGE_KEY_LAST_DOWNLOAD] === 'number'
+            ? stored[STORAGE_KEY_LAST_DOWNLOAD]
+            : null;
+        sendResponse({ ok: true, lastDownloadId });
+      } catch {
+        sendResponse({ ok: true, lastDownloadId: null });
+      }
+    })();
+    return true;
+  }
+
   return false;
 });
 
 // ============================================================================
-// 檔名與文字解析工具
+// 檔名、文字與檢視頁解析工具
 // ============================================================================
 
 function toHalfWidthDigits(str) {
@@ -219,12 +265,50 @@ function sanitizeSegment(raw, maxLength = 80) {
     text = text.slice(0, maxLength).replace(/[. ]+$/g, '');
   }
 
-  // 避免 Windows 系統保留檔名
   if (/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$/i.test(text)) {
     text = `${text}_doc`;
   }
 
   return text;
+}
+
+function extractContentUrlFromViewerHtml(html, baseUrl) {
+  const raw = String(html || '');
+  const match =
+    raw.match(/"contentUrl"\s*:\s*"([^"]+)"/i) ||
+    raw.match(/contentUrl\s*[:=]\s*["']([^"']+)["']/i);
+  if (!match) return '';
+
+  const unescaped = match[1].replace(/\\\//g, '/').replace(/&amp;/g, '&').trim();
+  if (!unescaped) return '';
+
+  try {
+    return new URL(unescaped, baseUrl).href;
+  } catch {
+    return '';
+  }
+}
+
+async function resolveViewerUrlIfNeeded(url) {
+  if (!url) return url;
+  if (!/Editor_LIB_Viewer_File/i.test(url)) {
+    return url;
+  }
+
+  try {
+    const res = await fetch(url, { credentials: 'include' });
+    if (!res.ok) return url;
+    const ct = (res.headers.get('Content-Type') || '').toLowerCase();
+    if (!ct.includes('html') && !ct.includes('text')) {
+      return url;
+    }
+    const html = await res.text();
+    const contentUrl = extractContentUrlFromViewerHtml(html, res.url || url);
+    return contentUrl || url;
+  } catch (err) {
+    console.warn('[EDMS] 解包檢視器網址失敗，改用原網址:', url, err);
+    return url;
+  }
 }
 
 function simplifySubject(rawSubject) {
@@ -233,33 +317,23 @@ function simplifySubject(rawSubject) {
     .replace(/\s+/g, ' ')
     .trim();
 
-  // 移除開頭常見公文發語詞
   s = s.replace(
     /^(?:茲?檢送|謹?檢送|謹?檢陳|檢陳|函送|函轉|轉知|有關|為辦理|本府辦理|本局辦理|敬請|惠請|奉交下)\s*/,
     ''
   );
-
-  // 移除括號內的附件提示（如：（如附件）、（詳如附件1））
   s = s.replace(/[（(]\s*(?:詳?如附件\d*|附件如文|詳附件\d*|如文)\s*[）)]/g, '');
-
-  // 移除結尾常見公文敬語
   s = s.replace(
     /[，,、；;。]?\s*(?:請\s*查照(?:辦理|轉知|惠辦|見復|備查|並轉知所屬)?|請\s*卓參|請\s*鑒核|請\s*核示|請\s*惠予協助|請\s*轉知所屬|請\s*配合辦理|請\s*照辦|復請\s*查照|希查照|如說明).*$/,
     ''
   );
-
-  // 移除結尾量詞（如：1份、乙份、各1份、案）
   s = s.replace(/\s*(?:各?\s*[一二三四五六七八九十\d乙壹貳參]+\s*份)\s*$/, '');
 
-  // 若整段被「」或『』包覆則剝除最外層引號
   s = s.trim();
   if ((s.startsWith('「') && s.endsWith('」')) || (s.startsWith('『') && s.endsWith('』'))) {
     s = s.slice(1, -1).trim();
   }
 
-  // 去除結尾標點
   s = s.replace(/[，,、；;。：:]+$/g, '').trim();
-
   return sanitizeSegment(s, 36);
 }
 
@@ -288,7 +362,6 @@ function extractAttachmentHintsFromText(docText) {
 function parseOfficialDocument(docText, topMeta) {
   const normalized = toHalfWidthDigits(docText || '');
 
-  // 1. 解析來文發文日期（7 碼民國年月日）
   let rocDate = '';
   let dateSource = 'default';
   const dateMatch = normalized.match(
@@ -313,7 +386,6 @@ function parseOfficialDocument(docText, topMeta) {
     dateSource = '今日日期(備援)';
   }
 
-  // 2. 解析來文完整發文字號（如：北市水保技字第1151218200號）
   let docNumber = '';
   let docNumberSource = 'default';
   const numMatch = normalized.match(/發\s*文\s*字\s*號\s*[：:]\s*([^\r\n]+)/);
@@ -338,7 +410,6 @@ function parseOfficialDocument(docText, topMeta) {
     docNumber = '未偵測文號';
   }
 
-  // 3. 解析主旨與精簡內容摘要
   let fullSubject = '';
   const subjectMatch = normalized.match(
     /主\s*旨\s*[：:]\s*([\s\S]*?)(?=\r?\n\s*(?:說\s*明|正\s*本|副\s*本|抄\s*本|擬\s*辦|決\s*行)\s*[：:]|$)/
@@ -352,7 +423,6 @@ function parseOfficialDocument(docText, topMeta) {
   const summary = simplifySubject(fullSubject) || '公文摘要';
   const attachmentHints = extractAttachmentHintsFromText(normalized);
 
-  // 4. 整理可下載檔案清單（本文pdf + 附件1, 附件2...）
   const rawFiles = Array.isArray(topMeta?.files) ? topMeta.files : [];
   let attachCounter = 0;
 
@@ -377,6 +447,7 @@ function parseOfficialDocument(docText, topMeta) {
       label: label || (isMainDoc ? '本文pdf' : `附件${attachIndex}`),
       attachTag: isMainDoc ? '' : (label || `附件${attachIndex}`),
       url: file.url,
+      rawFilename: file.rawFilename || '',
       hintExt,
       selected: true
     };
@@ -419,7 +490,6 @@ function buildNames(parsed) {
 async function extractDocumentData(tabId, clickedFrameId) {
   let clickedFrameText = '';
 
-  // 1. 若使用者在特定子頁框點右鍵，優先抓取該頁框內文
   if (clickedFrameId > 0) {
     try {
       const [res] = await chrome.scripting.executeScript({
@@ -432,7 +502,6 @@ async function extractDocumentData(tabId, clickedFrameId) {
     }
   }
 
-  // 2. 讀取主頁面 (frameId: 0) 的附件清單、來文 iframe（若同源）與表頭備援資訊
   let topMeta = {
     edocIframeText: '',
     showDocTypeText: '',
@@ -454,7 +523,6 @@ async function extractDocumentData(tabId, clickedFrameId) {
           files: []
         };
 
-        // 嘗試讀取同源的來文 iframe (#MainContent_EDOC_Area)
         const edocIframe = document.getElementById('MainContent_EDOC_Area');
         if (edocIframe) {
           try {
@@ -464,7 +532,6 @@ async function extractDocumentData(tabId, clickedFrameId) {
           }
         }
 
-        // 讀取主頁面中「本文pdf」與各「附件」快捷下載按鈕
         const attNodes = document.querySelectorAll(
           '#MainContent_EDocAttShortCutArea .docShortCutAttContentFormat'
         );
@@ -477,7 +544,7 @@ async function extractDocumentData(tabId, clickedFrameId) {
           if (rawPath) {
             try {
               const absoluteUrl = new URL(rawPath, window.location.origin).href;
-              result.files.push({ label, url: absoluteUrl });
+              result.files.push({ label, url: absoluteUrl, rawFilename: rawPath });
             } catch {
               // 忽略無效路徑
             }
@@ -494,7 +561,6 @@ async function extractDocumentData(tabId, clickedFrameId) {
     console.warn('[EDMS] 讀取主頁面資訊失敗:', err);
   }
 
-  // 3. 決定最佳公文內文來源（若上述均無發文日期/字號，掃描所有 frames）
   let bestDocText = '';
   const hasKeyFields = (txt) => /發\s*文\s*(?:日\s*期|字\s*號)|主\s*旨\s*[：:]/.test(txt || '');
 
@@ -672,7 +738,6 @@ async function consumePendingDownload(url, finalUrl) {
 }
 
 function resolveExtension(originalFilename, mime, fallbackExt) {
-  // 1. 優先從伺服器回傳的真實檔名提取副檔名
   const nameMatch = String(originalFilename || '').match(/(\.[a-zA-Z0-9]{1,8})$/);
   if (nameMatch) {
     const ext = nameMatch[1].toLowerCase();
@@ -681,13 +746,11 @@ function resolveExtension(originalFilename, mime, fallbackExt) {
     }
   }
 
-  // 2. 次之透過 MIME 類型對應
   const cleanMime = String(mime || '').split(';')[0].trim().toLowerCase();
   if (cleanMime && MIME_EXT_MAP[cleanMime]) {
     return MIME_EXT_MAP[cleanMime];
   }
 
-  // 3. 最後退回預先解析的提示副檔名或 .pdf
   if (fallbackExt && /^\.[a-zA-Z0-9]{1,8}$/.test(fallbackExt)) {
     return fallbackExt.toLowerCase();
   }
@@ -695,7 +758,6 @@ function resolveExtension(originalFilename, mime, fallbackExt) {
 }
 
 chrome.downloads.onDeterminingFilename.addListener((downloadItem, suggest) => {
-  // 僅攔截由本擴充套件發起的下載，絕不影響其他網頁下載
   if (downloadItem.byExtensionId !== chrome.runtime.id) {
     return;
   }
@@ -723,7 +785,7 @@ chrome.downloads.onDeterminingFilename.addListener((downloadItem, suggest) => {
     }
   })();
 
-  return true; // 必須同步回傳 true，讓 Chrome 等待非同步 suggest()
+  return true;
 });
 
 async function executeBatchDownload(payload, tabId) {
@@ -733,41 +795,59 @@ async function executeBatchDownload(payload, tabId) {
   }
 
   const now = Date.now();
-  const entries = items
-    .filter((item) => item?.url)
-    .map((item) => ({
-      url: item.url,
+  const entries = [];
+
+  for (const item of items) {
+    if (!item?.url) continue;
+    const resolvedUrl = await resolveViewerUrlIfNeeded(item.url);
+    entries.push({
+      url: resolvedUrl,
       folderName: sanitizeSegment(folderName, 80),
       baseName: sanitizeSegment(item.baseName, 110),
       useSubfolder: Boolean(useSubfolder),
       fallbackExt: item.fallbackExt || '.pdf',
       tabId,
       createdAt: now
-    }));
+    });
+  }
 
-  // 必須在呼叫 chrome.downloads.download 前先存入 session storage
+  if (entries.length === 0) {
+    return { startedCount: 0, failedCount: 0 };
+  }
+
   await addPendingDownloads(entries);
 
   let startedCount = 0;
   let failedCount = 0;
+  let lastDownloadId = null;
 
   for (const entry of entries) {
     try {
-      await chrome.downloads.download({
+      const downloadId = await chrome.downloads.download({
         url: entry.url,
         conflictAction: 'uniquify',
         saveAs: false
       });
+      if (typeof downloadId === 'number') {
+        lastDownloadId = downloadId;
+      }
       startedCount += 1;
     } catch (err) {
       console.error('[EDMS] 啟動下載失敗:', entry.url, err);
       failedCount += 1;
     }
-    // 稍微錯開多檔請求，避免公文系統短時間並發限流
     if (entries.length > 1) {
       await new Promise((resolve) => setTimeout(resolve, 180));
     }
   }
 
-  return { startedCount, failedCount };
+  if (lastDownloadId !== null) {
+    try {
+      await chrome.storage.session.set({ [STORAGE_KEY_LAST_DOWNLOAD]: lastDownloadId });
+    } catch (err) {
+      console.warn('[EDMS] 記錄最後下載項目 ID 失敗:', err);
+    }
+  }
+
+  return { startedCount, failedCount, lastDownloadId };
 }

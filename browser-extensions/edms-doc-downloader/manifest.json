@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "公文命名與批次下載助手 (EDMS Doc Downloader)",
-  "version": "1.1.0",
+  "version": "1.3.2",
   "description": "在公文系統頁框點擊右鍵，自動擷取發文日期、完整發文字號與主旨摘要，一鍵複製資料夾/檔名或批次下載本文與附件並自動建立資料夾及保留原副檔名。",
   "permissions": [
     "contextMenus",
