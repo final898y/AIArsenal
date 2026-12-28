@@ -19,6 +19,7 @@ __pycache__/
 
 # Build Artifacts & Machine-Specific Native Host Manifests
 obsidian-plugins/*/main.js
+browser-extensions/*/dist/
 browser-extensions/edms-doc-downloader/native-host/com.edms.doc_downloader.host.json
 
 # Sensitive files / Secrets

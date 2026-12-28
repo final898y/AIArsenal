@@ -17,10 +17,20 @@
     "https://odis.hccg.gov.tw/*",
     "http://odis.hccg.gov.tw/*"
   ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
   "background": {
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "開啟公文命名與批次下載面板"
+    "default_title": "開啟公文命名與批次下載面板",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
   }
 }
