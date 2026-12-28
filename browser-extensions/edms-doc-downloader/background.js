@@ -491,6 +491,10 @@ function parseOfficialDocument(docText, topMeta) {
       docNumberSource = '本府收文文號(備援)';
     }
   }
+  if (!docNumber && topMeta?.gdocPk) {
+    docNumber = sanitizeSegment(topMeta.gdocPk, 50);
+    docNumberSource = '本府收文文號(備援)';
+  }
   if (!docNumber) {
     docNumber = '未偵測文號';
   }
@@ -513,26 +517,30 @@ function parseOfficialDocument(docText, topMeta) {
 
   const files = rawFiles.map((file, index) => {
     const label = String(file.label || '').trim();
-    const isMainDoc = /本文/i.test(label) && !/附件/i.test(label);
+    const isMainDoc =
+      file.kind === 'main' ||
+      (file.kind !== 'attachment' && /本文/i.test(label) && !/附件/i.test(label));
     let attachIndex = 0;
-    let hintExt = '.pdf';
+    let hintExt = file.hintExt && /^\.[a-zA-Z0-9]{1,8}$/.test(file.hintExt)
+      ? file.hintExt.toLowerCase()
+      : '.pdf';
 
     if (!isMainDoc) {
       attachCounter += 1;
       attachIndex = attachCounter;
       const hint = attachmentHints[attachIndex - 1];
-      if (hint?.ext) {
+      if (hint?.ext && !file.hintExt) {
         hintExt = hint.ext;
       }
     }
 
     let cleanAttachTag = '';
     if (!isMainDoc) {
-      const rawTag = label || `附件${attachIndex}`;
+      const rawTag = file.attachTag || label || `附件${attachIndex}`;
       const labelExtMatch = rawTag.match(/(\.(?:pdf|docx?|xlsx?|pptx?|odt|ods|odp|zip|rar|7z|jpe?g|png|gif|tif|bmp|txt|csv))$/i);
       if (labelExtMatch) {
         cleanAttachTag = rawTag.slice(0, -labelExtMatch[1].length).trim() || `附件${attachIndex}`;
-        if (hintExt === '.pdf') {
+        if (!file.hintExt && hintExt === '.pdf') {
           hintExt = labelExtMatch[1].toLowerCase();
         }
       } else {
@@ -583,54 +591,126 @@ function buildNames(parsed) {
 }
 
 // ============================================================================
-// 跨頁框 DOM 擷取與面板注入
+// 跨頁框 DOM 擷取（支援 EDMS 編輯頁/全版檢視頁 與 ODIS 查詢頁/獨立本文頁）與面板注入
 // ============================================================================
 
-async function extractDocumentData(tabId, clickedFrameId) {
-  let clickedFrameText = '';
-
-  if (clickedFrameId > 0) {
-    try {
-      const [res] = await chrome.scripting.executeScript({
-        target: { tabId, frameIds: [clickedFrameId] },
-        func: () => (document.body ? document.body.innerText : '')
-      });
-      clickedFrameText = res?.result || '';
-    } catch (err) {
-      console.warn('[EDMS] 讀取點擊頁框失敗，將改用備援掃描:', err);
-    }
-  }
-
-  let topMeta = {
-    edocIframeText: '',
-    showDocTypeText: '',
-    showSubjectText: '',
-    shortcutTooltip: '',
-    files: []
-  };
-
+async function extractFilesFromEdmsTreeView(tabId, frameId) {
   try {
-    const [topRes] = await chrome.scripting.executeScript({
-      target: { tabId, frameIds: [0] },
+    const [res] = await chrome.scripting.executeScript({
+      target: { tabId, frameIds: [frameId] },
+      world: 'MAIN',
       func: () => {
+        const files = [];
+        const tree =
+          typeof window.$find === 'function'
+            ? window.$find('ctl00_MainContent_ucDoc_Manage_RadTreeView_Manage')
+            : null;
+        if (!tree || typeof tree.get_allNodes !== 'function') {
+          return files;
+        }
+
+        const allNodes = tree.get_allNodes() || [];
+        for (const node of allNodes) {
+          const text = String(node.get_text?.() || '').trim();
+          const val = String(node.get_value?.() || '').trim();
+          const attrsObj = {};
+          try {
+            const attrColl = node.get_attributes?.();
+            if (attrColl && typeof attrColl._data === 'object' && attrColl._data) {
+              Object.assign(attrsObj, attrColl._data);
+            }
+          } catch {
+            // ignore
+          }
+
+          const isFileLabel = /(?:本文|附件)/i.test(text);
+          const candidateValues = [
+            attrsObj.FileName,
+            attrsObj.filename,
+            attrsObj.PathFile,
+            attrsObj.pathFile,
+            attrsObj.FilePath,
+            attrsObj.filePath,
+            attrsObj.Url,
+            attrsObj.url,
+            ...Object.values(attrsObj),
+            val
+          ]
+            .map((v) => (typeof v === 'string' ? v.trim() : ''))
+            .filter(Boolean);
+
+          let rawPath = candidateValues.find((v) =>
+            /Editor_LIB_Viewer_File|PathFile=|\/FKEditor\/|\.(?:pdf|docx?|xlsx?|pptx?|odt|ods|odp|zip|rar|7z|jpe?g|png|gif|tif|bmp|txt|csv)$/i.test(
+              v
+            )
+          );
+
+          if (!rawPath && isFileLabel && typeof attrsObj.PathFile === 'string' && attrsObj.PathFile.trim()) {
+            rawPath = `/FKEditor/Editor_LIB_Viewer_File?PathFile=${encodeURIComponent(attrsObj.PathFile.trim())}`;
+          }
+
+          if (rawPath && (isFileLabel || /Editor_LIB_Viewer_File|PathFile=/i.test(rawPath))) {
+            try {
+              const absoluteUrl = new URL(rawPath, window.location.origin).href;
+              files.push({
+                label: text || '附件',
+                url: absoluteUrl,
+                rawFilename: rawPath
+              });
+            } catch {
+              // ignore invalid URL
+            }
+          }
+        }
+        return files;
+      }
+    });
+    return Array.isArray(res?.result) ? res.result : [];
+  } catch (err) {
+    console.warn('[EDMS] 讀取文稿總管 RadTreeView 失敗:', err);
+    return [];
+  }
+}
+
+async function extractDocumentData(tabId, clickedFrameId) {
+  let frameSnapshots = [];
+  try {
+    const allResults = await chrome.scripting.executeScript({
+      target: { tabId, allFrames: true },
+      func: () => {
+        const isFrameset = Boolean(document.querySelector('frameset') && !document.body);
+        const bodyText = document.body ? document.body.innerText : '';
+        const href = window.location.href || '';
+        const params = new URLSearchParams(window.location.search || '');
+        const gdocPk = params.get('GDOC_PK') || '';
+
         const result = {
+          url: href,
+          isFrameset,
+          viewportArea: (window.innerWidth || 0) * (window.innerHeight || 0),
+          bodyText,
           edocIframeText: '',
           showDocTypeText: document.getElementById('showDocType')?.innerText?.trim() || '',
           showSubjectText: document.getElementById('showSubject')?.innerText?.trim() || '',
           shortcutTooltip:
             document.querySelector('#MainContent_EDocShortCutArea .tooltiptext')?.innerText?.trim() || '',
-          files: []
+          gdocPk,
+          hasRadTreeView: Boolean(document.getElementById('ctl00_MainContent_ucDoc_Manage_RadTreeView_Manage')),
+          edmsFiles: [],
+          odisFiles: []
         };
 
+        // 1. EDMS: 來文 iframe 內文
         const edocIframe = document.getElementById('MainContent_EDOC_Area');
         if (edocIframe) {
           try {
             result.edocIframeText = edocIframe.contentDocument?.body?.innerText || '';
           } catch {
-            // 跨來源 iframe 改由後續 allFrames 處理
+            // 跨來源 iframe 由 allFrames 其他頁框補齊
           }
         }
 
+        // 2. EDMS (002): 浮動捷徑區附件按鈕
         const attNodes = document.querySelectorAll(
           '#MainContent_EDocAttShortCutArea .docShortCutAttContentFormat'
         );
@@ -643,57 +723,228 @@ async function extractDocumentData(tabId, clickedFrameId) {
           if (rawPath) {
             try {
               const absoluteUrl = new URL(rawPath, window.location.origin).href;
-              result.files.push({ label, url: absoluteUrl, rawFilename: rawPath });
+              result.edmsFiles.push({ label, url: absoluteUrl, rawFilename: rawPath });
             } catch {
-              // 忽略無效路徑
+              // ignore
             }
           }
         });
 
+        // 3. EDMS (003): 文稿總管「來文」節點 tooltip 備援
+        if (!result.shortcutTooltip && result.hasRadTreeView) {
+          const treeNodes = document.querySelectorAll(
+            '#ctl00_MainContent_ucDoc_Manage_RadTreeView_Manage .rtIn[title]'
+          );
+          for (const el of treeNodes) {
+            const txt = (el.textContent || '').trim();
+            const title = (el.getAttribute('title') || '').trim();
+            if (/來文[：:]/.test(txt) || /來文日期/.test(title)) {
+              result.shortcutTooltip = `${txt}\n${title}`.trim();
+              break;
+            }
+          }
+        }
+
+        // 4. ODIS (001): USER_SHOW_EATTFILE.aspx 下拉選單 (#DL_EattList) 與下載按鈕
+        const eattSelect = document.getElementById('DL_EattList');
+        if (eattSelect) {
+          const dlBtn = document.getElementById('btn_EattDownload');
+          const onclickStr = dlBtn?.getAttribute('onclick') || '';
+          const govFkMatch = onclickStr.match(/fEatt_Download\s*\(\s*['"]([^'"]+)['"]\s*\)/i);
+          const govFk = govFkMatch ? govFkMatch[1] : (params.get('GOV_FK') || '');
+
+          const classifyOdisFile = (fileName, seq) => {
+            const extMatch = fileName.match(/(\.[a-zA-Z0-9]{1,8})$/);
+            const hintExt = extMatch ? extMatch[1].toLowerCase() : '.pdf';
+            if (/_print\.[a-zA-Z0-9]+$/i.test(fileName)) {
+              return { kind: 'main', label: '本文pdf', attachTag: '', hintExt };
+            }
+            const attMatch = fileName.match(/_ATTACH(\d+)\.[a-zA-Z0-9]+$/i);
+            if (attMatch) {
+              return {
+                kind: 'attachment',
+                label: `附件${attMatch[1]}`,
+                attachTag: `附件${attMatch[1]}`,
+                hintExt
+              };
+            }
+            return {
+              kind: 'attachment',
+              label: `附件${seq}`,
+              attachTag: `附件${seq}`,
+              hintExt
+            };
+          };
+
+          let attSeq = 0;
+          Array.from(eattSelect.options || []).forEach((opt) => {
+            const pk = String(opt.value || '').trim();
+            const fileName = String(opt.text || '').trim();
+            if (!pk || !fileName) return;
+            if (!/_print\./i.test(fileName)) attSeq += 1;
+            const info = classifyOdisFile(fileName, attSeq);
+            const relUrl = `USER_LIST_EATT_DownLoad.ashx?cGOV_FK=${encodeURIComponent(govFk)}&cGDOC_PK=${encodeURIComponent(pk)}&cEATT_FileName=${encodeURIComponent(fileName)}`;
+            try {
+              const absoluteUrl = new URL(relUrl, window.location.href).href;
+              result.odisFiles.push({
+                ...info,
+                url: absoluteUrl,
+                rawFilename: fileName
+              });
+            } catch {
+              // ignore
+            }
+          });
+        }
+
+        // 5. ODIS 備援: UltraWebMenuEATT 選單上的 igurl 屬性
+        if (result.odisFiles.length === 0) {
+          const igNodes = document.querySelectorAll('[igurl]');
+          let attSeq = 0;
+          igNodes.forEach((node) => {
+            const rawUrl = (node.getAttribute('igurl') || '').trim();
+            if (!rawUrl || /GDMS_Viewdi\.aspx/i.test(rawUrl)) return;
+            const textName = (node.textContent || '').trim() || rawUrl.split('/').pop() || '';
+            const extMatch = rawUrl.match(/(\.[a-zA-Z0-9]{1,8})(?:\?|$)/);
+            const hintExt = extMatch ? extMatch[1].toLowerCase() : '.pdf';
+            const isMain = /_print\./i.test(rawUrl) || /本文/i.test(textName);
+            if (!isMain) attSeq += 1;
+            const attMatch = rawUrl.match(/_ATTACH(\d+)\./i);
+            const tag = isMain ? '' : (attMatch ? `附件${attMatch[1]}` : `附件${attSeq}`);
+            try {
+              const absoluteUrl = new URL(rawUrl, window.location.href).href;
+              result.odisFiles.push({
+                kind: isMain ? 'main' : 'attachment',
+                label: isMain ? '本文pdf' : tag,
+                attachTag: tag,
+                url: absoluteUrl,
+                rawFilename: textName || rawUrl,
+                hintExt
+              });
+            } catch {
+              // ignore
+            }
+          });
+        }
+
         return result;
       }
     });
-    if (topRes?.result) {
-      topMeta = topRes.result;
-    }
+    frameSnapshots = (allResults || []).filter((entry) => entry?.result);
   } catch (err) {
-    console.warn('[EDMS] 讀取主頁面資訊失敗:', err);
+    console.warn('[EDMS] 全頁框掃描失敗:', err);
+  }
+
+  const topMeta = {
+    edocIframeText: '',
+    showDocTypeText: '',
+    showSubjectText: '',
+    shortcutTooltip: '',
+    gdocPk: '',
+    files: []
+  };
+
+  let treeFrameId = null;
+  let odisFrameId = null;
+  let topIsFrameset = false;
+  let largestContentFrame = { frameId: 0, area: -1 };
+
+  for (const entry of frameSnapshots) {
+    const r = entry.result;
+    if (entry.frameId === 0) {
+      topIsFrameset = Boolean(r.isFrameset);
+    }
+    if (!r.isFrameset && r.viewportArea > largestContentFrame.area) {
+      largestContentFrame = { frameId: entry.frameId, area: r.viewportArea };
+    }
+    if (!topMeta.showDocTypeText && r.showDocTypeText) topMeta.showDocTypeText = r.showDocTypeText;
+    if (!topMeta.showSubjectText && r.showSubjectText) topMeta.showSubjectText = r.showSubjectText;
+    if (!topMeta.shortcutTooltip && r.shortcutTooltip) topMeta.shortcutTooltip = r.shortcutTooltip;
+    if (!topMeta.edocIframeText && r.edocIframeText) topMeta.edocIframeText = r.edocIframeText;
+    if (!topMeta.gdocPk && r.gdocPk) topMeta.gdocPk = r.gdocPk;
+
+    if (r.hasRadTreeView && treeFrameId === null) {
+      treeFrameId = entry.frameId;
+    }
+    if (Array.isArray(r.edmsFiles) && r.edmsFiles.length > 0 && topMeta.files.length === 0) {
+      topMeta.files = r.edmsFiles;
+    }
+    if (Array.isArray(r.odisFiles) && r.odisFiles.length > 0) {
+      odisFrameId = entry.frameId;
+      if (topMeta.files.length === 0) {
+        topMeta.files = r.odisFiles;
+      }
+    }
+  }
+
+  // EDMS (003) 備援：若浮動捷徑區無檔案但頁面有文稿總管 RadTreeView，讀取執行期節點資料
+  if (topMeta.files.length === 0 && treeFrameId !== null) {
+    const treeFiles = await extractFilesFromEdmsTreeView(tabId, treeFrameId);
+    if (treeFiles.length > 0) {
+      topMeta.files = treeFiles;
+    }
+  }
+
+  const scoreDocText = (txt) => {
+    const s = String(txt || '');
+    if (!s) return 0;
+    let score = 0;
+    if (/發\s*文\s*日\s*期\s*[：:]/.test(s)) score += 4;
+    if (/發\s*文\s*字\s*號\s*[：:]/.test(s)) score += 4;
+    if (/主\s*旨\s*[：:]/.test(s)) score += 2;
+    if (/受\s*文\s*者\s*[：:]/.test(s)) score += 1;
+    return score;
+  };
+
+  const clickedEntry = frameSnapshots.find((e) => e.frameId === clickedFrameId);
+  const candidates = [];
+  if (clickedEntry?.result?.bodyText) {
+    candidates.push({ text: clickedEntry.result.bodyText, priority: 3 });
+  }
+  if (topMeta.edocIframeText) {
+    candidates.push({ text: topMeta.edocIframeText, priority: 2 });
+  }
+  for (const entry of frameSnapshots) {
+    if (entry.result?.bodyText) {
+      candidates.push({ text: entry.result.bodyText, priority: 1 });
+    }
   }
 
   let bestDocText = '';
-  const hasKeyFields = (txt) => /發\s*文\s*(?:日\s*期|字\s*號)|主\s*旨\s*[：:]/.test(txt || '');
-
-  if (hasKeyFields(clickedFrameText)) {
-    bestDocText = clickedFrameText;
-  } else if (hasKeyFields(topMeta.edocIframeText)) {
-    bestDocText = topMeta.edocIframeText;
-  } else {
-    try {
-      const allResults = await chrome.scripting.executeScript({
-        target: { tabId, allFrames: true },
-        func: () => (document.body ? document.body.innerText : '')
-      });
-      for (const entry of allResults || []) {
-        if (hasKeyFields(entry?.result)) {
-          bestDocText = entry.result;
-          break;
-        }
-      }
-    } catch (err) {
-      console.warn('[EDMS] 全頁框掃描失敗:', err);
+  let bestScore = 0;
+  let bestPriority = -1;
+  for (const c of candidates) {
+    const sc = scoreDocText(c.text);
+    if (sc > bestScore || (sc > 0 && sc === bestScore && c.priority > bestPriority)) {
+      bestScore = sc;
+      bestPriority = c.priority;
+      bestDocText = c.text;
     }
   }
 
   if (!bestDocText) {
-    bestDocText = clickedFrameText || topMeta.edocIframeText || '';
+    bestDocText = clickedEntry?.result?.bodyText || topMeta.edocIframeText || '';
   }
 
-  return parseOfficialDocument(bestDocText, topMeta);
+  let panelFrameId = 0;
+  if (topIsFrameset) {
+    if (odisFrameId !== null) {
+      panelFrameId = odisFrameId;
+    } else if (largestContentFrame.frameId > 0) {
+      panelFrameId = largestContentFrame.frameId;
+    } else if (typeof clickedFrameId === 'number' && clickedFrameId > 0) {
+      panelFrameId = clickedFrameId;
+    }
+  }
+
+  const parsed = parseOfficialDocument(bestDocText, topMeta);
+  parsed._panelFrameId = panelFrameId;
+  return parsed;
 }
 
-async function ensureContentPanelInjected(tabId) {
+async function ensureContentPanelInjected(tabId, targetFrameId = 0) {
   await chrome.scripting.executeScript({
-    target: { tabId, frameIds: [0] },
+    target: { tabId, frameIds: [targetFrameId] },
     files: ['content-panel.js']
   });
 }
@@ -701,9 +952,10 @@ async function ensureContentPanelInjected(tabId) {
 async function handleOpenPanel(tabId, frameId) {
   try {
     const parsed = await extractDocumentData(tabId, frameId);
-    await ensureContentPanelInjected(tabId);
+    const targetFrameId = typeof parsed._panelFrameId === 'number' ? parsed._panelFrameId : 0;
+    await ensureContentPanelInjected(tabId, targetFrameId);
     await chrome.scripting.executeScript({
-      target: { tabId, frameIds: [0] },
+      target: { tabId, frameIds: [targetFrameId] },
       func: (data) => {
         window.__EDMS_DOC_HELPER__?.openPanel(data);
       },
@@ -717,6 +969,7 @@ async function handleOpenPanel(tabId, frameId) {
 async function handleQuickCopy(tabId, frameId, mode) {
   try {
     const parsed = await extractDocumentData(tabId, frameId);
+    const targetFrameId = typeof parsed._panelFrameId === 'number' ? parsed._panelFrameId : 0;
     const names = buildNames(parsed);
     let textToCopy = '';
     let label = '';
@@ -732,9 +985,9 @@ async function handleQuickCopy(tabId, frameId, mode) {
       label = names.attachments.length > 1 ? `附件檔名 (${names.attachments.length}筆)` : '附件檔名';
     }
 
-    await ensureContentPanelInjected(tabId);
+    await ensureContentPanelInjected(tabId, targetFrameId);
     await chrome.scripting.executeScript({
-      target: { tabId, frameIds: [0] },
+      target: { tabId, frameIds: [targetFrameId] },
       func: (text, msg) => {
         window.__EDMS_DOC_HELPER__?.copyText(text, msg);
       },
@@ -748,14 +1001,15 @@ async function handleQuickCopy(tabId, frameId, mode) {
 async function handleQuickDownloadAll(tabId, frameId) {
   try {
     const parsed = await extractDocumentData(tabId, frameId);
-    await ensureContentPanelInjected(tabId);
+    const targetFrameId = typeof parsed._panelFrameId === 'number' ? parsed._panelFrameId : 0;
+    await ensureContentPanelInjected(tabId, targetFrameId);
 
     if (!parsed.files.length) {
       await chrome.scripting.executeScript({
-        target: { tabId, frameIds: [0] },
+        target: { tabId, frameIds: [targetFrameId] },
         func: () => {
           window.__EDMS_DOC_HELPER__?.showToast(
-            '此頁面未偵測到本文或附件下載連結，請先確認已開啟公文編輯頁。',
+            '此頁面未偵測到本文或附件下載連結，請先確認已開啟公文編輯頁或電子檔案頁。',
             'error'
           );
         }
@@ -792,7 +1046,7 @@ async function handleQuickDownloadAll(tabId, frameId) {
     );
 
     await chrome.scripting.executeScript({
-      target: { tabId, frameIds: [0] },
+      target: { tabId, frameIds: [targetFrameId] },
       func: (count, folder) => {
         window.__EDMS_DOC_HELPER__?.showToast(
           `已開始下載 ${count} 個檔案至資料夾「${folder}」`,

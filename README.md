@@ -148,7 +148,7 @@
 | `cambridge-dictionary-lookup` | 劍橋雙解詞典快速查詢 | 語言學習 / 閱讀輔助 | Chrome MV3 (Context Menu) | `v1.0.0` | [`browser-extensions/cambridge-dictionary-lookup/`](browser-extensions/cambridge-dictionary-lookup/README.md) | 選取網頁文字後透過右鍵選單，快速直達劍橋官方繁體中文雙解詞典查詢釋義與例句。 |
 | `anti-logout-assistant` | 防登出雙模式助手 | 工作生產力 / 連線維持 | Chrome MV3 (Alarms + Observer) | `v2.3.0` | [`browser-extensions/anti-logout-assistant/`](browser-extensions/anti-logout-assistant/README.md) | 支援 e等公務園雙軌維持（MutationObserver 0秒即時攔截彈窗、Session 探測）與一般網頁定時重整之雙模式工具。 |
 | `hccg-scraper-ext` | 新竹市府新聞擷取器 | 市政語料蒐集 / 爬蟲 | Chrome MV3 (ActiveTab + Scripting) | `v1.1.0` | [`browser-extensions/hccg-scraper-ext/`](browser-extensions/hccg-scraper-ext/README.md) | 擷取新竹市政府官網列表與新聞內文，自動辨識五大分類並支援限量增量匯出 JSON 供語料同步。 |
-| `edms-doc-downloader` | 公文命名與批次下載助手 | 公文處理 / 批次下載 | Chrome MV3 (ContextMenus + Native Messaging / FSA) | `v1.4.0` | [`browser-extensions/edms-doc-downloader/`](browser-extensions/edms-doc-downloader/README.md) | 在公文系統頁框右鍵擷取發文日期、完整發文字號與精簡主旨，支援檢視頁自動解包與 HTML 防呆、Magic Bytes 副檔名辨識、Windows Native Messaging 分塊本機存檔與檔案總管反白定位、多組常用與臨時母資料夾切換及純文字介面批次下載。 |
+| `edms-doc-downloader` | 公文命名與批次下載助手 | 公文處理 / 批次下載 | Chrome MV3 (ContextMenus + Native Messaging / FSA) | `v1.5.0` | [`browser-extensions/edms-doc-downloader/`](browser-extensions/edms-doc-downloader/README.md) | 支援新竹市府公文編輯系統 (EDMS 簽稿頁與全版檢視頁) 與公文查詢系統 (ODIS 三層 Frameset 電子檔案頁與獨立本文頁)，自動擷取發文日期、完整發文字號與精簡主旨，提供檢視頁解包、HTML 防呆、Magic Bytes 副檔名辨識、Windows Native Messaging 分塊本機存檔與檔案總管反白定位。 |
 
 ---
 
