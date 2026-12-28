@@ -154,7 +154,7 @@
       }
 
       const buffer = await response.arrayBuffer();
-      const headBytes = new Uint8Array(buffer.slice(0, 16));
+      const headBytes = new Uint8Array(buffer.slice(0, 512));
       const headText = new TextDecoder('utf-8', { fatal: false }).decode(headBytes);
       const magicExt = detectExtensionByMagicBytes(headBytes);
 
@@ -282,6 +282,8 @@
       mode: record.mode,
       displayPath: record.displayPath || '',
       downloadId: typeof record.downloadId === 'number' ? record.downloadId : null,
+      filePath: record.filePath || '',
+      dirPath: record.dirPath || '',
       updatedAt: Date.now()
     };
     await idbPut(IDB_KEY_LAST_DOWNLOAD_META, meta);
@@ -397,6 +399,7 @@
 
     let successCount = 0;
     let failedCount = 0;
+    const errors = [];
 
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i];
@@ -414,6 +417,7 @@
         successCount += 1;
       } catch (err) {
         console.error('[EDMS] 直接寫入檔案失敗:', item.url, err);
+        errors.push(`${item.baseName || `檔案${i + 1}`}：${err?.message || '未知錯誤'}`);
         failedCount += 1;
       }
     }
@@ -421,6 +425,7 @@
     return {
       successCount,
       failedCount,
+      errors,
       targetDirHandle: targetDir,
       displayPath: useSubfolder && safeFolder
         ? `${parentDirHandle.name}/${safeFolder}`
@@ -772,6 +777,19 @@
         font-size: 12px;
         padding: 4px 7px;
       }
+      .native-hint-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        border-radius: 7px;
+        padding: 5px 8px;
+        font-size: 11px;
+        color: #92400e;
+        line-height: 1.4;
+      }
 
       .file-toolbar {
         display: flex;
@@ -963,6 +981,8 @@
     }
   }
 
+  let activePanelCleanup = null;
+
   function enableDrag(panel, handle) {
     let dragging = false;
     let startX = 0;
@@ -970,7 +990,7 @@
     let originLeft = 0;
     let originTop = 0;
 
-    handle.addEventListener('mousedown', (e) => {
+    const onMouseDown = (e) => {
       if (e.target.closest('button')) return;
       dragging = true;
       const rect = panel.getBoundingClientRect();
@@ -981,23 +1001,37 @@
       panel.style.right = 'auto';
       panel.style.left = `${originLeft}px`;
       panel.style.top = `${originTop}px`;
-    });
+    };
 
-    window.addEventListener('mousemove', (e) => {
+    const onMouseMove = (e) => {
       if (!dragging) return;
       const nextLeft = Math.max(8, Math.min(window.innerWidth - 100, originLeft + (e.clientX - startX)));
       const nextTop = Math.max(8, Math.min(window.innerHeight - 60, originTop + (e.clientY - startY)));
       panel.style.left = `${nextLeft}px`;
       panel.style.top = `${nextTop}px`;
-    });
+    };
 
-    window.addEventListener('mouseup', () => {
+    const onMouseUp = () => {
       dragging = false;
-    });
+    };
+
+    handle.addEventListener('mousedown', onMouseDown);
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+
+    return () => {
+      handle.removeEventListener('mousedown', onMouseDown);
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
   }
 
   function openPanel(data) {
     const shadow = ensureShadowRoot();
+    if (activePanelCleanup) {
+      activePanelCleanup();
+      activePanelCleanup = null;
+    }
     const existing = shadow.querySelector('.panel');
     if (existing) existing.remove();
 
@@ -1011,14 +1045,19 @@
       showUrls: true,
       folderPresets: [],
       activePresetId: null,
-      tempDirHandle: null,
+      tempDir: null,
       editingPresetId: null,
       lastDownload: null,
-      files: (data.files || []).map((f, idx) => ({
+      nativeHost: {
+        checked: false,
+        available: false,
+        version: '',
+        extensionId: ''
+      },
+      files: (data.files || []).map((f) => ({
         ...f,
         selected: f.selected !== false,
-        customBaseName: null,
-        attIndex: f.kind === 'attachment' ? idx : 0
+        customBaseName: null
       }))
     };
 
@@ -1037,10 +1076,9 @@
     closeBtn.type = 'button';
     closeBtn.title = '關閉 (Esc)';
     closeBtn.textContent = '×';
-    closeBtn.addEventListener('click', () => panel.remove());
 
     header.append(title, closeBtn);
-    enableDrag(panel, header);
+    const cleanupDrag = enableDrag(panel, header);
 
     const body = document.createElement('div');
     body.className = 'panel-body';
@@ -1219,7 +1257,21 @@
     permBadge.style.display = 'none';
     dirSubnote.append(dirSubnoteText, permBadge);
 
-    secTargetDir.append(presetListEl, renameBar, dirSubnote);
+    const nativeHintBar = document.createElement('div');
+    nativeHintBar.className = 'native-hint-bar';
+    nativeHintBar.style.display = 'none';
+    const nativeHintText = document.createElement('span');
+    nativeHintText.textContent = '安裝 native-host\\install.bat 後，自選資料夾即可直接開啟檔案總管定位';
+    const copyExtIdBtn = document.createElement('button');
+    copyExtIdBtn.type = 'button';
+    copyExtIdBtn.className = 'btn-sm';
+    copyExtIdBtn.textContent = '複製套件 ID';
+    copyExtIdBtn.addEventListener('click', () => {
+      copyText(state.nativeHost.extensionId, `已複製套件 ID：${state.nativeHost.extensionId}`);
+    });
+    nativeHintBar.append(nativeHintText, copyExtIdBtn);
+
+    secTargetDir.append(presetListEl, renameBar, dirSubnote, nativeHintBar);
 
     const secFiles = document.createElement('div');
     secFiles.className = 'section';
@@ -1348,11 +1400,12 @@
     }
 
     function getActiveDirTarget() {
-      if (state.activePresetId === '__temp__' && state.tempDirHandle) {
+      if (state.activePresetId === '__temp__' && state.tempDir) {
         return {
           id: '__temp__',
-          label: state.tempDirHandle.name || '臨時資料夾',
-          handle: state.tempDirHandle,
+          label: state.tempDir.name || '臨時資料夾',
+          nativePath: state.tempDir.nativePath || '',
+          handle: state.tempDir.handle || null,
           isTemp: true
         };
       }
@@ -1391,15 +1444,17 @@
       });
       presetListEl.appendChild(defaultChip);
 
-      if (state.tempDirHandle) {
+      if (state.tempDir) {
         const isTempActive = state.activePresetId === '__temp__';
         const tempChip = document.createElement('div');
         tempChip.className = `preset-chip temp${isTempActive ? ' active' : ''}`;
-        tempChip.title = `臨時選擇資料夾：${state.tempDirHandle.name}（不會自動存成常用）`;
+        tempChip.title = state.tempDir.nativePath
+          ? `臨時選擇資料夾：${state.tempDir.nativePath}（不會自動存成常用）`
+          : `臨時選擇資料夾：${state.tempDir.name}（不會自動存成常用）`;
 
         const tempLbl = document.createElement('span');
         tempLbl.className = 'preset-chip-label';
-        tempLbl.textContent = `臨時：${state.tempDirHandle.name}`;
+        tempLbl.textContent = `臨時：${state.tempDir.name}`;
         tempChip.appendChild(tempLbl);
 
         const promoteBtn = document.createElement('button');
@@ -1409,12 +1464,17 @@
         promoteBtn.textContent = '存常用';
         promoteBtn.addEventListener('click', async (e) => {
           e.stopPropagation();
-          const handle = state.tempDirHandle;
-          if (!handle) return;
+          const temp = state.tempDir;
+          if (!temp) return;
           let existing = null;
           for (const p of state.folderPresets) {
             try {
-              if (p.handle && (await p.handle.isSameEntry(handle))) {
+              if (temp.nativePath && p.nativePath) {
+                if (p.nativePath.toLowerCase() === temp.nativePath.toLowerCase()) {
+                  existing = p;
+                  break;
+                }
+              } else if (temp.handle && p.handle && (await p.handle.isSameEntry(temp.handle))) {
                 existing = p;
                 break;
               }
@@ -1423,9 +1483,10 @@
             }
           }
           if (existing) {
-            existing.handle = handle;
+            if (temp.nativePath) existing.nativePath = temp.nativePath;
+            if (temp.handle) existing.handle = temp.handle;
             state.activePresetId = existing.id;
-            state.tempDirHandle = null;
+            state.tempDir = null;
             await saveFolderConfig(state.folderPresets, state.activePresetId);
             renderPresetList();
             updateDirDisplay();
@@ -1434,13 +1495,14 @@
           }
           const newPreset = {
             id: `preset_${Date.now()}`,
-            label: handle.name || `資料夾 ${state.folderPresets.length + 1}`,
-            handle,
+            label: temp.name || `資料夾 ${state.folderPresets.length + 1}`,
+            nativePath: temp.nativePath || '',
+            handle: temp.handle || null,
             addedAt: Date.now()
           };
           state.folderPresets.push(newPreset);
           state.activePresetId = newPreset.id;
-          state.tempDirHandle = null;
+          state.tempDir = null;
           await saveFolderConfig(state.folderPresets, state.activePresetId);
           renderPresetList();
           updateDirDisplay();
@@ -1452,8 +1514,9 @@
         clearTempBtn.className = 'chip-icon-btn del';
         clearTempBtn.title = '清除臨時資料夾';
         clearTempBtn.textContent = '×';
-        clearTempBtn.addEventListener('click', () => {
-          state.tempDirHandle = null;
+        clearTempBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.tempDir = null;
           if (state.activePresetId === '__temp__') {
             state.activePresetId = null;
           }
@@ -1474,7 +1537,9 @@
         const isActive = preset.id === state.activePresetId;
         const chip = document.createElement('div');
         chip.className = `preset-chip${isActive ? ' active' : ''}`;
-        chip.title = `實際資料夾：${preset.handle?.name || preset.label}`;
+        chip.title = preset.nativePath
+          ? `本機路徑：${preset.nativePath}`
+          : `實際資料夾：${preset.handle?.name || preset.label}`;
 
         const lbl = document.createElement('span');
         lbl.className = 'preset-chip-label';
@@ -1531,7 +1596,26 @@
     function updateDirDisplay() {
       const subPreview = state.useSubfolder ? ` / ${getFolderName()}` : '';
       const activeTarget = getActiveDirTarget();
-      if (activeTarget?.handle) {
+
+      nativeHintBar.style.display =
+        state.nativeHost.checked && !state.nativeHost.available ? 'flex' : 'none';
+
+      if (activeTarget?.nativePath) {
+        const prefix = activeTarget.isTemp ? '存檔路徑（臨時）：' : '存檔路徑：';
+        const winSub = state.useSubfolder ? `\\${getFolderName()}` : '';
+        dirSubnoteText.textContent = `${prefix}${activeTarget.nativePath}${winSub}`;
+        dirSubnoteText.title = `本機母資料夾：${activeTarget.nativePath}`;
+        permBadge.style.display = 'inline-block';
+        if (state.nativeHost.available) {
+          permBadge.className = 'perm-badge granted';
+          permBadge.textContent = '檔案總管整合';
+          permBadge.title = '下載後可直接開啟 Windows 檔案總管並反白定位檔案';
+        } else {
+          permBadge.className = 'perm-badge prompt';
+          permBadge.textContent = '需安裝本機整合';
+          permBadge.title = '請先執行 native-host\\install.bat 啟用本機檔案總管整合';
+        }
+      } else if (activeTarget?.handle) {
         const folderLabel = activeTarget.handle.name || activeTarget.label;
         const prefix = activeTarget.isTemp ? '存檔路徑（臨時）：' : '存檔路徑：';
         dirSubnoteText.textContent = `${prefix}${folderLabel}${subPreview}`;
@@ -1665,13 +1749,39 @@
     }
 
     pickTempDirBtn.addEventListener('click', async () => {
+      if (state.nativeHost.available) {
+        try {
+          const active = getActiveDirTarget();
+          const res = await chrome.runtime.sendMessage({
+            type: 'NATIVE_PICK_FOLDER',
+            initialPath: active?.nativePath || ''
+          });
+          if (res?.cancelled) return;
+          if (res?.ok && res.path) {
+            state.tempDir = { nativePath: res.path, handle: null, name: res.name || res.path };
+            state.activePresetId = '__temp__';
+            renderPresetList();
+            updateDirDisplay();
+            showToast(`已臨時選擇母資料夾：「${res.path}」（點「存常用」可加入常用清單）`, 'success');
+            return;
+          }
+          if (res?.error) {
+            showToast(`選擇母資料夾失敗：${res.error}`, 'error');
+            return;
+          }
+        } catch (err) {
+          showToast(`選擇母資料夾失敗：${err?.message || '未知錯誤'}`, 'error');
+          return;
+        }
+      }
+
       if (typeof window.showDirectoryPicker !== 'function') {
-        showToast('此頁面或瀏覽器不支援自選母資料夾（需 HTTPS 環境的 Chrome），將使用預設下載資料夾', 'error');
+        showToast('此頁面或瀏覽器不支援自選母資料夾（請安裝 native-host 或於 HTTPS 環境使用 Chrome）', 'error');
         return;
       }
       try {
         const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
-        state.tempDirHandle = handle;
+        state.tempDir = { nativePath: '', handle, name: handle.name };
         state.activePresetId = '__temp__';
         renderPresetList();
         updateDirDisplay();
@@ -1684,8 +1794,53 @@
     });
 
     addPresetBtn.addEventListener('click', async () => {
+      if (state.nativeHost.available) {
+        try {
+          const active = getActiveDirTarget();
+          const res = await chrome.runtime.sendMessage({
+            type: 'NATIVE_PICK_FOLDER',
+            initialPath: active?.nativePath || ''
+          });
+          if (res?.cancelled) return;
+          if (res?.ok && res.path) {
+            const existing = state.folderPresets.find(
+              (p) => p.nativePath && p.nativePath.toLowerCase() === res.path.toLowerCase()
+            );
+            if (existing) {
+              state.activePresetId = existing.id;
+              await saveFolderConfig(state.folderPresets, state.activePresetId);
+              renderPresetList();
+              updateDirDisplay();
+              showToast(`已切換至既有常用資料夾：「${existing.label}」`, 'info');
+              return;
+            }
+            const newPreset = {
+              id: `preset_${Date.now()}`,
+              label: res.name || `資料夾 ${state.folderPresets.length + 1}`,
+              nativePath: res.path,
+              handle: null,
+              addedAt: Date.now()
+            };
+            state.folderPresets.push(newPreset);
+            state.activePresetId = newPreset.id;
+            await saveFolderConfig(state.folderPresets, state.activePresetId);
+            renderPresetList();
+            updateDirDisplay();
+            showToast(`已新增常用資料夾：「${newPreset.label}」`, 'success');
+            return;
+          }
+          if (res?.error) {
+            showToast(`新增母資料夾失敗：${res.error}`, 'error');
+            return;
+          }
+        } catch (err) {
+          showToast(`新增母資料夾失敗：${err?.message || '未知錯誤'}`, 'error');
+          return;
+        }
+      }
+
       if (typeof window.showDirectoryPicker !== 'function') {
-        showToast('此頁面或瀏覽器不支援自選母資料夾（需 HTTPS 環境的 Chrome），將使用預設下載資料夾', 'error');
+        showToast('此頁面或瀏覽器不支援自選母資料夾（請安裝 native-host 或於 HTTPS 環境使用 Chrome）', 'error');
         return;
       }
       try {
@@ -1717,6 +1872,7 @@
         const newPreset = {
           id: `preset_${Date.now()}`,
           label: handle.name || `資料夾 ${state.folderPresets.length + 1}`,
+          nativePath: '',
           handle,
           addedAt: Date.now()
         };
@@ -1767,6 +1923,24 @@
       const last = state.lastDownload;
       if (!last) return;
 
+      if (last.mode === 'native') {
+        try {
+          const res = await chrome.runtime.sendMessage({
+            type: 'NATIVE_OPEN_FOLDER',
+            path: last.dirPath || '',
+            filePath: last.filePath || ''
+          });
+          if (res?.ok) {
+            showToast('已開啟檔案總管並定位至下載位置', 'success');
+          } else {
+            showToast(res?.error || '無法開啟檔案總管，請確認已執行 native-host\\install.bat', 'error');
+          }
+        } catch (err) {
+          showToast(`開啟檔案總管失敗：${err?.message || '未知錯誤'}`, 'error');
+        }
+        return;
+      }
+
       if (last.mode === 'chrome') {
         try {
           const res = await chrome.runtime.sendMessage({
@@ -1790,7 +1964,7 @@
           return;
         }
         try {
-          showToast(`開啟「${last.displayPath}」（可於系統視窗檢視或右鍵開啟檔案）`, 'info');
+          showToast(`開啟「${last.displayPath}」（安裝 native-host\\install.bat 可改為直接開啟檔案總管）`, 'info');
           await window.showDirectoryPicker({ startIn: last.targetDirHandle });
         } catch (err) {
           if (err?.name !== 'AbortError') {
@@ -1801,6 +1975,19 @@
     });
 
     (async () => {
+      try {
+        const ping = await chrome.runtime.sendMessage({ type: 'NATIVE_PING' });
+        state.nativeHost = {
+          checked: true,
+          available: Boolean(ping?.available),
+          version: ping?.version || '',
+          extensionId: ping?.extensionId || ''
+        };
+      } catch {
+        state.nativeHost.checked = true;
+        state.nativeHost.available = false;
+      }
+
       const { presets, activePresetId } = await loadFolderConfig();
       state.folderPresets = presets;
       state.activePresetId = activePresetId;
@@ -1881,7 +2068,43 @@
 
       try {
         const activeTarget = getActiveDirTarget();
-        if (activeTarget?.handle) {
+        if (activeTarget?.nativePath) {
+          downloadBtn.textContent = `儲存中 (${selectedItems.length} 個檔案)...`;
+          const res = await chrome.runtime.sendMessage({
+            type: 'START_NATIVE_BATCH_DOWNLOAD',
+            payload: {
+              parentDir: activeTarget.nativePath,
+              folderName: getFolderName(),
+              useSubfolder: state.useSubfolder,
+              items: selectedItems
+            }
+          });
+
+          if (!res?.ok) {
+            showToast(res?.error || '本機批次存檔失敗，請確認已執行 native-host\\install.bat', 'error');
+          } else {
+            if (res.successCount > 0) {
+              state.lastDownload = {
+                mode: 'native',
+                filePath: res.savedFilePath || '',
+                dirPath: res.savedDirPath || activeTarget.nativePath,
+                displayPath: res.displayPath || activeTarget.nativePath
+              };
+              await saveLastDownloadRecord(state.lastDownload);
+              updateOpenFolderButton();
+            }
+
+            if (res.failedCount === 0) {
+              showToast(`已成功儲存 ${res.successCount} 個檔案至「${res.displayPath}」`, 'success');
+            } else {
+              const firstErr = Array.isArray(res.errors) && res.errors.length > 0 ? `｜原因：${res.errors[0]}` : '';
+              showToast(
+                `完成 ${res.successCount} 個、失敗 ${res.failedCount} 個（位置：${res.displayPath}）${firstErr}`,
+                res.successCount > 0 ? 'info' : 'error'
+              );
+            }
+          }
+        } else if (activeTarget?.handle) {
           const result = await downloadDirectToParentDir(
             activeTarget.handle,
             getFolderName(),
@@ -1906,8 +2129,9 @@
           if (result.failedCount === 0) {
             showToast(`已成功儲存 ${result.successCount} 個檔案至「${result.displayPath}」`, 'success');
           } else {
+            const firstErr = Array.isArray(result.errors) && result.errors.length > 0 ? `｜原因：${result.errors[0]}` : '';
             showToast(
-              `完成 ${result.successCount} 個、失敗 ${result.failedCount} 個（位置：${result.displayPath}）`,
+              `完成 ${result.successCount} 個、失敗 ${result.failedCount} 個（位置：${result.displayPath}）${firstErr}`,
               result.successCount > 0 ? 'info' : 'error'
             );
           }
@@ -1946,10 +2170,21 @@
 
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        panel.remove();
-        window.removeEventListener('keydown', onKeyDown);
+        closePanel();
       }
     };
+
+    function closePanel() {
+      panel.remove();
+      cleanupDrag();
+      window.removeEventListener('keydown', onKeyDown);
+      if (activePanelCleanup === closePanel) {
+        activePanelCleanup = null;
+      }
+    }
+
+    activePanelCleanup = closePanel;
+    closeBtn.addEventListener('click', closePanel);
     window.addEventListener('keydown', onKeyDown);
 
     refreshAll();

@@ -21,6 +21,7 @@ const MENU_IDS = {
 
 const STORAGE_KEY_PENDING = 'pendingDownloads';
 const STORAGE_KEY_LAST_DOWNLOAD = 'lastDownloadId';
+const NATIVE_HOST_NAME = 'com.edms.doc_downloader.host';
 const PENDING_TTL_MS = 10 * 60 * 1000;
 
 const MIME_EXT_MAP = {
@@ -113,7 +114,7 @@ async function registerContextMenus() {
     chrome.contextMenus.create({
       id: MENU_IDS.DOWNLOAD_ALL,
       parentId: MENU_IDS.ROOT,
-      title: '一鍵下載全部（自動建資料夾）',
+      title: '一鍵下載全部（存至 Chrome 預設下載）',
       contexts
     });
   } catch (err) {
@@ -131,11 +132,13 @@ chrome.runtime.onStartup.addListener(async () => {
 
 chrome.tabs.onRemoved.addListener(async (tabId) => {
   try {
-    const list = await getPendingDownloads();
-    const filtered = list.filter((item) => item.tabId !== tabId);
-    if (filtered.length !== list.length) {
-      await chrome.storage.session.set({ [STORAGE_KEY_PENDING]: filtered });
-    }
+    await withPendingLock(async () => {
+      const list = await getPendingDownloads();
+      const filtered = list.filter((item) => item.tabId !== tabId);
+      if (filtered.length !== list.length) {
+        await chrome.storage.session.set({ [STORAGE_KEY_PENDING]: filtered });
+      }
+    });
   } catch (err) {
     console.warn('[EDMS] 清理分頁暫存失敗:', err);
   }
@@ -186,6 +189,80 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message?.type === 'NATIVE_PING') {
+    (async () => {
+      try {
+        const res = await chrome.runtime.sendNativeMessage(NATIVE_HOST_NAME, { action: 'ping' });
+        sendResponse({
+          ok: true,
+          available: Boolean(res?.ok),
+          version: res?.version || '',
+          extensionId: chrome.runtime.id
+        });
+      } catch (err) {
+        sendResponse({
+          ok: true,
+          available: false,
+          error: err?.message || '尚未安裝本機檔案總管整合工具',
+          extensionId: chrome.runtime.id
+        });
+      }
+    })();
+    return true;
+  }
+
+  if (message?.type === 'NATIVE_PICK_FOLDER') {
+    (async () => {
+      try {
+        const res = await chrome.runtime.sendNativeMessage(NATIVE_HOST_NAME, {
+          action: 'pick_folder',
+          initialPath: message.initialPath || ''
+        });
+        sendResponse(res || { ok: false, error: '未收到本機回應' });
+      } catch (err) {
+        sendResponse({
+          ok: false,
+          hostUnavailable: true,
+          error: err?.message || '無法連線本機檔案總管整合工具'
+        });
+      }
+    })();
+    return true;
+  }
+
+  if (message?.type === 'NATIVE_OPEN_FOLDER') {
+    (async () => {
+      try {
+        const res = await chrome.runtime.sendNativeMessage(NATIVE_HOST_NAME, {
+          action: 'open_folder',
+          path: message.path || '',
+          filePath: message.filePath || ''
+        });
+        sendResponse(res || { ok: false, error: '未收到本機回應' });
+      } catch (err) {
+        sendResponse({
+          ok: false,
+          hostUnavailable: true,
+          error: err?.message || '無法連線本機檔案總管整合工具'
+        });
+      }
+    })();
+    return true;
+  }
+
+  if (message?.type === 'START_NATIVE_BATCH_DOWNLOAD') {
+    (async () => {
+      try {
+        const result = await executeNativeBatchDownload(message.payload);
+        sendResponse({ ok: true, ...result });
+      } catch (err) {
+        console.error('[EDMS] 本機批次存檔發生錯誤:', err);
+        sendResponse({ ok: false, error: err?.message || '本機批次存檔失敗' });
+      }
+    })();
+    return true;
+  }
+
   if (message?.type === 'OPEN_DOWNLOAD_FOLDER') {
     (async () => {
       try {
@@ -198,12 +275,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         }
 
         if (targetId !== null) {
-          chrome.downloads.show(targetId);
-          sendResponse({ ok: true, mode: 'item', downloadId: targetId });
-        } else {
-          chrome.downloads.showDefaultFolder();
-          sendResponse({ ok: true, mode: 'default' });
+          const found = await chrome.downloads.search({ id: targetId });
+          if (Array.isArray(found) && found.length > 0) {
+            chrome.downloads.show(targetId);
+            sendResponse({ ok: true, mode: 'item', downloadId: targetId });
+            return;
+          }
         }
+
+        chrome.downloads.showDefaultFolder();
+        sendResponse({ ok: true, mode: 'default' });
       } catch (err) {
         console.error('[EDMS] 開啟下載資料夾失敗:', err);
         try {
@@ -376,7 +457,11 @@ function parseOfficialDocument(docText, topMeta) {
   } else if (topMeta?.shortcutTooltip) {
     const tipDate = toHalfWidthDigits(topMeta.shortcutTooltip).match(/來文日期\s*(\d{1,2})\/(\d{1,2})/);
     if (tipDate) {
-      const y = String(new Date().getFullYear() - 1911).padStart(3, '0');
+      const now = new Date();
+      const tipMonth = Number(tipDate[1]);
+      const currentMonth = now.getMonth() + 1;
+      const year = tipMonth > currentMonth + 1 ? now.getFullYear() - 1 : now.getFullYear();
+      const y = String(year - 1911).padStart(3, '0');
       rocDate = `${y}${tipDate[1].padStart(2, '0')}${tipDate[2].padStart(2, '0')}`;
       dateSource = '來文日期(備援)';
     }
@@ -399,8 +484,8 @@ function parseOfficialDocument(docText, topMeta) {
       docNumberSource = '來文編號(備援)';
     }
   }
-  if (!docNumber && topMeta?.docTypeText) {
-    const recNum = topMeta.docTypeText.match(/文號\s*(\d+)/);
+  if (!docNumber && topMeta?.showDocTypeText) {
+    const recNum = topMeta.showDocTypeText.match(/文號\s*(\d+)/);
     if (recNum) {
       docNumber = recNum[1];
       docNumberSource = '本府收文文號(備援)';
@@ -441,11 +526,25 @@ function parseOfficialDocument(docText, topMeta) {
       }
     }
 
+    let cleanAttachTag = '';
+    if (!isMainDoc) {
+      const rawTag = label || `附件${attachIndex}`;
+      const labelExtMatch = rawTag.match(/(\.(?:pdf|docx?|xlsx?|pptx?|odt|ods|odp|zip|rar|7z|jpe?g|png|gif|tif|bmp|txt|csv))$/i);
+      if (labelExtMatch) {
+        cleanAttachTag = rawTag.slice(0, -labelExtMatch[1].length).trim() || `附件${attachIndex}`;
+        if (hintExt === '.pdf') {
+          hintExt = labelExtMatch[1].toLowerCase();
+        }
+      } else {
+        cleanAttachTag = rawTag;
+      }
+    }
+
     return {
       id: `file-${index}`,
       kind: isMainDoc ? 'main' : 'attachment',
       label: label || (isMainDoc ? '本文pdf' : `附件${attachIndex}`),
-      attachTag: isMainDoc ? '' : (label || `附件${attachIndex}`),
+      attachTag: cleanAttachTag,
       url: file.url,
       rawFilename: file.rawFilename || '',
       hintExt,
@@ -711,6 +810,14 @@ async function handleQuickDownloadAll(tabId, frameId) {
 // 自製下載與自動保留副檔名 (chrome.downloads + onDeterminingFilename)
 // ============================================================================
 
+let pendingQueue = Promise.resolve();
+
+function withPendingLock(fn) {
+  const next = pendingQueue.then(fn, fn);
+  pendingQueue = next.catch(() => {});
+  return next;
+}
+
 async function getPendingDownloads() {
   const data = await chrome.storage.session.get(STORAGE_KEY_PENDING);
   const now = Date.now();
@@ -719,22 +826,26 @@ async function getPendingDownloads() {
 }
 
 async function addPendingDownloads(entries) {
-  const existing = await getPendingDownloads();
-  await chrome.storage.session.set({
-    [STORAGE_KEY_PENDING]: [...existing, ...entries]
+  return withPendingLock(async () => {
+    const existing = await getPendingDownloads();
+    await chrome.storage.session.set({
+      [STORAGE_KEY_PENDING]: [...existing, ...entries]
+    });
   });
 }
 
 async function consumePendingDownload(url, finalUrl) {
-  const list = await getPendingDownloads();
-  const idx = list.findIndex(
-    (entry) => entry.url === url || (finalUrl && entry.url === finalUrl)
-  );
-  if (idx === -1) return null;
+  return withPendingLock(async () => {
+    const list = await getPendingDownloads();
+    const idx = list.findIndex(
+      (entry) => entry.url === url || (finalUrl && entry.url === finalUrl)
+    );
+    if (idx === -1) return null;
 
-  const [matched] = list.splice(idx, 1);
-  await chrome.storage.session.set({ [STORAGE_KEY_PENDING]: list });
-  return matched;
+    const [matched] = list.splice(idx, 1);
+    await chrome.storage.session.set({ [STORAGE_KEY_PENDING]: list });
+    return matched;
+  });
 }
 
 function resolveExtension(originalFilename, mime, fallbackExt) {
@@ -850,4 +961,320 @@ async function executeBatchDownload(payload, tabId) {
   }
 
   return { startedCount, failedCount, lastDownloadId };
+}
+
+// ============================================================================
+// 本機 Native Messaging 批次下載與存檔（支援任意磁碟路徑與檔案總管定位）
+// ============================================================================
+
+function looksLikeHtmlText(text) {
+  const head = String(text || '').trimStart().slice(0, 512).toLowerCase();
+  return (
+    head.startsWith('<!doctype html') ||
+    head.startsWith('<html') ||
+    head.includes('<form id="form1"') ||
+    head.includes('editor_lib_viewer_file') ||
+    head.includes('radsplitter_main')
+  );
+}
+
+function detectExtensionByMagicBytes(bytes) {
+  if (!bytes || bytes.length < 4) return '';
+  if (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46) return '.pdf';
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04) return '.zip';
+  if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return '.png';
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return '.jpg';
+  if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38) return '.gif';
+  if (bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0) return '.doc';
+  return '';
+}
+
+function extractFilenameFromDisposition(disposition) {
+  if (!disposition) return '';
+  const utf8Match = disposition.match(/filename\*\s*=\s*(?:UTF-8|utf-8)''([^;\r\n]+)/i);
+  if (utf8Match) {
+    try {
+      return decodeURIComponent(utf8Match[1].trim().replace(/^["']|["']$/g, ''));
+    } catch {
+      return utf8Match[1].trim();
+    }
+  }
+  const plainMatch = disposition.match(/filename\s*=\s*(?:"([^"]+)"|'([^']+)'|([^;\r\n]+))/i);
+  if (plainMatch) {
+    return (plainMatch[1] || plainMatch[2] || plainMatch[3] || '').trim();
+  }
+  return '';
+}
+
+function resolveExtensionFromResponse(response, fallbackExt, magicExt = '') {
+  const disposition = response.headers.get('Content-Disposition') || '';
+  const serverName = extractFilenameFromDisposition(disposition);
+
+  const nameMatch = serverName.match(/(\.[a-zA-Z0-9]{1,8})$/);
+  if (nameMatch) {
+    const ext = nameMatch[1].toLowerCase();
+    if (!IGNORED_SERVER_EXTS.has(ext)) {
+      return ext;
+    }
+  }
+
+  const contentType = (response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  if (contentType && MIME_EXT_MAP[contentType]) {
+    return MIME_EXT_MAP[contentType];
+  }
+
+  if (magicExt) {
+    if (magicExt === '.zip' && /^\.(docx|xlsx|pptx|odt|ods|odp)$/i.test(fallbackExt || '')) {
+      return fallbackExt.toLowerCase();
+    }
+    if (magicExt === '.doc' && /^\.(xls|ppt)$/i.test(fallbackExt || '')) {
+      return fallbackExt.toLowerCase();
+    }
+    return magicExt;
+  }
+
+  if (fallbackExt && /^\.[a-zA-Z0-9]{1,8}$/.test(fallbackExt)) {
+    return fallbackExt.toLowerCase();
+  }
+  return '.pdf';
+}
+
+async function fetchResolvedFileBuffer(initialUrl) {
+  let currentUrl = initialUrl;
+  let response = null;
+
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    response = await fetch(currentUrl, { credentials: 'include' });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const contentType = (response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+    if (contentType === 'text/html' || contentType === 'application/xhtml+xml') {
+      const htmlText = await response.text();
+      const unpackedUrl = extractContentUrlFromViewerHtml(htmlText, response.url || currentUrl);
+      if (unpackedUrl && unpackedUrl !== currentUrl) {
+        currentUrl = unpackedUrl;
+        continue;
+      }
+      throw new Error(
+        looksLikeHtmlText(htmlText)
+          ? '伺服器回傳檢視器/登入 HTML 頁面，非實際檔案'
+          : '伺服器回傳 HTML 內容'
+      );
+    }
+
+    const buffer = await response.arrayBuffer();
+    const headBytes = new Uint8Array(buffer.slice(0, 512));
+    const headText = new TextDecoder('utf-8', { fatal: false }).decode(headBytes);
+    const magicExt = detectExtensionByMagicBytes(headBytes);
+
+    if (!magicExt && looksLikeHtmlText(headText)) {
+      const fullText = new TextDecoder('utf-8', { fatal: false }).decode(buffer);
+      const unpackedUrl = extractContentUrlFromViewerHtml(fullText, response.url || currentUrl);
+      if (unpackedUrl && unpackedUrl !== currentUrl) {
+        currentUrl = unpackedUrl;
+        continue;
+      }
+      throw new Error('檔案內容為 HTML 網頁，已中止寫檔');
+    }
+
+    return { response, buffer, magicExt };
+  }
+
+  throw new Error('檢視器解包次數超過上限');
+}
+
+const NATIVE_CHUNK_BYTES = 512 * 1024;
+
+function uint8ArrayToBase64(bytes) {
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    const sub = bytes.subarray(i, i + chunkSize);
+    binary += String.fromCharCode.apply(null, sub);
+  }
+  return btoa(binary);
+}
+
+function createNativePortSession() {
+  const port = chrome.runtime.connectNative(NATIVE_HOST_NAME);
+  let pendingResolve = null;
+  let pendingReject = null;
+  let disconnected = false;
+  let disconnectReason = '';
+
+  port.onMessage.addListener((msg) => {
+    if (pendingResolve) {
+      const resolve = pendingResolve;
+      pendingResolve = null;
+      pendingReject = null;
+      resolve(msg);
+    }
+  });
+
+  port.onDisconnect.addListener(() => {
+    disconnected = true;
+    disconnectReason = chrome.runtime.lastError?.message || '本機連線已中斷';
+    if (pendingReject) {
+      const reject = pendingReject;
+      pendingResolve = null;
+      pendingReject = null;
+      reject(new Error(disconnectReason));
+    }
+  });
+
+  return {
+    isDisconnected() {
+      return disconnected;
+    },
+    request(payload) {
+      if (disconnected) {
+        return Promise.reject(new Error(disconnectReason || '本機連線已中斷'));
+      }
+      return new Promise((resolve, reject) => {
+        pendingResolve = resolve;
+        pendingReject = reject;
+        try {
+          port.postMessage(payload);
+        } catch (err) {
+          pendingResolve = null;
+          pendingReject = null;
+          reject(err);
+        }
+      });
+    },
+    close() {
+      if (!disconnected) {
+        disconnected = true;
+        try {
+          port.disconnect();
+        } catch {
+          // ignore
+        }
+      }
+    }
+  };
+}
+
+async function saveBufferViaNativeChunks(session, meta, buffer) {
+  const startRes = await session.request({
+    action: 'save_file_start',
+    parentDir: meta.parentDir,
+    useSubfolder: meta.useSubfolder,
+    subfolderName: meta.subfolderName,
+    baseName: meta.baseName,
+    ext: meta.ext
+  });
+
+  if (!startRes?.ok || !startRes.uploadId) {
+    throw new Error(startRes?.error || '初始化本機分塊寫檔失敗');
+  }
+
+  const uploadId = startRes.uploadId;
+  const bytes = new Uint8Array(buffer);
+
+  try {
+    for (let offset = 0; offset < bytes.length; offset += NATIVE_CHUNK_BYTES) {
+      const slice = bytes.subarray(offset, Math.min(offset + NATIVE_CHUNK_BYTES, bytes.length));
+      const chunkRes = await session.request({
+        action: 'save_file_chunk',
+        uploadId,
+        base64: uint8ArrayToBase64(slice)
+      });
+      if (!chunkRes?.ok) {
+        throw new Error(chunkRes?.error || '寫入檔案分塊失敗');
+      }
+    }
+
+    const finishRes = await session.request({
+      action: 'save_file_finish',
+      uploadId
+    });
+    if (!finishRes?.ok) {
+      throw new Error(finishRes?.error || '完成本機寫檔失敗');
+    }
+    return finishRes;
+  } catch (err) {
+    if (!session.isDisconnected()) {
+      try {
+        await session.request({ action: 'save_file_abort', uploadId });
+      } catch {
+        // ignore abort failure
+      }
+    }
+    throw err;
+  }
+}
+
+async function executeNativeBatchDownload(payload) {
+  const { parentDir = '', folderName = '', useSubfolder = true, items = [] } = payload || {};
+  if (!parentDir) {
+    throw new Error('未指定目標母資料夾路徑');
+  }
+  if (!Array.isArray(items) || items.length === 0) {
+    return { successCount: 0, failedCount: 0, errors: [] };
+  }
+
+  let session = createNativePortSession();
+  let successCount = 0;
+  let failedCount = 0;
+  let savedFilePath = '';
+  let savedDirPath = '';
+  const errors = [];
+
+  try {
+    const safeFolder = sanitizeSegment(folderName, 80);
+
+    for (let i = 0; i < items.length; i += 1) {
+      const item = items[i];
+      if (!item?.url) continue;
+
+      if (session.isDisconnected()) {
+        session = createNativePortSession();
+      }
+
+      try {
+        const { response, buffer, magicExt } = await fetchResolvedFileBuffer(item.url);
+        const ext = resolveExtensionFromResponse(response, item.fallbackExt, magicExt);
+        const safeBase = sanitizeSegment(item.baseName, 110) || `document_${i + 1}`;
+
+        const res = await saveBufferViaNativeChunks(
+          session,
+          {
+            parentDir,
+            useSubfolder: Boolean(useSubfolder),
+            subfolderName: safeFolder,
+            baseName: safeBase,
+            ext
+          },
+          buffer
+        );
+
+        successCount += 1;
+        if (!savedFilePath && res.savedFilePath) {
+          savedFilePath = res.savedFilePath;
+        }
+        if (res.savedDirPath) {
+          savedDirPath = res.savedDirPath;
+        }
+      } catch (err) {
+        const reason = err?.message || '未知錯誤';
+        console.error('[EDMS] 本機寫檔發生錯誤:', item.url, err);
+        errors.push(`${item.baseName || `檔案${i + 1}`}：${reason}`);
+        failedCount += 1;
+      }
+    }
+  } finally {
+    session.close();
+  }
+
+  return {
+    successCount,
+    failedCount,
+    savedFilePath,
+    savedDirPath,
+    displayPath: savedDirPath || parentDir,
+    errors
+  };
 }

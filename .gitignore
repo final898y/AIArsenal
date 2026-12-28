@@ -17,8 +17,9 @@ yarn-error.log*
 __pycache__/
 *.pyc
 
-# Build Artifacts
+# Build Artifacts & Machine-Specific Native Host Manifests
 obsidian-plugins/*/main.js
+browser-extensions/edms-doc-downloader/native-host/com.edms.doc_downloader.host.json
 
 # Sensitive files / Secrets
 .env
