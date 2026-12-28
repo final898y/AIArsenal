@@ -17,6 +17,9 @@ yarn-error.log*
 __pycache__/
 *.pyc
 
+# Build Artifacts
+obsidian-plugins/*/main.js
+
 # Sensitive files / Secrets
 .env
 .env.local
