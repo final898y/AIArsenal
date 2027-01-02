@@ -49,11 +49,12 @@
 │   ├── edms-doc-downloader/         # 公文命名與批次下載助手 (自動建資料夾與保留副檔名)
 │   └── README.md                    # 擴充套件庫總覽說明
 ├── meta-muse/                       # Meta Muse 實作空間規格 (IG / Threads 串聯)
-│   ├── ig-liked-space-design.md     # IG 按愛心／珍藏整理空間規格 (v2.1)
-│   ├── threads-liked-space-spec.md  # Threads 按愛心整理空間規格 (v3.1)
-│   ├── db-schema-crosscheck.md      # 雙空間 SQLite Schema 與規格對帳報告 (D1–D11)
-│   ├── ig-schema.sql                # IG 空間正式庫唯讀匯出 SQLite DDL (v2.1)
-│   ├── threads-schema.sql           # Threads 空間正式庫唯讀匯出 SQLite DDL (v3.1)
+│   ├── ig-threads-organizer-complete-design-spec.md # 雙空間統一完整設計說明書 (IG v2.7 / Threads v3.5)
+│   ├── ig-liked-space-design.md     # IG 按愛心／珍藏整理空間規格 (v2.7，含 v2.1 基線)
+│   ├── threads-liked-space-spec.md  # Threads 按愛心整理空間規格 (v3.5，含 v3.1 基線)
+│   ├── db-schema-crosscheck.md      # 雙空間 SQLite Schema 與規格對帳報告 (v2.1 / v3.1 基線，D1–D11)
+│   ├── ig-schema.sql                # IG 空間正式庫唯讀匯出 SQLite DDL 與十大分類種子 (v2.7)
+│   ├── threads-schema.sql           # Threads 空間正式庫唯讀匯出 SQLite DDL 與八大分類種子 (v3.5)
 │   └── README.md                    # Meta Muse 空間規格總覽與索引
 ├── obsidian-plugins/                # Obsidian 外掛專案
 │   ├── obsidian-dictionary-lookup/  # 反白字典查詢外掛 (Free / MW / 桌機 Cambridge iframe)
@@ -156,9 +157,10 @@
 
 | 空間 Slug | 空間名稱 | 串聯來源 | 規格版本 | 檔案路徑 | 說明 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `ig-an-ai-xin-zheng-li` | IG 按愛心整理 | Instagram (`instagram-cli`) | `v2.1` | [`meta-muse/ig-liked-space-design.md`](meta-muse/ig-liked-space-design.md) | 統一 7 表正規化、八大主分類 `slug`、冷熱分離懶載入、FTS5 落盤混合搜尋、代表縮圖補齊與外部推送防漏推佇列 |
-| `threads-an-ai-xin-zheng-li` | Threads 按愛心整理 | Threads (`threads-cli`) | `v3.1` | [`meta-muse/threads-liked-space-spec.md`](meta-muse/threads-liked-space-spec.md) | 統一 7 表正規化無損遷移、作者連續串文合併、八大分類 `slug`、FTS5 混合搜尋、純文字預篩聰明補圖與推送 Actions |
-| `db-schema-crosscheck` | 雙空間 Schema 對帳報告與 DDL | SQLite Readonly Audit (`ig-schema.sql` / `threads-schema.sql`) | `v2.1 / v3.1` | [`meta-muse/db-schema-crosscheck.md`](meta-muse/db-schema-crosscheck.md) | 雙空間收尾對齊後針對 17 張物理表、欄位預設值、索引、FTS5 與媒體語意零違規之唯讀查核報告與匯出 DDL |
+| `ig-threads-complete-spec` | **IG 與 Threads 空間完整設計說明書** | IG + Threads + LikeStash | `IG v2.7 / Threads v3.5` | [`meta-muse/ig-threads-organizer-complete-design-spec.md`](meta-muse/ig-threads-organizer-complete-design-spec.md) | 雙空間統一權威規格：方案 A 60 分鐘整點／半點分階段消化、標籤再生治理與跨平台對齊（方案甲）、IG 方案 C 十分類、UI 四項改善（補齊 Threads v3.4）、LikeStash 串連與從零重建驗收清單 |
+| `ig-an-ai-xin-zheng-li` | IG 按愛心整理 | Instagram (`instagram-cli`) | `v2.7` | [`meta-muse/ig-liked-space-design.md`](meta-muse/ig-liked-space-design.md) | 雙來源月窗回溯、方案 A 整點分階段消化、方案 C 十大分類（新增攝影／拍照、好物／購物）、標籤再生治理與跨平台對齊（含 v2.1 基線實作對齊紀錄） |
+| `threads-an-ai-xin-zheng-li` | Threads 按愛心整理 | Threads (`threads-cli`) | `v3.5` | [`meta-muse/threads-liked-space-spec.md`](meta-muse/threads-liked-space-spec.md) | 全量歷史愛心回溯、方案 A 半點分階段消化、duplicate fast-skip、`backfill_done` 終局單調、作者串文合併、八大分類、補齊 v3.4 四項改善與 v3.5 跨平台對齊（含 v3.1 無損遷移基線） |
+| `db-schema-crosscheck` | 雙空間 Schema 對帳報告與最新 DDL | SQLite Readonly Audit (`ig-schema.sql` / `threads-schema.sql`) | `對帳 v2.1/v3.1｜DDL v2.7/v3.5` | [`meta-muse/db-schema-crosscheck.md`](meta-muse/db-schema-crosscheck.md) | 2026-12-13 D1–D11 對帳報告基線，搭配 2027-01-02 最新唯讀匯出之可重放 SQLite DDL、分類種子與 `app_settings` 鍵清單 |
 
 ---
 

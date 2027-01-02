@@ -1,29 +1,32 @@
-# Threads 按愛心整理空間 — 完整設計規格（v3.1 實作對齊版）
+# Threads 按愛心整理空間 — 完整設計規格（v3.5 演進同步版；含 v3.1 基線實作對齊紀錄）
 
-> 版本日期：2026-12-13。本版依使用者對 `db-schema-crosscheck.md` 對帳報告（D1–D11）的收尾決策執行：IG 空間升 v2.1、Threads 空間升 v3.1，一樣遵守不刪庫、不重抓 API 原則。兩空間維持獨立（各自排程、各自 429 限速隔離、不合併），底層 SQLite Schema 與 Action 命名統一為 7 表正規化結構。本文件以實際空間程式碼（`server/src/schema.ts`、`server/src/actions.ts`）、migration `0006_v3_normalized_unified_schema.sql` 與 `0007_v3_1_category_slug_media_semantics_thumbnail_prefilter.sql`、遷移前備份與 v3.1 落地後資料庫唯讀實查、以及已回報的驗證結果為準；凡與 v3.0 規格衝突，以本版為準，差異逐項列於第 14 節。未實際跑到的流程一律標示「尚待驗證」，不宣稱通過。
+> **最新權威規格導引（2027-01-02）**：本空間已演進至 **v3.5**（並已補齊原規格檔缺漏之 **v3.4 四項改善** 紀錄），雙空間統一完整設計說明書（涵蓋從零重建、方案 A 速率節奏、duplicate fast-skip、`backfill_done` 終局性、標籤治理與跨平台對齊方案甲、LikeStash 串連與維運排錯）請優先參閱 [`ig-threads-organizer-complete-design-spec.md`](ig-threads-organizer-complete-design-spec.md)。本文件保留 v3.1（2026-12-13）完整基線實作對齊與無損遷移實查紀錄（第 1–16 節）不改寫歷史段落，並於第 0 節同步最新定案、於 **第 17 節** 補齊 v3.2–v3.5 完整演進與最新驗證狀態；凡第 1–16 節歷史敘述與第 0／17 節或統一設計說明書衝突者，一律以後者為準。
 >
-> 空間名稱：**Threads 按愛心整理**；slug：`threads-an-ai-xin-zheng-li`。介面語言繁體中文（zh-TW），貼文時間以 `Asia/Taipei` 牆鐘時間顯示與判斷，儲存格式標準化為 ISO 8601（見 7.3）。
+> 基線版本日期：2026-12-13（v3.1）；最新同步日期：2027-01-02（v3.5，Asia/Taipei）。
+>
+> 空間名稱：**Threads 按愛心整理**；slug：`threads-an-ai-xin-zheng-li`。介面語言繁體中文（zh-TW），貼文與所有 UI 時間以 `Asia/Taipei`（台北時間）顯示並標示，儲存格式標準化為 ISO 8601（`YYYY-MM-DDTHH:mm:ss+08:00`）。
 
-## 0. 本版定案摘要
+## 0. 本版定案摘要（已同步至 v3.5，2027-01-02）
 
-| # | 項目 | 實作定案 |
+| # | 項目 | 實作定案（v3.5 最新） |
 |---|---|---|
-| 1 | 空間邊界 | 與 IG 空間**維持兩個獨立空間**，不合併；各自排程、各自 429 限速隔離。統一的是底層 Schema 與 Action 命名 |
-| 2 | 收錄範圍 | **全量歷史**：帳號全部按愛心貼文，不設日期下限（與 IG 版只回溯 2026-01-01 不同） |
-| 3 | 資料庫 | 統一 7 表正規化：`categories`（v3.1 新增 `slug`）／`items`／`item_contents`／`tags`＋`item_tags`／`external_push_state`／`sync_cursors`＋`app_settings`，外加已落盤的 `items_fts`（FTS5 trigram＋影子表） |
-| 4 | 遷移安全 | 遷移前暫停排程並備份 `app.db.pre-v3.bak`；本地 SQLite migration 轉換，**嚴禁刪庫重抓 API、嚴禁遺失回溯游標**；遷移前後筆數一致才算完成（13.6） |
-| 5 | 主分類 | 與 IG 相同的**八大主分類、一致色票與固定英文 slug**（6.1），存 `categories` 表、`items.category_id` 外鍵；本地數字 id 不重排，跨庫／推送識別一律用 `category_name`＋`category_slug`（D1） |
-| 6 | 冷熱分離 | `items` 只存熱資料；長文拆入 `item_contents`。`getState` 只回熱資料＋標籤，展開詳情以 `getItemContent(id)` 懶載入 |
-| 7 | 搜尋 | 與 IG 相同的**混合搜尋**：≥3 字元走 FTS5 trigram、1–2 字元退回 LIKE，介面顯示模式與命中數 |
-| 8 | 代表縮圖 | 與 IG 相同的 9 個縮圖欄位（7.3）＋**聰明補圖管線已實作**：每批 30 則、429 暫停；已檢查的純文字無連結貼文本地直接標 `missing`、不打備援查詢（D7／D10）。圖檔存空間 blob＋共用存檔，不進 SQLite |
-| 9 | 外部推送 | `external_push_state`（7.6）＋與 IG 同簽名的 `listExternalPushQueue`／`recordExternalPush`／`thumbnailManifest` 已實作，佇列一律 LEFT JOIN＋COALESCE 防漏推（D9）；實際 POST 到外部網站的任務待網站端點就緒 |
-| 10 | 同步 | 每 30 分鐘 `backfillTick`（排程 `threads-liked-backfill-30m` 已恢復運行）：回溯一頁 50 則、6 小時增量同步、串文補齊、代表縮圖補抓輪流；遇 429 全部暫停、只接受手動恢復 |
-| 11 | 串文合併 | 作者自我連續回覆自動抓取並合併為完整原文；舊資料背景逐批補齊（每批 50 則） |
-| 12 | 自動歸檔 | 預設關閉；使用者可在批次歸檔設定面板開啟天數規則 |
-| 13 | 維持現狀定案 | D11 欄位物理順序不重建（共用／推送查詢明列欄位名、禁止依賴 `SELECT *` 位置）；D1 分類數字 id 不重排；D5 `retry_count` 為 IG 媒體理解專屬，Threads 不新增 |
-| 14 | 延後項目 | 語意向量（embedding）搜尋、Webhook 推播：尚未實作 |
+| 1 | 空間邊界 | 與 IG 空間**維持兩個獨立空間**，不合併；各自排程（錯開半點／整點）、各自 429 限速隔離。統一的是底層 Schema 骨架與 Action 命名 |
+| 2 | 收錄範圍 | **全量歷史**：帳號全部按愛心貼文，不設日期下限；以 `has_next_page=false` 為唯一終止條件（`totalCount` 僅作分母呈現，不湊 100%） |
+| 3 | 資料庫 | 統一正規化骨架：`categories`（含 `slug`）／`items`／`item_contents`／`tags`＋`item_tags`／`external_push_state`／`sync_cursors`＋`app_settings`，外加 `items_fts`（FTS5 trigram＋5 張影子表） |
+| 4 | 遷移安全 | 遷移前暫停排程並備份 `app.db.pre-v3.bak`；本地 SQLite migration 轉換，**嚴禁刪庫重抓 API、嚴禁遺失回溯游標** |
+| 5 | 主分類 | **八大主分類、一致色票與固定英文 slug**（與 IG 共用前八類；Threads 稽核健康——AI 類 54.3%、「其他」9.4%，故不跟隨 IG 方案 C 拆分），跨庫／推送一律用 `category_name`＋`category_slug`（D1） |
+| 6 | 冷熱分離 | `items` 只存熱資料；長文拆入 `item_contents`。`getState` 只回熱資料＋標籤＋狀態卡，展開詳情以 `getItemContent(id)` 懶載入 |
+| 7 | 搜尋 | 與 IG 相同的**混合搜尋**：≥3 字元走 FTS5 trigram、1–2 字元退回 LIKE，多詞 AND，介面顯示模式與命中數 |
+| 8 | 代表縮圖（v3.2 方案 A） | 與 IG 相同的 9 個縮圖欄位＋**純文字無連結本地預篩標 `missing`**；**自動 10 張／tick（串文佇列清空後才跑）、手動按鈕 30 張／批**、遇 429 立即暫停手動恢復；失敗／missing 嘗試上限 3 次；圖檔存空間 blob，不進 SQLite |
+| 9 | 外部推送（LikeStash） | `external_push_state`＋`listExternalPushQueue`（LEFT JOIN＋COALESCE 防漏推）／`recordExternalPush`／`thumbnailManifest` 已實際串連 `likestash.final898y.com`；由 `likestash-sync`（每 6 小時，`likestash_sync.py sync 60`）以文字 50／批（120s timeout）、縮圖併發 3（上限 60／輪）同步；三段狀態分開呈現 |
+| 10 | 方案 A 同步與排程（v3.2） | 排程 `threads-liked-backfill-30m`（沿用歷史名稱）實為 **每 60 分鐘半點（:30）** 呼叫 `backfillTick`，**一次只做一件事**：429 暫停則 no-op → 6 小時最新同步 → 回溯一頁（50 則，duplicate ≥90% fast-skip 上限 5 頁／輪）→ 回溯完成後先消化串文補齊（50／批）→ 清空後再消化縮圖（10／tick）；**`backfill_done=1` 為終局單調狀態**，任何後續寫入不可清除或重種 cursor |
+| 11 | 串文合併 | 回溯／最新同步先以根貼文入庫（`thread_checked=0`），**頁面同步時禁止逐則抓串文**；統一排入消化佇列每批 50 則（`fetch-post-comments` 每次最多 10 個 post_id），合併作者本人續篇後重寫摘要／分類／標籤（鎖定與手動標籤不動） |
+| 12 | 自動歸檔與每日回顧 | 自動歸檔預設關閉（保護星號與已封存）；每日歷史回顧同日固定 2 則、檢視冷卻 14 天（`last_reviewed_at`） |
+| 13 | 四項 UI 改善（v3.4，正式補齊） | **消化狀態卡**、**唯讀分類稽核面板**（含 `category_rewritten_by_enrich`）、**多標籤 AND＋組合篩選**（切換分類不清掉已選標籤）與**常用篩選**（上限 20 組，存 `app_settings.saved_filters`） |
+| 14 | 標籤治理與跨平台對齊（v3.3 / v3.5） | v3.3 標籤合併（使用中 172→64、單次使用 124→8，94 alias、26 降級）＋生成准入關口（3 則晉升 canonical）；v3.5 跨平台標籤對齊方案甲（拆分「英文學習」至子題、改名對齊＋生成詞彙互補；同名對齊 12→20，Threads 使用中 66，alias 93） |
+| 15 | 維持現狀與延後項 | D11 欄位物理順序不重建（明列欄位名）；D1 分類數字 id 不重排；D5 `retry_count` 為 IG 專屬、Threads 不可新增；語意向量搜尋與 Webhook 推播未實作 |
 
-截至 2026-12-13 晚間 v3.1 落地後唯讀實查：已收錄 **1,521 則**，Threads 回報按愛心總數 **1,667 則**，歷史回溯仍在進行（游標保留 90 字元、`backfill_status = idle`，排程已恢復：21:25 CST 執行成功、下一次約 22:25 CST）；串文已檢查 637 則，其中 315 則為多則合併的作者串文；`items_fts` 與影子表已實體落盤（1,521 列、重建旗標已清除）；縮圖狀態 `missing` 120 則（本地預篩）、`pending` 1,401 則、`done` 0 則（補圖批次待排程推進）。
+截至 **2027-01-02** 台北時間快照（施工前須唯讀重數；歷史 2026-12-13 v3.1 快照見第 13 節）：已收錄 **1,581 則**／平台回報 `totalCount` **1,718 則**（差額 137 原因未證實、保留雙數字呈現並標示「可抓取清單已抓完（回溯完成）」）；`backfill_done = 1` 終局單調已落地驗證；串文佇列已清空轉入縮圖階段（縮圖完成 38／待抓約 1,236／找不到圖 307，維持自動 10 張／tick）；使用中標籤 66；LikeStash 文字待推歸零。
 
 ## 1. 系統定義與設計原則
 
@@ -685,4 +688,30 @@ migration 0007 套用後唯讀實查正式庫（未讀貼文內容列、未修�
 
 ---
 
-*文件版本：v3.1 實作對齊版（2026-12-13）。本版記錄對帳報告 D1–D11 收尾對齊在 Threads 空間的落地：分類 slug 與跨庫識別、媒體語意定案、索引對齊、`retry_count` 專屬定案、推送 Actions 與 LEFT JOIN 防漏推、FTS 落盤、排程恢復、聰明補圖管線與本地預篩，以及文件落差補齊（第 7 節系統表與預設值）；1,521 則、游標與串文成果無損。回溯完成總數、串文佇列清空、補圖實際覆蓋率與外部網站實際 POST 仍待實際流程驗證，結果將回寫下一版。*
+## 17. v3.2 – v3.5 演進紀錄與最新定案（2026-12-31 – 2027-01-02）
+
+> 本節依據 [`ig-threads-organizer-complete-design-spec.md`](ig-threads-organizer-complete-design-spec.md)（v3.5，2027-01-02）增補，並正式補齊原規格檔跳號缺漏之 **v3.4 四項改善** 紀錄；第 1–16 節保留 v3.1 歷史無損遷移與唯讀查核紀錄供追溯。
+
+### 17.1 版本演進總表
+
+| 版本 | 日期 | 核心變更 | 關鍵實績／決策 |
+|---|---|---|---|
+| `v3.2` | 2026-12-31 – 2027-01-01 | **方案 A 降速＋duplicate fast-skip＋`backfill_done` 終局性** | 排程 `threads-liked-backfill-30m`（沿用歷史名稱）改為 **每 60 分鐘半點（:30）** 呼叫 `backfillTick`，一次只做一件事；回溯期間不自動跑串文與縮圖，回溯完成後先消化串文（50／批）、清空後再消化縮圖（自動 10／tick、手動維持 30／批）。新增 **duplicate-page fast-skip**（單頁 ≥90% 已知貼文時同輪最多續抓 5 頁，寫入 `sync_progress_log` 最近 20 輪；重走已知區間時 UI 不顯示 ETA）。修復「空 `next_cursor` 復活回溯」缺陷，確立 **`backfill_done = 1` 終局單調**（任何後續寫入不可清除或重種 cursor），並經修復後第一次最新同步（50 抓取／0 新增／50 重複）生產驗證未復活。 |
+| `v3.3` | 2027-01-02 | **標籤合併與再生治理** | 比照 IG 流程（唯讀稽核 → dry-run → 核准 → 備份 `app.db` → 套用 → 重數驗證），使用中標籤 172→64、單次使用 124→8，建立 94 個 alias 與 26 個降級詞；於唯一 AI 標籤寫入關口實作准入規則（canonical／alias／降級／城市地點四後綴／白名單／新詞出現於 3 則不同貼文才晉升；手動標籤豁免）。 |
+| `v3.4` | 2027-01-02 | **四項 UI 與維運改善（原規格檔缺紀錄，本節補齊）** | ① **消化狀態卡**（階段、串文／縮圖待處理／完成／missing／failed、上一輪結果、下一輪台北時間半點、剩餘輪數 `ceil(待處理 ÷ 批次)`；上一輪紀錄與分類改寫累計自 v3.4 起累積，此前歷史不可得、UI 明示）；② **唯讀分類稽核面板**（Threads 分布健康：AI 類 858 則／54.3%、「其他」148 則／9.4%、未分類 0、鎖定 0，決議不拆分）；③ **多標籤 AND＋組合篩選**（切換分類不再清掉已選標籤，實測 `#AI工具`＋`#開源專案` AND 得 59 則）；④ **常用篩選**（上限 20 組、同名覆寫，存 `app_settings.saved_filters`；新增 `saveSavedFilter`／`deleteSavedFilter`）。 |
+| `v3.5` | 2027-01-02 | **跨平台標籤對齊（方案甲）** | 與 IG v2.7 執行方案甲：Threads「英文學習」逐筆拆回子題（口說／單字／發音／文法等）、「英文Podcast」併入聽力練習，並對齊旅遊景點／美妝保養／健康保健／職涯發展；生成詞彙固定附加跨平台互補詞（好物推薦／韓文學習）。結果同名對齊 12→20，Threads 使用中標籤 66，alias 更新至 93，手動標籤不動。 |
+
+### 17.2 新增 Actions 與 `app_settings` 鍵（v3.2 – v3.5）
+
+- **新增 Actions**：`saveSavedFilter`、`deleteSavedFilter`；`getState` 擴充回傳 `digestion` 狀態卡、`categoryAudit`、`savedFilters` 與回溯進度紀錄。
+- **新增 `app_settings` 鍵**：`saved_filters`、`last_tick`、`last_digest_run`、`last_thread_enrich_at`、`last_thumbnail_batch_at`、`sync_progress_log`、`digestion_progress_log`、`digestion_batch_pending`、`thumbnail_batch_progress`、`category_rewritten_by_enrich`、`tag_aliases`、`tag_demoted`、`tag_blocked`、`tag_canonical_extra`。
+
+### 17.3 2027-01-02 現況快照與維運重點
+
+- **收錄與回溯（2027-01-02 台北時間快照，施工前須唯讀重數）**：1,581 則／平台回報 `totalCount` 1,718 則（差額 137 原因未證實，UI 顯示「可抓取清單已抓完（回溯完成）」100% 並保留雙數字）。
+- **消化與縮圖**：串文補齊已清空轉入縮圖消化階段；縮圖完成 38／待抓約 1,236／找不到圖 307（維持自動 10 張／tick，2027-01-02 使用者再次確認不加速）。
+- **LikeStash 同步**：排程 `likestash-sync` 每 6 小時跑 `likestash_sync.py sync 60`，文字待推歸零（2027-01-02 匯入 24 則、0 錯誤）；三段狀態（文字待推／已抓未推縮圖／未抓縮圖）分開呈現與回報。
+
+---
+
+*文件版本：v3.5 演進同步版（2027-01-02；已補齊 v3.4 四項改善規格；v3.1 基線無損遷移與實作對齊段落保留於第 1–16 節）。完整雙空間統一重建與維運規格請見 [`ig-threads-organizer-complete-design-spec.md`](ig-threads-organizer-complete-design-spec.md)。*
